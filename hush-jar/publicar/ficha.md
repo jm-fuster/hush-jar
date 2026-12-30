@@ -74,7 +74,7 @@ Los tarros que ya tengas en un tablero siguen con la versión con la que los pus
 3. En la fila de **Hush Jar**, abre el menú **…** → **Publish**.
 4. **Describe your resource**: nombre, frase corta, descripción y categoría (abajo).
 5. **Choose some images**:
-   - Instantánea del widget: `instantanea-en.png` (el widget solo, con fondo transparente). Si publicas en español, `instantanea-es.png`.
+   - Instantánea del widget: `instantanea-en.png` (solo el tarro). Si publicas en español, `instantanea-es.png`. Es la foto de la tarjeta en la Comunidad. **Compruébala cada vez que publiques:** si Figma ha puesto una captura de la pantalla inicial, cámbiala, porque sus textos no se ven con el tema oscuro.
    - Icono: `icono.png` (128 × 128).
    - Miniatura: `portada-en.png` (1920 × 1080).
    - Carrusel (opcional): en este orden, `pasos-en.png`, `una-a-una-en.png`, `columnas-en.png` y `votar-en.png`. Todas están también en español, con `-es`.

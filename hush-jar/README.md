@@ -46,7 +46,7 @@ Hay uno: si alguien duplica el **archivo entero** de FigJam, el tarro del duplic
 
 ## Publicar
 
-Todo lo que pide Figma está en `publicar/`: `ficha.md` con los pasos y los textos para copiar (nombre, frase corta, descripción en inglés y en español, y las respuestas de seguridad de datos), `icono.png` (128 × 128), la instantánea del widget con fondo transparente (`instantanea-en.png` e `instantanea-es.png`), las portadas `portada-en.png` y `portada-es.png` y los tres pasos de «Cómo funciona» en `pasos-en.png` y `pasos-es.png` (1920 × 1080), que también usa el README principal. El resto del carrusel son `una-a-una`, `columnas` y `votar`, también en los dos idiomas. `llenado.png`, `boton` y los `papel-*.svg` son solo para el README principal.
+Todo lo que pide Figma está en `publicar/`: `ficha.md` con los pasos y los textos para copiar (nombre, frase corta, descripción en inglés y en español, y las respuestas de seguridad de datos), `icono.png` (128 × 128), la instantánea del widget, que es solo el tarro con fondo transparente (`instantanea-en.png` e `instantanea-es.png`), las portadas `portada-en.png` y `portada-es.png` y los tres pasos de «Cómo funciona» en `pasos-en.png` y `pasos-es.png` (1920 × 1080), que también usa el README principal. El resto del carrusel son `una-a-una`, `columnas` y `votar`, también en los dos idiomas. `llenado.png`, `boton` y los `papel-*.svg` son solo para el README principal.
 
 Las imágenes salen del propio widget y de la propia ventana privada, no de una copia. Las fotos del tarro están en `arte/`, junto con la escena de Blender de la que salen. Si cambia algo, se regeneran con `npm run imagenes`. Para hacer solo algunas, añade sus nombres: `npm run imagenes -- llenado boton`.
 

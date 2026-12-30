@@ -1,6 +1,6 @@
 // Genera las imágenes que pide Figma para publicar el widget:
 //   publicar/icono.png            128 × 128
-//   publicar/instantanea-en.png   el widget solo, con fondo transparente (y -es, en español)
+//   publicar/instantanea-en.png   solo el tarro, con fondo transparente (y -es, en español)
 //   publicar/portada-en.png       1920 × 1080 (la miniatura de la ficha en la Comunidad; y -es)
 //   publicar/pasos-en.png         1920 × 1080 (cómo funciona, en tres pasos: README y carrusel; y -es)
 //   publicar/una-a-una-en.png     1920 × 1080 (sacar las ideas de una en una; y -es)
@@ -146,16 +146,18 @@ img{position:absolute;left:-20px;top:-12px;width:168px}
 b{position:absolute;left:27px;top:60px;width:74px;height:43px;display:grid;place-items:center;font:400 27px/1 Mansalva;color:#23272B;transform:rotate(-1deg)}
 </style><img src="${ARTE}/42.png"><b>hush</b>`
 
-// ---------- instantánea: el widget solo, con fondo transparente ----------
-const SNAP_PAD = 20
+// ---------- instantánea: solo el tarro, con fondo transparente ----------
+// Es la foto de la tarjeta en la Comunidad y en el selector de widgets. Ahí se ve muy pequeña, y la
+// Comunidad puede estar en oscuro: los textos y botones del widget son oscuros y desaparecerían.
+const SNAP = { width: 440, height: 430, top: 34 }
 
 function snapshot(lang) {
-  const t = strings(lang)
   return `<!doctype html><html lang="${lang}"><meta charset="utf-8">
-<style>${BASE} html,body{background:transparent} body{display:inline-block;width:auto;height:auto;padding:${SNAP_PAD}px}</style>
-<body><div class="w">${widget(lang, { phase: 'open', question: t.suggestions[0], present: 9 }, 25, 8, 6)}</div>
-<script>document.fonts.ready.then(() => { document.title = String(Math.ceil(document.querySelector('.w').getBoundingClientRect().height)) })</script>
-</body></html>`
+<style>${BASE}
+html,body{background:transparent} body{width:${SNAP.width}px;height:${SNAP.height}px}
+img{position:absolute;left:0;top:-${SNAP.top}px;width:440px}
+b{position:absolute;left:125px;top:${188 - SNAP.top}px;width:190px;height:113px;display:grid;place-items:center;text-align:center;font:400 30px/1.05 Mansalva;transform:rotate(-.6deg);text-wrap:balance}
+</style><body><img src="${ARTE}/42.png"><b>${esc(strings(lang).suggestions[0])}</b></body></html>`
 }
 
 // ---------- portada ----------
@@ -337,16 +339,6 @@ function edge(args) {
   return spawnSync(EDGE, [...BASE_ARGS, `--user-data-dir=${join(tmpdir(), `hushjar-edge-${Date.now()}-${shots++}`)}`, ...args], { encoding: 'utf8', timeout: 120000, maxBuffer: 64 * 1024 * 1024 })
 }
 
-// Carga la página y devuelve el alto que escribe en el título (para ajustar la captura al widget).
-function measure(name, html) {
-  const page = join(srcDir, `${name}.html`)
-  writeFileSync(page, html)
-  const run = edge(['--dump-dom', pathToFileURL(page).href])
-  const found = /<title>(\d+)<\/title>/.exec(run.stdout || '')
-  if (!found) throw new Error(`No he podido medir ${name}\n${run.stderr}`)
-  return Number(found[1])
-}
-
 function shoot(name, html, width, height, { scale = 1, transparent = false } = {}) {
   if (!wanted(name)) return
   const page = join(srcDir, `${name}.html`)
@@ -369,11 +361,7 @@ shoot('icono', icon, 128, 128)
 shoot('llenado', filling, 1920, 560)
 if (wanted('papel')) for (const [nombre, hex] of Object.entries(PAPELES)) writeFileSync(join(outDir, `papel-${nombre}.svg`), slip(hex))
 for (const lang of ['en', 'es']) {
-  if (wanted(`instantanea-${lang}`)) {
-    const html = snapshot(lang)
-    const height = measure(`instantanea-${lang}`, html)
-    shoot(`instantanea-${lang}`, html, 440 + SNAP_PAD * 2, height + SNAP_PAD * 2, { scale: 2, transparent: true })
-  }
+  shoot(`instantanea-${lang}`, snapshot(lang), SNAP.width, SNAP.height, { scale: 2, transparent: true })
   shoot(`portada-${lang}`, cover(lang), 1920, 1080)
   shoot(`pasos-${lang}`, steps(lang), 1920, 1080)
   shoot(`una-a-una-${lang}`, oneByOne(lang), 1920, 1080)
