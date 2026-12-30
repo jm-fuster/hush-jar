@@ -78,7 +78,7 @@ Cada columna tiene su propia sección en el tablero, con las notas de su color. 
 - Las notas las crea el Figma de quien dirige, con la firma oculta. Si alguien vuelve a mostrarla, verá el nombre de quien dirige, no el de quien escribió.
 - No se conecta a internet. El manifiesto declara `"allowedDomains": ["none"]`, así que nada sale de Figma.
 
-La lista completa de qué se guarda y dónde está en las [respuestas de seguridad de datos](hush-jar/publicar/ficha.md#seguridad-de-datos) que preparamos para la ficha de la Comunidad.
+En [Privacidad](#privacidad) está qué guarda, dónde y hasta cuándo.
 
 ## Instalarlo
 
@@ -91,6 +91,61 @@ Si prefieres usarlo desde el código en Figma Desktop:
 3. Insértalo desde **Widgets → Desarrollo → Hush Jar**. El primer tarro sale en inglés: cámbialo a español en **Language** dentro del menú del widget.
 
 La versión ya construida (`hush-jar/dist/code.js`) está en el repositorio, así que para probarlo no hace falta compilar nada. Un widget en desarrollo solo funciona para quien lo ha importado, así que para una sesión con tu equipo hace falta la versión de la Comunidad.
+
+## Ayuda
+
+### Quien dirigía la sesión se ha ido. ¿Quién puede abrir el tarro?
+
+Cualquiera puede tomar el relevo: selecciona el tarro y elige **Dirigir yo la sesión** en su menú. Todo el mundo verá el cambio en el tarro. Si la sesión la empezó otra persona, solo podrás abrirlo mientras haya alguien más contigo en el tablero. Así nadie lee las ideas a solas.
+
+### Pone «Esto es una copia del tarro»
+
+Alguien ha duplicado el tarro, o lo ha cortado y pegado.
+
+- **Si está duplicado,** vuelve al tarro original. De una copia no se pueden sacar las ideas.
+- **Si está cortado y pegado,** quien empezó la sesión puede pulsar **He movido el tarro: recuperarlo**. No pulses antes **Empezar un tarro nuevo**, porque borra las ideas que hay dentro.
+
+Para mover un tarro sin que salga este aviso, arrástralo.
+
+### Ha llegado una idea con el tarro ya abierto
+
+Espera dentro. Quien dirige puede pulsar **Sacar la idea tardía** o dejarla para la ronda siguiente. Saldrá en una sección aparte, con la pregunta a la que respondía.
+
+### No puedo editar mi idea
+
+Puedes editarla o retirarla hasta que se abra el tarro, y solo en el ordenador donde la escribiste. La lista de cuáles son tuyas se guarda ahí, nunca en el tarro.
+
+### Mi tarro no tiene las novedades
+
+Los tarros que ya están en un tablero siguen con la versión con la que se pusieron. Inserta uno nuevo para tener la última.
+
+### ¿Puede alguien saber qué he escrito?
+
+Hush Jar no guarda quién escribió cada idea, así que quien dirige no puede consultarlo y yo tampoco. Te puede delatar la propia idea, si cuenta algo que solo sabes tú, o que haya escrito muy poca gente.
+
+### ¿Te pasa otra cosa?
+
+[Abre una issue](https://github.com/jm-fuster/hush-jar/issues) y cuenta qué esperabas, qué ha pasado y si usas Figma en el navegador o en la aplicación de escritorio. Las issues son públicas: no pongas nombres ni ideas de tu equipo.
+
+## Privacidad
+
+Hush Jar no tiene servidores ni analítica, y no puede conectarse a internet. Lo que necesita para funcionar se guarda en dos sitios.
+
+**En el archivo de FigJam, dentro del tarro:**
+
+| Qué | Hasta cuándo |
+|---|---|
+| El texto de cada idea, con una clave al azar y su columna | Hasta que sale como nota. Si se sacan de una en una, queda una copia de la última hasta que se vota o se prepara otra ronda |
+| Una marca al azar por cada persona que ha escrito, para contarlas | Hasta que se prepara la ronda siguiente |
+| Los votos, con esa misma marca | Hasta que se cierra la votación. Las ideas más votadas y sus totales quedan hasta la ronda siguiente |
+| El nombre y el identificador de Figma de quien empezó la sesión y de quien la dirige | Hasta que se vacía o se borra el tarro |
+| La pregunta, el formato, los nombres de las columnas, cuántas personas había en el tablero y qué notas salieron del tarro | Hasta que cambian en otra ronda, o se vacía o se borra el tarro |
+
+**En tu ordenador, en el almacenamiento local de Figma:** la marca al azar con la que se te cuenta, las claves de tus ideas, el último idioma que elegiste y la idea que dejes a medias, hasta que la eches al tarro o la borres. La marca y el idioma no se borran solos.
+
+Quien dirige puede borrar lo que hay en el tarro con **Vaciar el tarro y empezar de cero**, en su menú. Las notas que ya están en el tablero se quedan.
+
+<sub>Última actualización: 30 de diciembre de 2026.</sub>
 
 ## Desarrollo
 
@@ -129,8 +184,6 @@ El manual de uso y de publicación está en [`hush-jar/README.md`](hush-jar/READ
 ## Estado
 
 La versión 0.7 está en la Comunidad y es la misma de este repositorio. Trajo el tarro de vidrio, las ideas de una en una, tus propias columnas y los votos escritos en cada nota.
-
-Los tarros que ya estén en un tablero siguen con la versión con la que se pusieron. Inserta uno nuevo para tener la última.
 
 Límite conocido: si alguien duplica el archivo entero de FigJam, el tarro del duplicado no puede saber que es una copia. Quien empezó la sesión podría abrirlo allí sin que se vea en el original.
 

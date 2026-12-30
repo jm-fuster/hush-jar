@@ -78,7 +78,7 @@ Each column gets its own section on the board, with stickies in its colour. You 
 - The facilitator's Figma creates the stickies, with the author label hidden. If someone turns the label back on, they see the facilitator's name, not the writer's.
 - No network access. The manifest declares `"allowedDomains": ["none"]`, so nothing leaves Figma.
 
-The full list of what gets stored, and where, is in the [data security answers](hush-jar/publicar/ficha.md#seguridad-de-datos) prepared for the Community listing.
+[Privacy](#privacy) lists what it stores, where, and until when.
 
 ## Install
 
@@ -91,6 +91,61 @@ To run it from source in Figma Desktop instead:
 3. Insert it from **Widgets → Development → Hush Jar**. The first jar starts in English; switch to Spanish under **Language** in the widget's menu.
 
 The built bundle (`hush-jar/dist/code.js`) is committed, so there's no build step to try it. A widget in development only works for the person who imported it, so a session with your team needs the Community version.
+
+## Help
+
+### Whoever was leading the session has left. Who can open the jar?
+
+Anyone can take over: select the jar and pick **Lead the session myself** from its menu. Everyone will see the change on the jar. If someone else started the session, you can only open it while another person is on the board with you, so nobody gets to read the ideas alone.
+
+### It says “This is a copy of the jar”
+
+The jar was either duplicated or cut and pasted.
+
+- **Duplicated:** go back to the original jar. A copy won't let the ideas out.
+- **Cut and pasted:** the person who started the session can press **I moved the jar: recover it**. Don't press **Start a new jar** first, because that deletes the ideas inside.
+
+To move a jar without seeing this message, drag it.
+
+### An idea came in after the jar was opened
+
+It waits inside. The facilitator can press **Take out the late idea** or leave it for the next round. It gets its own section on the board, with the question it was answering.
+
+### I can't edit my idea
+
+You can edit or remove an idea until the jar is opened, and only on the computer where you wrote it. The list of which ideas are yours is kept there, never in the jar.
+
+### My jar doesn't have the latest features
+
+Jars already on a board keep the version they were placed with. Insert a new one to get the latest.
+
+### Can anyone find out what I wrote?
+
+Hush Jar doesn't store who wrote each idea, so the facilitator can't look it up and neither can I. The idea itself can give you away if it mentions something only you know, or if very few people have written.
+
+### Something else?
+
+[Open an issue](https://github.com/jm-fuster/hush-jar/issues) and say what you expected, what happened, and whether you use Figma in the browser or the desktop app. Issues are public, so please leave out your team's names and ideas.
+
+## Privacy
+
+Hush Jar has no servers or analytics, and it can't connect to the internet. What it needs to work is stored in two places.
+
+**In the FigJam file, inside the jar:**
+
+| What | Until |
+|---|---|
+| The text of each idea, with a random key and its column | It comes out as a sticky. If you take ideas out one by one, a copy of the last one stays until you vote or start another round |
+| A random token for each person who has written, to count them | The next round is set up |
+| Votes, under that same token | Voting closes. The top ideas and their totals stay until the next round |
+| The Figma name and user ID of whoever started the session and whoever leads it | The jar is emptied or deleted |
+| The question, the format, the column names, how many people were on the board and which stickies came out of the jar | They change in another round, or the jar is emptied or deleted |
+
+**On your computer, in Figma's local storage:** the random token that counts you, the keys of your own ideas, your last chosen language and any idea you left half-written, until you drop it in the jar or delete it. Hush Jar doesn't delete the token or the language.
+
+The facilitator can clear a jar with **Empty the jar and start over**, in its menu. Stickies already on the board stay there.
+
+<sub>Last updated: 30 December 2026.</sub>
 
 ## Development
 
@@ -129,8 +184,6 @@ The step-by-step testing and publishing guide is in [`hush-jar/README.md`](hush-
 ## Status
 
 Version 0.7 is on the Community, and it's the one in this repository. It brought the glass jar, ideas one by one, your own columns and the votes written on each sticky.
-
-Jars already on a board keep the version they were placed with. Insert a new one to get the latest.
 
 Known gap: if someone duplicates the whole FigJam file, the jar in the duplicate can't tell it's a copy. Whoever started the session could open it there without the original showing it.
 
