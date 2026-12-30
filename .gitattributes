@@ -1,0 +1,4 @@
+# Páginas auxiliares que no forman parte del widget: las plantillas de las imágenes
+# de la ficha y las vistas previas. Sin esto GitHub presenta el proyecto como HTML.
+hush-jar/publicar/fuentes/*.html -linguist-detectable
+hush-jar/scripts/*.html -linguist-detectable
