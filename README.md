@@ -187,7 +187,7 @@ The step-by-step testing and publishing guide is in [`hush-jar/README.md`](hush-
 
 ## Status
 
-Version 0.7 is on the Community. This repository is at 0.8, which is still being tested: it adds the “I’m done” button and a date for collecting ideas over several days.
+Version 0.8 is on the Community, and it's the one in this repository. It adds the “I’m done” button and a date for collecting ideas over several days. Jars already on a board keep the version they were placed with: insert a new one to get these changes.
 
 Known gap: if someone duplicates the whole FigJam file, the jar in the duplicate can't tell it's a copy. Whoever started the session could open it there without the original showing it.
 

@@ -187,7 +187,7 @@ El manual de uso y de publicación está en [`hush-jar/README.md`](hush-jar/READ
 
 ## Estado
 
-La versión 0.7 está en la Comunidad. Este repositorio va por la 0.8, que está en pruebas: añade el botón «He terminado» y la fecha para recoger ideas durante varios días.
+La versión 0.8 está en la Comunidad y es la misma que hay en este repositorio. Añade el botón «He terminado» y la fecha para recoger ideas durante varios días. Los tarros que ya estaban en un tablero siguen con su versión: para tener estos cambios, inserta uno nuevo.
 
 Límite conocido: si alguien duplica el archivo entero de FigJam, el tarro del duplicado no puede saber que es una copia. Quien empezó la sesión podría abrirlo allí sin que se vea en el original.
 
