@@ -1,4 +1,4 @@
-// Hush Jar (v0.7)
+// Hush Jar (v0.8)
 // Tarro de ideas para FigJam: cada persona escribe en privado y quien dirige abre el tarro
 // cuando quiere; las ideas salen barajadas como notas sin firma, agrupadas por columna.
 //
@@ -155,6 +155,10 @@ const HAND = 'Mansalva' // la letra de la etiqueta
 const LANG_KEY = 'hushjar:idioma'
 const MAX_VOTES = 3
 const MAX_LABEL = 40
+// Hasta cuántos días por delante se puede poner la fecha en que se abre el tarro.
+const MAX_DAYS = 60
+// Valor de `present` cuando ya no dice cuánta gente falta: alguien ha escrito y se ha ido.
+const GONE = -1
 const STICKY_STEP = 260
 const TOP_IDEAS = 3
 const TOP_IDEAS_WITH_TIES = 5
@@ -191,6 +195,27 @@ function newJarId(): string {
   let id = ''
   for (let i = 0; i < 4; i++) id += Math.floor(Math.random() * 0x100000000).toString(36)
   return id
+}
+
+// La fecha en que se abre el tarro se guarda como «2027-01-08», sin hora, para que todo el mundo lea
+// el mismo día viva donde viva. `today` es el día en el ordenador de quien pulsa: solo en handlers.
+function today(): string {
+  const now = new Date()
+  return new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())).toISOString().slice(0, 10)
+}
+
+function addDays(day: string, n: number): string {
+  const [y, m, d] = day.split('-').map(Number)
+  return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10)
+}
+
+function weekday(day: string): number {
+  return new Date(`${day}T00:00:00Z`).getUTCDay()
+}
+
+function dayName(t: Strings, day: string): string {
+  const [, m, d] = day.split('-').map(Number)
+  return t.day(weekday(day), d, m - 1)
 }
 
 // Un doble clic no debe abrir el tarro (ni cerrar la votación) dos veces.
@@ -451,6 +476,17 @@ function IdeaCard(props: { title: string; column?: string; hex: string; text: st
   )
 }
 
+// Un botón cuadrado con una flecha, para cambiar de día.
+function Arrow(props: { label: string; onClick: () => Promise<void> | void }) {
+  return (
+    <AutoLayout width={40} height={40} cornerRadius={7} fill="#FFFFFF" stroke="#B9BEC3" horizontalAlignItems="center" verticalAlignItems="center" hoverStyle={{ fill: '#E9ECEE' }} onClick={props.onClick}>
+      <Text fontFamily={UI} fontSize={20} fontWeight={600} fill={INK}>
+        {props.label}
+      </Text>
+    </AutoLayout>
+  )
+}
+
 function Heading(props: { children: string }) {
   return (
     <Text fontFamily={UI} fontSize={16} fontWeight={700} fill={INK} width="fill-parent">
@@ -480,8 +516,14 @@ function HushJar() {
   const people = useSyncedMap<number>('people')
   const [labels, setLabels] = useSyncedState<{ [key: string]: string }>('labels', {})
   const [ownColumns, setOwnColumns] = useSyncedState<number>('ownColumns', 3)
-  // Cuántas personas tenían el archivo abierto la última vez que alguien tocó el tarro.
+  // Quién ha avisado de que ya no va a escribir más, con el mismo token al azar que `people`.
+  const finished = useSyncedMap<number>('finished')
+  // Cuántas personas tenían el archivo abierto la última vez que alguien tocó el tarro (o GONE).
   const [present, setPresent] = useSyncedState<number>('present', 0)
+  // Si se recogen ideas durante varios días: el día en que se abrirá el tarro. Nadie lo abre solo.
+  const [until, setUntil] = useSyncedState<string>('until', '')
+  // Quien dirige ha pulsado «Abrir el tarro» antes de ese día.
+  const [early, setEarly] = useSyncedState<boolean>('early', false)
   const [vote, setVote] = useSyncedState<Vote | null>('vote', null)
   const votes = useSyncedMap<string[]>('votes')
   // El nodo en el que se pulsó «Empezar». Si no coincide con este, esto es una copia.
@@ -499,7 +541,12 @@ function HushJar() {
   // Una retro sin título se llama como su formato, en el idioma que tenga el tarro en cada momento.
   const title = question || format.name
   const ideas = slips.size
-  const writers = people.keys().filter((key) => key.indexOf(`${round}:`) === 0).length
+  const inRound = (map: SyncedMap<number>) => map.keys().filter((key) => key.indexOf(`${round}:`) === 0).length
+  const writers = inRound(people)
+  const doneCount = inRound(finished)
+  // «3 de 5» solo tiene sentido si las 5 están a la vez en el tablero. Si cada cual escribe cuando
+  // puede, «3 de 3» haría creer que no falta nadie.
+  const allHere = (n: number) => present > 1 && present >= n
   // Se puede volver a la preparación mientras nadie haya escrito en esta ronda (las ideas que
   // llegaron tarde de la anterior no cuentan: saldrán igual).
   const isCopy = !!home && home !== nodeId
@@ -540,14 +587,20 @@ function HushJar() {
   }
 
   // figma.activeUsers solo se puede leer dentro de un handler: se apunta cada vez que alguien
-  // toca el tarro, para enseñar «2 de 5 han escrito».
-  function notePresent() {
+  // toca el tarro, para enseñar «2 de 5 han escrito». `acted` es cuántas personas han escrito (o
+  // votado) ya: si son más de las que hay, alguna se ha ido, y hasta que se vuelva a empezar
+  // (`fresh`) no se puede saber cuántas faltan.
+  function notePresent(acted: number, fresh = false) {
+    if (present === GONE && !fresh) return
+    let here = 0
     try {
-      const n = figma.activeUsers.length
-      if (n > 0 && n !== present) setPresent(n)
+      here = figma.activeUsers.length
     } catch (e) {
       // Sin activeUsers se enseña solo el número de personas que han escrito.
     }
+    if (here < 1) return
+    const next = !fresh && acted > Math.min(here, present || here) ? GONE : here
+    if (next !== present) setPresent(next)
   }
 
   // Quien toma el relevo no puede abrir a solas un tarro que empezó otra persona.
@@ -639,7 +692,9 @@ function HushJar() {
     if (!starter || !slips.size) setStarter(current)
     if (!jarId) setJarId(newJarId())
     setHome(nodeId)
-    notePresent()
+    // Si se ha cambiado la pregunta, quien dijo que había terminado no la ha visto.
+    for (const key of finished.keys()) finished.delete(key)
+    notePresent(0, true)
     setPhase('open')
   }
 
@@ -666,7 +721,7 @@ function HushJar() {
     const mineKey = `${storageKey}:mias`
     const draftKey = `${storageKey}:borrador`
     let draft: { r: number; t: string; c: string } | null = null
-    notePresent()
+    notePresent(Math.max(writers, doneCount))
     let token: string | undefined
     let mineKeys: string[] = []
     try {
@@ -718,6 +773,8 @@ function HushJar() {
       columns: columnsFor(format),
       mine: myIdeas(),
       draft,
+      finished: !!token && finished.has(`${round}:${token}`),
+      when: until ? t.panelWhen(dayName(t, until)) : '',
     })
 
     await new Promise<void>((resolve) => {
@@ -753,8 +810,12 @@ function HushJar() {
 
       // `stamp` identifica el momento del tarro: cambia si se abre, si salen las tardías o si
       // empieza otra ronda. Si no se puede aplicar, `undo` deshace lo apuntado y la ventana conserva
-      // el texto.
-      const later = (run: (live: boolean, late: boolean, stamp: string) => void, undo?: () => void) => {
+      // el texto. Con `undo` no se aplica si la pregunta ya no es la que enseña la ventana.
+      const later = (
+        run: (live: boolean, late: boolean, stamp: string) => void,
+        undo?: () => void,
+        why = { setup: t.questionInProgress, changed: t.questionChanged },
+      ) => {
         const reject = (text: string, fresh?: typeof shown) => {
           pending = null
           if (undo) undo()
@@ -779,12 +840,12 @@ function HushJar() {
             const late = state.phase === 'revealed' || roundNow !== openedIn
             // Una idea nueva no puede acabar bajo una pregunta que su autor no ha visto.
             if (undo && !late) {
-              if (state.phase === 'setup') return reject(t.questionInProgress)
+              if (state.phase === 'setup') return reject(why.setup)
               const nowQuestion: string = state.question || ''
               const f = formatById(formatsIn(t, state.labels || {}, state.ownColumns || 3), state.format || 'single')
               if (nowQuestion !== shown.question || columnIds(f) !== columnIds(shown.format)) {
                 shown = { question: nowQuestion, format: f, title: nowQuestion || f.name }
-                return reject(t.questionChanged, shown)
+                return reject(why.changed, shown)
               }
             }
             try {
@@ -830,6 +891,26 @@ function HushJar() {
           return
         }
         if (pending) return // una operación cada vez; la ventanita bloquea los botones mientras tanto
+
+        if (msg.type === 'finished') {
+          later((live, late) => {
+            // Con el tarro ya abierto no hay a quién avisar: solo se cierra la ventana.
+            if (!late && token) finished.set(`${roundNow}:${token}`, 1)
+            if (!live) return
+            pending = null
+            if (!late) figma.notify(t.finishedNoted)
+            finish()
+          }, () => {}, { setup: t.waitForQuestion, changed: t.lookAgain })
+          return
+        }
+
+        if (msg.type === 'unfinished') {
+          later((live) => {
+            if (token) finished.delete(`${roundNow}:${token}`)
+            if (live) figma.ui.postMessage({ type: 'unfinished' })
+          })
+          return
+        }
 
         const key = String(msg.key || '')
         const text = String(msg.text || '').trim().slice(0, MAX_CHARS)
@@ -910,6 +991,29 @@ function HushJar() {
     } catch (e) {
       figma.notify(t.timerFailed)
     }
+  }
+
+  // ---------- varios días ----------
+
+  // Propone el siguiente día laborable; con las flechas se cambia.
+  async function pickDay() {
+    if (!onlyFacilitator()) return
+    let day = addDays(today(), 1)
+    while (weekday(day) === 0 || weekday(day) === 6) day = addDays(day, 1)
+    setUntil(day)
+    figma.notify(t.dayPicked)
+  }
+
+  async function moveDay(step: number) {
+    if (!until || !onlyFacilitator()) return
+    const now = today()
+    const next = addDays(until, step)
+    if (next < now) setUntil(now)
+    else if (next <= addDays(now, MAX_DAYS)) setUntil(next)
+  }
+
+  async function clearDay() {
+    if (onlyFacilitator()) setUntil('')
   }
 
   // ---------- abrir el tarro ----------
@@ -999,14 +1103,15 @@ function HushJar() {
   // Sin `how`, pregunta cómo sacar las ideas (y avisa si ha escrito poca gente).
   async function openJar(how?: 'all' | 'one') {
     if (!canOpenJar()) return
-    notePresent()
     const entries = slips.entries()
     if (!entries.length) {
       figma.notify(t.emptyJar)
       if (phase === 'confirm') setPhase('open') // quien había escrito ha retirado su idea
       return
     }
-    if (!how && (writers < MIN_PEOPLE || entries.length > 1)) {
+    const tooSoon = !!until && today() < until
+    if (!how && (writers < MIN_PEOPLE || entries.length > 1 || tooSoon)) {
+      setEarly(tooSoon)
       setPhase('confirm')
       return
     }
@@ -1239,6 +1344,7 @@ function HushJar() {
       return
     }
     for (const key of votes.keys()) votes.delete(key)
+    notePresent(0, true)
     // En la segunda votación, los votos de la primera no deben influir.
     if (reveal && reveal.notes) {
       const written = await writeVotes(await revealedStickies(), {})
@@ -1254,6 +1360,7 @@ function HushJar() {
       return
     }
     const turn = newWindowTurn()
+    notePresent(votes.size)
     const max = Math.min(maxVotes, notes.length)
     const tokenKey = `${storageKey}:persona`
     let token: string | undefined
@@ -1363,8 +1470,8 @@ function HushJar() {
   async function newRound() {
     if (!onlyFacilitator()) return
     for (const [key, slip] of slips.entries()) if (!slip.q) slips.set(key, { ...slip, q: title })
-    for (const key of people.keys()) people.delete(key)
-    for (const key of votes.keys()) votes.delete(key)
+    for (const map of [people, finished, votes]) for (const key of map.keys()) map.delete(key)
+    setUntil('')
     setVote(null)
     setRound(round + 1)
     setReveal(null)
@@ -1377,9 +1484,8 @@ function HushJar() {
 
   // Deja el tarro sin ideas y sin nadie al mando. Con `keepSetup` conserva formato, columnas y pregunta.
   function wipe(keepSetup: boolean) {
-    for (const key of slips.keys()) slips.delete(key)
-    for (const key of people.keys()) people.delete(key)
-    for (const key of votes.keys()) votes.delete(key)
+    for (const map of [slips, people, finished, votes]) for (const key of map.keys()) map.delete(key)
+    setUntil('')
     setVote(null)
     setPresent(0)
     setReveal(null)
@@ -1520,6 +1626,8 @@ function HushJar() {
   const revealedCounts = phase === 'revealed' && reveal && reveal.counts ? reveal.counts : null
   // Con una sola idea no hay nada que votar.
   const canVote = !(reveal && reveal.notes && reveal.notes.length < 2)
+  // Figma da 100 px de alto a una caja vacía: si no hay nada que contar, la caja no se pone.
+  const showWrote = writers > 0 || (allHere(0) && !until)
   const suggest = !multi && (!question || t.suggestions.indexOf(question) >= 0)
   // Con el relevo a la vista (abajo), aquí basta con la ronda.
   const footer = [round > 1 || phase !== 'setup' ? t.round(round) : '', facilitator && !relieved ? t.ledBy(facilitator.name) : ''].filter((x) => !!x).join(' · ')
@@ -1600,24 +1708,59 @@ function HushJar() {
             <Button label={t.write} onClick={writeIdea} />
             <Button label={t.open} tone="secondary" onClick={() => once(() => openJar())} />
           </AutoLayout>
-          <AutoLayout direction="horizontal" width="fill-parent" spacing="auto" verticalAlignItems="center">
+          <AutoLayout direction="horizontal" width="fill-parent" spacing="auto" verticalAlignItems="start">
             <Text fontFamily={UI} fontSize={16} fontWeight={700} fill={INK}>
               {t.ideas(ideas)}
             </Text>
-            {present || writers ? (
-              <Text fontFamily={UI} fontSize={16} fontWeight={500} fill={INK}>
-                {present ? t.wroteOf(writers, Math.max(present, writers)) : t.people(writers)}
-              </Text>
+            {showWrote || doneCount ? (
+              <AutoLayout direction="vertical" spacing={4} horizontalAlignItems="end">
+                {showWrote ? (
+                  <Text fontFamily={UI} fontSize={16} fontWeight={500} fill={INK}>
+                    {allHere(writers) && !until ? t.wroteOf(writers, present) : t.wrote(writers)}
+                  </Text>
+                ) : null}
+                {doneCount ? (
+                  <Text fontFamily={UI} fontSize={16} fontWeight={allHere(doneCount) && !until && doneCount === present ? 700 : 500} fill={INK}>
+                    {allHere(doneCount) && !until ? t.finishedOf(doneCount, present) : t.finished(doneCount)}
+                  </Text>
+                ) : null}
+              </AutoLayout>
             ) : null}
           </AutoLayout>
-          <AutoLayout direction="horizontal" width="fill-parent" spacing={6} verticalAlignItems="center">
-            <Text fontFamily={UI} fontSize={15} fontWeight={500} fill={MUTED} width="fill-parent">
-              {t.timer}
-            </Text>
-            {TIMER_MINUTES.map((m) => (
-              <Chip key={`t${m}`} label={`${m} min`} active={false} onClick={() => startTimer(m)} />
-            ))}
-          </AutoLayout>
+          {until ? (
+            <AutoLayout direction="vertical" width="fill-parent" spacing={8}>
+              <Hint>{t.opensOn}</Hint>
+              <AutoLayout direction="horizontal" width="fill-parent" spacing={8} verticalAlignItems="center">
+                <Arrow label="‹" onClick={() => moveDay(-1)} />
+                <Text fontFamily={UI} fontSize={17} fontWeight={700} fill={INK} width="fill-parent" horizontalAlignText="center">
+                  {dayName(t, until)}
+                </Text>
+                <Arrow label="›" onClick={() => moveDay(1)} />
+              </AutoLayout>
+              <AutoLayout width="fill-parent" height={36} cornerRadius={7} horizontalAlignItems="center" verticalAlignItems="center" hoverStyle={{ fill: '#E3E6E8' }} onClick={clearDay}>
+                <Text fontFamily={UI} fontSize={15} fontWeight={600} fill={INK}>
+                  {t.clearDay}
+                </Text>
+              </AutoLayout>
+            </AutoLayout>
+          ) : (
+            <AutoLayout direction="vertical" width="fill-parent" spacing={8}>
+              <AutoLayout direction="horizontal" width="fill-parent" spacing={6} verticalAlignItems="center">
+                <Text fontFamily={UI} fontSize={15} fontWeight={500} fill={MUTED} width="fill-parent">
+                  {t.timer}
+                </Text>
+                {TIMER_MINUTES.map((m) => (
+                  <Chip key={`t${m}`} label={`${m} min`} active={false} onClick={() => startTimer(m)} />
+                ))}
+              </AutoLayout>
+              <AutoLayout direction="horizontal" width="fill-parent" spacing={6} verticalAlignItems="center">
+                <Text fontFamily={UI} fontSize={15} fontWeight={500} fill={MUTED} width="fill-parent">
+                  {t.severalDays}
+                </Text>
+                <Chip label={t.pickDay} active={false} onClick={pickDay} />
+              </AutoLayout>
+            </AutoLayout>
+          )}
           {canGoBack ? (
             <AutoLayout padding={{ vertical: 6, horizontal: 10 }} cornerRadius={7} hoverStyle={{ fill: '#E3E6E8' }} onClick={goBack}>
               <Text fontFamily={UI} fontSize={15} fontWeight={600} fill={INK}>
@@ -1630,6 +1773,7 @@ function HushJar() {
 
       {phase === 'confirm' && !askReset ? (
         <AutoLayout direction="vertical" width="fill-parent" spacing={8}>
+          {early && until ? <Notice title={t.tooSoon(dayName(t, until))} text={t.tooSoonText} /> : null}
           {writers < MIN_PEOPLE ? <Notice title={writers === 0 ? t.nobodyWrote : t.onlyWrote(writers)} text={t.easyToGuess(MIN_PEOPLE)} /> : null}
           {ideas > 1 ? <Heading>{t.howToOpen(ideas)}</Heading> : null}
           {ideas > 1 ? <Button label={t.allAtOnce} onClick={() => once(() => openJar('all'))} /> : null}
@@ -1691,7 +1835,7 @@ function HushJar() {
                 <Button half label={t.showIdeas} tone="secondary" onClick={showIdeas} />
                 <Button half label={t.closeVote} tone="secondary" onClick={() => once(closeVote)} />
               </AutoLayout>
-              <Hint>{t.voters(votes.size)}</Hint>
+              <Hint>{votes.size && allHere(votes.size) ? t.votersOf(votes.size, present) : t.voters(votes.size)}</Hint>
             </AutoLayout>
           ) : null}
 

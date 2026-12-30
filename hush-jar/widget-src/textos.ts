@@ -39,6 +39,13 @@ export interface PanelStrings {
   savedIn: string
   next: string
   late: string
+  // avisar de que ya no vas a escribir más
+  finishLater: string
+  finished: string
+  finishAnyway: string
+  notFinished: string
+  alreadyFinished: string
+  unfinished: string
   editing: string
   edited: string
   removed: string
@@ -77,10 +84,19 @@ export interface Strings {
   // tarro abierto a ideas
   back: string
   ideas: (n: number) => string
-  people: (n: number) => string
   write: string
   open: string
   timer: string
+  // recoger ideas durante varios días (weekday: 0 = domingo; month: 0 = enero)
+  severalDays: string
+  pickDay: string
+  dayPicked: string
+  day: (weekday: number, date: number, month: number) => string
+  opensOn: string
+  clearDay: string
+  panelWhen: (day: string) => string
+  tooSoon: (day: string) => string
+  tooSoonText: string
   // confirmación con pocas personas
   nobodyWrote: string
   onlyWrote: (n: number) => string
@@ -101,7 +117,10 @@ export interface Strings {
   newRound: string
   ledBy: (name: string) => string
   // contador y columnas
+  wrote: (writers: number) => string
   wroteOf: (writers: number, present: number) => string
+  finished: (n: number) => string
+  finishedOf: (n: number, present: number) => string
   labelColumns: string
   nameColumns: string
   addColumn: string
@@ -111,6 +130,7 @@ export interface Strings {
   vote: (max: number) => string
   closeVote: string
   voters: (n: number) => string
+  votersOf: (n: number, present: number) => string
   topIdeas: string
   votesCount: (n: number) => string
   noVotes: string
@@ -143,6 +163,9 @@ export interface Strings {
   questionInProgress: string
   questionChanged: string
   draftKept: string
+  finishedNoted: string
+  waitForQuestion: string
+  lookAgain: string
   votesNotSaved: string
   onlyFacilitator: (name: string) => string
   pressStartFirst: string
@@ -178,8 +201,14 @@ const es: Strings = {
     close: 'Cerrar',
     saved: 'Guardada.',
     savedIn: 'Guardada en «{col}».',
-    next: 'Puedes escribir otra, cambiarla abajo o cerrar la ventana.',
+    next: 'Puedes escribir otra o cambiarla abajo. Cuando no tengas más, pulsa «He terminado».',
     late: 'El tarro ya estaba abierto: saldrá aparte, como idea tardía. Si prefieres que no salga, retírala abajo.',
+    finishLater: 'Seguir luego',
+    finished: 'He terminado',
+    finishAnyway: 'Terminar igualmente',
+    notFinished: 'Aún no he terminado',
+    alreadyFinished: 'Has avisado de que has terminado. Si se te ocurre algo más, puedes escribirlo.',
+    unfinished: 'Aviso quitado. Pulsa «He terminado» cuando acabes.',
     editing: 'Editando tu idea. Nadie más la verá hasta que se abra el tarro.',
     edited: 'Cambios guardados.',
     removed: 'Idea retirada del tarro.',
@@ -226,10 +255,19 @@ const es: Strings = {
   start: (round) => (round === 1 ? 'Empezar' : `Empezar la ronda ${round}`),
   back: '← Volver',
   ideas: (n) => (n === 1 ? '1 idea' : `${n} ideas`),
-  people: (n) => (n === 1 ? '1 persona' : `${n} personas`),
   write: 'Escribir una idea',
   open: 'Abrir el tarro',
   timer: 'Temporizador',
+  severalDays: 'Recoger ideas varios días',
+  pickDay: 'Elegir día',
+  dayPicked: 'El tarro no se abre solo: vuelve ese día y ábrelo tú.',
+  day: (weekday, date, month) =>
+    `${['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][weekday]} ${date} de ${['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][month]}`,
+  opensOn: 'Escribe cuando puedas. El tarro se abre el',
+  clearDay: 'Quitar la fecha',
+  panelWhen: (day) => `El tarro se abre el ${day}. Hasta entonces puedes volver las veces que quieras.`,
+  tooSoon: (day) => `El tarro se abría el ${day}`,
+  tooSoonText: 'Si lo abres ahora, puede que alguien se quede sin escribir.',
   nobodyWrote: 'Aún no ha escrito nadie en esta ronda',
   onlyWrote: (n) => (n === 1 ? 'Solo ha escrito 1 persona' : `Solo han escrito ${n} personas`),
   easyToGuess: (min) => `Con menos de ${min} personas es fácil adivinar quién escribió cada idea.`,
@@ -246,7 +284,10 @@ const es: Strings = {
   showIdeas: 'Ver las ideas',
   newRound: 'Nueva ronda',
   ledBy: (name) => `Dirige: ${name}`,
-  wroteOf: (w, p) => `${w} de ${p} ${p === 1 ? 'persona ha' : 'personas han'} escrito`,
+  wrote: (n) => (n === 1 ? '1 persona ha escrito' : `${n} personas han escrito`),
+  wroteOf: (w, p) => `${w} de ${p} personas han escrito`,
+  finished: (n) => (n === 1 ? '1 ha terminado' : `${n} han terminado`),
+  finishedOf: (n, p) => `${n} de ${p} ${n === 1 ? 'ha' : 'han'} terminado`,
   labelColumns: 'Columnas (puedes cambiarles el nombre)',
   nameColumns: 'Ponle nombre a cada columna:',
   addColumn: '+ Añadir columna',
@@ -255,6 +296,7 @@ const es: Strings = {
   vote: (max) => `Votar (${max === 1 ? '1 voto' : `${max} votos`} por persona)`,
   closeVote: 'Cerrar la votación',
   voters: (n) => (n === 0 ? 'Todavía no ha votado nadie' : n === 1 ? 'Ha votado 1 persona' : `Han votado ${n} personas`),
+  votersOf: (n, p) => `${n === 1 ? 'Ha' : 'Han'} votado ${n} de ${p} personas`,
   topIdeas: 'Las más votadas',
   votesCount: (n) => (n === 1 ? '1 voto' : `${n} votos`),
   noVotes: 'Nadie ha votado.',
@@ -281,6 +323,9 @@ const es: Strings = {
   questionInProgress: 'Quien dirige está cambiando la pregunta. Espera a que vuelva a empezar y échala otra vez.',
   questionChanged: 'La pregunta ha cambiado. Mira si tu idea sigue encajando y échala otra vez.',
   draftKept: 'Tu idea no se ha echado al tarro. La tendrás al volver a abrir la ventana.',
+  finishedNoted: 'El tarro ya cuenta que has terminado, sin tu nombre. Si se te ocurre algo más, vuelve a abrir la ventana.',
+  waitForQuestion: 'Quien dirige está cambiando la pregunta. Espera a que vuelva a empezar.',
+  lookAgain: 'La pregunta ha cambiado. Léela antes de terminar.',
   votesNotSaved: 'Los cambios en tus votos no se han guardado.',
   noNotesToVote: 'No encuentro las notas del tarro en el tablero. ¿Las habéis borrado?',
   onlyFacilitator: (name) => `Solo ${name} puede hacer esto: es quien dirige la sesión.`,
@@ -316,8 +361,14 @@ const en: Strings = {
     close: 'Close',
     saved: 'Saved.',
     savedIn: 'Saved in “{col}”.',
-    next: 'You can write another one, change it below or close this window.',
+    next: 'You can write another one or change it below. When you have no more, press “I’m done”.',
     late: 'The jar was already open, so it will come out separately, as a late idea. If you’d rather not, remove it below.',
+    finishLater: 'Finish later',
+    finished: 'I’m done',
+    finishAnyway: 'I’m done anyway',
+    notFinished: 'I’m not done yet',
+    alreadyFinished: 'You said you’re done. If you think of something else, you can still write it.',
+    unfinished: 'OK, you’re not done yet. Press “I’m done” when you finish.',
     editing: 'Editing your idea. No one else will see it until the jar is opened.',
     edited: 'Changes saved.',
     removed: 'Idea removed from the jar.',
@@ -363,10 +414,19 @@ const en: Strings = {
   start: (round) => (round === 1 ? 'Start' : `Start round ${round}`),
   back: '← Back',
   ideas: (n) => (n === 1 ? '1 idea' : `${n} ideas`),
-  people: (n) => (n === 1 ? '1 person' : `${n} people`),
   write: 'Write an idea',
   open: 'Open the jar',
   timer: 'Timer',
+  severalDays: 'Collect ideas for days',
+  pickDay: 'Pick a day',
+  dayPicked: 'The jar won’t open by itself: come back that day and open it.',
+  day: (weekday, date, month) =>
+    `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][weekday]}, ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][month]} ${date}`,
+  opensOn: 'Write whenever you can. The jar opens on',
+  clearDay: 'Remove the date',
+  panelWhen: (day) => `The jar opens on ${day}. Until then, come back as often as you like.`,
+  tooSoon: (day) => `The jar was due to open on ${day}`,
+  tooSoonText: 'If you open it now, someone may miss their chance to write.',
   nobodyWrote: 'Nobody has written yet this round',
   onlyWrote: (n) => (n === 1 ? 'Only 1 person has written' : `Only ${n} people have written`),
   easyToGuess: (min) => `With fewer than ${min} people, it’s easy to guess who wrote each idea.`,
@@ -383,7 +443,10 @@ const en: Strings = {
   showIdeas: 'Show the ideas',
   newRound: 'New round',
   ledBy: (name) => `Led by ${name}`,
-  wroteOf: (w, p) => `${w} of ${p} ${p === 1 ? 'person has' : 'people have'} written`,
+  wrote: (n) => (n === 1 ? '1 person has written' : `${n} people have written`),
+  wroteOf: (w, p) => `${w} of ${p} people have written`,
+  finished: (n) => (n === 1 ? '1 is done' : `${n} are done`),
+  finishedOf: (n, p) => `${n} of ${p} ${n === 1 ? 'is' : 'are'} done`,
   labelColumns: 'Columns (you can rename them)',
   nameColumns: 'Name each column:',
   addColumn: '+ Add column',
@@ -392,6 +455,7 @@ const en: Strings = {
   vote: (max) => `Vote (${max === 1 ? '1 vote' : `${max} votes`} each)`,
   closeVote: 'Close voting',
   voters: (n) => (n === 0 ? 'Nobody has voted yet' : n === 1 ? '1 person has voted' : `${n} people have voted`),
+  votersOf: (n, p) => `${n} of ${p} people have voted`,
   topIdeas: 'Top voted',
   votesCount: (n) => (n === 1 ? '1 vote' : `${n} votes`),
   noVotes: 'Nobody voted.',
@@ -418,6 +482,9 @@ const en: Strings = {
   questionInProgress: 'The facilitator is changing the question. Wait for them to start again, then drop your idea in.',
   questionChanged: 'The question has changed. Check that your idea still fits, then drop it in again.',
   draftKept: 'Your idea isn’t in the jar. You’ll find it when you open the window again.',
+  finishedNoted: 'The jar now shows one more person is done, without your name. If you think of something else, open the window again.',
+  waitForQuestion: 'The facilitator is changing the question. Wait for them to start again.',
+  lookAgain: 'The question has changed. Read it before you finish.',
   votesNotSaved: 'Your vote changes weren’t saved.',
   noNotesToVote: 'Can’t find the jar’s notes on the board. Were they deleted?',
   onlyFacilitator: (name) => `Only the facilitator, ${name}, can do this.`,

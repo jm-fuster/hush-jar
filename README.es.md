@@ -25,16 +25,20 @@ Lo habitual es tirar de Google Forms o Slido y luego pegar las respuestas en el 
 </p>
 
 1. **Prepara.** Elige un formato, escribe la pregunta y pulsa **Empezar**. Quien pulsa «Empezar» dirige la sesión.
-2. **Escribe.** Cada persona pulsa **Escribir una idea** y escribe en una ventana que solo ve ella. Puedes editar o retirar tus ideas hasta que se abra el tarro.
+2. **Escribe.** Cada persona pulsa **Escribir una idea** y escribe en una ventana que solo ve ella. Puedes editar o retirar tus ideas hasta que se abra el tarro. Cuando no tengas más, pulsa **He terminado**.
 3. **Abre.** Quien dirige pulsa **Abrir el tarro**. Las ideas salen al lado como notas normales de FigJam, mezcladas y sin nombre, listas para agrupar y votar.
 
 <p align="center">
   <img src="hush-jar/publicar/llenado.png" alt="El mismo tarro con 0, 3, 7, 14, 29 y 42 ideas dentro: se llena de papelitos según llegan">
 </p>
 
-El tarro enseña cuántas ideas hay dentro y cuántas personas han escrito, y se va llenando según llegan. Los papelitos se ven borrosos detrás del vidrio y nunca enseñan lo que ha escrito nadie.
+El tarro enseña cuántas ideas hay dentro, cuántas personas han escrito y cuántas han terminado, y se va llenando según llegan. Los papelitos se ven borrosos detrás del vidrio y nunca enseñan lo que ha escrito nadie.
 
 Desde el tarro también puedes poner el temporizador de FigJam (3, 5 o 10 minutos). Si has pulsado «Empezar» con el formato equivocado, **← Volver** te devuelve a la preparación mientras nadie haya escrito. **Nueva ronda** sirve para hacer la siguiente pregunta. Y si quien dirige tiene que irse, otra persona puede elegir **Dirigir yo la sesión** en el menú del widget.
+
+## En directo o durante varios días
+
+Si prefieres que cada persona escriba cuando pueda, pulsa **Elegir día** después de empezar. El tarro y la ventana privada dicen qué día se abre, y hasta entonces se puede volver a escribir, cambiar o retirar ideas. El tarro no se abre solo: lo abre quien dirige, y si lo intenta antes de ese día, el tarro avisa.
 
 ## Todas a la vez o de una en una
 
@@ -136,10 +140,10 @@ Hush Jar no tiene servidores ni analítica, y no puede conectarse a internet. Lo
 | Qué | Hasta cuándo |
 |---|---|
 | El texto de cada idea, con una clave al azar y su columna | Hasta que sale como nota. Si se sacan de una en una, queda una copia de la última hasta que se vota o se prepara otra ronda |
-| Una marca al azar por cada persona que ha escrito, para contarlas | Hasta que se prepara la ronda siguiente |
+| Una marca al azar por cada persona que ha escrito o ha pulsado «He terminado», para contarlas | Hasta que se prepara la ronda siguiente |
 | Los votos, con esa misma marca | Hasta que se cierra la votación. Las ideas más votadas y sus totales quedan hasta la ronda siguiente |
 | El nombre y el identificador de Figma de quien empezó la sesión y de quien la dirige | Hasta que se vacía o se borra el tarro |
-| La pregunta, el formato, los nombres de las columnas, cuántas personas había en el tablero y qué notas salieron del tarro | Hasta que cambian en otra ronda, o se vacía o se borra el tarro |
+| La pregunta, el formato, los nombres de las columnas, el día en que se abre, cuántas personas había en el tablero y qué notas salieron del tarro | Hasta que cambian en otra ronda, o se vacía o se borra el tarro |
 
 **En tu ordenador, en el almacenamiento local de Figma:** la marca al azar con la que se te cuenta, las claves de tus ideas, el último idioma que elegiste y la idea que dejes a medias, hasta que la eches al tarro o la borres. La marca y el idioma no se borran solos.
 
@@ -183,7 +187,7 @@ El manual de uso y de publicación está en [`hush-jar/README.md`](hush-jar/READ
 
 ## Estado
 
-La versión 0.7 está en la Comunidad y es la misma de este repositorio. Trajo el tarro de vidrio, las ideas de una en una, tus propias columnas y los votos escritos en cada nota.
+La versión 0.7 está en la Comunidad. Este repositorio va por la 0.8, que está en pruebas: añade el botón «He terminado» y la fecha para recoger ideas durante varios días.
 
 Límite conocido: si alguien duplica el archivo entero de FigJam, el tarro del duplicado no puede saber que es una copia. Quien empezó la sesión podría abrirlo allí sin que se vea en el original.
 

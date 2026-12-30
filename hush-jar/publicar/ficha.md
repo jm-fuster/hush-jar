@@ -7,14 +7,27 @@ Todo lo que pide Figma, listo para copiar y pegar. La Comunidad es internacional
 - [ ] Hacer una ronda completa de prueba con la versión actual (escribir, editar, retirar, «← Volver», abrir el tarro).
 - [ ] Activar la verificación en dos pasos en tu cuenta de Figma. No hace falta si entras con Google o con el inicio de sesión único de tu empresa.
 
-### Qué probar del aspecto nuevo (puedes hacerlo a solas)
+### Qué probar de la 0.8
+
+A solas:
+
+- [x] Escribir una idea y pulsar «He terminado»: la ventana se cierra y el tarro dice «1 ha terminado». Al volver a abrirla, lo recuerda y deja quitarlo.
+- [x] Pulsar «Elegir día»: sale el siguiente día laborable, con la fecha correcta. Cambiarlo con las flechas y quitarlo.
+- [x] Con una fecha puesta, pulsar «Abrir el tarro»: avisa de que aún no toca.
+
+Con otra persona en el tablero:
+
+- [ ] Las dos pulsan «He terminado»: el tarro dice «2 de 2 han terminado», en negrita.
+- [ ] La otra persona pulsa «Elegir día» o una flecha: no cambia nada y sale un aviso.
+
+### Qué probar del aspecto (puedes hacerlo a solas)
 
 - [ ] Escribir la pregunta en la etiqueta: una corta y una muy larga. Al hacer clic fuera, cabe entera.
 - [ ] Elegir «Retrospectiva», cambiar el nombre de una columna y pulsar «Empezar».
 - [ ] Echar varias ideas, una a una: hasta la 10.ª, con cada idea aparece un papel más en el tarro, sin parpadeos ni esperas largas.
 - [ ] En la ventana, el papelito toma el color de la columna que eliges y se lee bien.
 - [ ] Abrir el tarro **de una en una**: cada idea se lee debajo del tarro y su nota aparece al lado. Probar también «Sacar el resto».
-- [ ] Votar y cerrar la votación: se ven las más votadas y cada nota lleva escritos sus votos.
+- [x] Votar y cerrar la votación: se ven las más votadas y cada nota lleva escritos sus votos.
 - [ ] Elegir «Tus propias columnas», añadir una, quitar otra y ponerles nombre.
 
 ### Qué probar con más gente (con otra persona en el tablero)
@@ -30,21 +43,17 @@ Todo lo que pide Figma, listo para copiar y pegar. La Comunidad es internacional
 - [ ] Con la ventana de la otra persona abierta, pulsar «← Volver», cambiar la pregunta y empezar: su ventana le enseña la pregunta nueva y conserva su idea.
 - [ ] Pulsar «Nueva ronda» y que la otra persona tome el relevo desde el menú: puede preparar la ronda.
 
-## Novedades de la 0.7 (para el campo de notas de la versión)
+## Novedades de la 0.8 (para el campo de notas de la versión)
 
 **EN**
 
 ```text
 Jars already on your boards keep the version they were placed with. Insert a new Hush Jar to get these changes.
 
-• New look: a frosted glass jar that fills with slips of paper as ideas come in. You write the question on its label.
-• Take the ideas out one by one. Each one is shown under the jar, and the rest stay inside.
-• Your own columns: from 2 to 5, with the names you choose.
-• When voting closes, each voted sticky shows its votes. Ties are listed, and you can vote again.
-• Stickies your team has moved stay where they are.
-• Late ideas get their own section, under the question they answered.
-• If you close the window halfway through an idea, it's still there when you open it again.
-• A copy of a jar can't be opened, and everyone can see when someone else takes over the session.
+• "I'm done" button: the jar shows how many people have finished, without names, so the facilitator knows when to open it.
+• Collect ideas over several days: pick the day the jar opens and everyone can write when it suits them. The facilitator still opens it, and gets a warning before that day.
+• The count no longer says "3 of 3" when people write at different times.
+• While voting, the jar shows how many of the people on the board have voted.
 ```
 
 **ES**
@@ -52,14 +61,10 @@ Jars already on your boards keep the version they were placed with. Insert a new
 ```text
 Los tarros que ya tengas en un tablero siguen con la versión con la que los pusiste. Inserta un Hush Jar nuevo para tener estos cambios.
 
-• Aspecto nuevo: un tarro de vidrio esmerilado que se llena de papelitos según llegan las ideas. La pregunta se escribe en su etiqueta.
-• Las ideas se pueden sacar de una en una. Cada una se lee debajo del tarro y las demás esperan dentro.
-• Tus propias columnas: de 2 a 5, con los nombres que elijas.
-• Al cerrar la votación, cada nota votada lleva escritos sus votos. Se ven los empates y se puede votar otra vez.
-• Las notas que tu equipo ha movido se quedan donde están.
-• Las ideas tardías salen en su propia sección, con la pregunta a la que respondían.
-• Si cierras la ventana con una idea a medias, sigue ahí al volver a abrirla.
-• Una copia del tarro no se puede abrir, y todo el mundo ve si otra persona pasa a dirigir la sesión.
+• Botón «He terminado»: el tarro enseña cuántas personas han acabado, sin nombres, para que quien dirige sepa cuándo abrirlo.
+• Ideas durante varios días: elige el día en que se abre el tarro y cada persona escribe cuando le venga bien. Lo sigue abriendo quien dirige, y el tarro avisa si es antes de ese día.
+• El contador ya no dice «3 de 3» cuando cada persona escribe en un momento distinto.
+• Durante la votación, el tarro dice cuántas de las personas del tablero han votado.
 ```
 
 ## Pasos
@@ -111,7 +116,7 @@ Use it for retros, brainstorms and check-ins, or when you need an answer people 
 
 HOW IT WORKS
 1. Pick a format, write the question on the jar's label and press Start. Whoever presses Start is the facilitator.
-2. Everyone presses "Write an idea". You can edit or remove yours until the jar is opened.
+2. Everyone presses "Write an idea". You can edit or remove yours until the jar is opened. Press "I'm done" when you have no more.
 3. The facilitator opens the jar and chooses how the ideas come out: all at once, or one by one to talk about each of them.
 4. Vote on the ideas if you need to choose. Votes are anonymous too, and each voted sticky ends up showing its total.
 
@@ -130,7 +135,8 @@ HOW IT KEEPS IDEAS ANONYMOUS
 • The widget has no network access, so nothing leaves Figma.
 
 GOOD TO KNOW
-• The jar shows how many people have written: "3 of 5 people have written".
+• The jar shows how many people have written and how many are done, without names.
+• It also works over several days: pick a date and let everyone write when they can. The facilitator opens the jar on that day.
 • You can start FigJam's timer from the jar: 3, 5 or 10 minutes.
 • Ideas that arrive after the jar is opened wait inside. Take them out right away or in the next round.
 • Available in English and Spanish. Change it from the widget's menu.
@@ -145,7 +151,7 @@ Hush Jar recoge las ideas de tu equipo en FigJam sin nombres. Cada persona escri
 
 CÓMO FUNCIONA
 1. Elige un formato, escribe la pregunta en la etiqueta del tarro y pulsa Empezar. Quien pulsa Empezar dirige la sesión.
-2. Cada persona pulsa «Escribir una idea». Puedes editar o retirar las tuyas hasta que se abra el tarro.
+2. Cada persona pulsa «Escribir una idea». Puedes editar o retirar las tuyas hasta que se abra el tarro. Cuando no tengas más, pulsa «He terminado».
 3. Quien dirige abre el tarro y elige cómo salen las ideas: todas a la vez, o de una en una para comentarlas.
 4. Si hay que elegir, votad. Los votos también son anónimos, y cada nota votada acaba con su total escrito.
 
@@ -164,7 +170,8 @@ CÓMO MANTIENE EL ANONIMATO
 • El widget no se conecta a internet, así que nada sale de Figma.
 
 CONVIENE SABER
-• El tarro enseña cuántas personas han escrito: «3 de 5 personas han escrito».
+• El tarro enseña cuántas personas han escrito y cuántas han terminado, sin nombres.
+• También sirve para varios días: elige una fecha y cada persona escribe cuando pueda. Ese día, quien dirige abre el tarro.
 • El temporizador de FigJam se pone desde el tarro: 3, 5 o 10 minutos.
 • Las ideas que llegan con el tarro ya abierto esperan dentro. Sácalas en el momento o en la ronda siguiente.
 • Está en español y en inglés. El idioma se cambia en el menú del widget.
@@ -181,7 +188,7 @@ Datos para responder el formulario, sea cual sea la forma de sus preguntas.
 | ¿Se conecta a internet? | No. El manifiesto declara `"allowedDomains": ["none"]`. | No network access at all. |
 | ¿Envía datos a terceros o a servidores propios? | No. No hay analítica, publicidad ni servidores. | No data is sent anywhere. No analytics, ads or servers. |
 | ¿Qué datos de la persona usa? | El nombre y el ID de Figma de quien empieza la sesión y de quien la dirige, para enseñar «Dirige: nombre» y que solo esa persona pueda abrir el tarro. También cuántas personas hay en el tablero, solo el número, para «3 de 5 han escrito». | The Figma name and ID of whoever starts and leads the session, to show who leads it and to let only them open the jar. Also how many people are on the board (just the number), for "3 of 5 have written". |
-| ¿Qué guarda dentro del archivo? | En el propio widget: el texto de cada idea (con una clave al azar y su columna, sin autor ni hora), la pregunta, el formato, quién empezó y quién dirige, y un recuento anónimo de personas. Durante la votación, los votos bajo una marca al azar, sin nombre; se borran al cerrarla y quedan solo los totales de las más votadas. Al abrir el tarro, las ideas pasan a ser notas del tablero y se borran del widget; si salen de una en una, guarda una copia de la última para enseñarla debajo del tarro. | Inside the widget, in the file: each idea's text (random key and column, no author or time), the question, the format, who started and who leads the session, and an anonymous head count. While voting is open, votes under a random token with no name; they are deleted when voting closes, and only the totals of the top ideas remain. When the jar is opened, ideas become regular stickies and are removed from the widget; when they come out one by one, it keeps a copy of the latest one to show it under the jar. |
+| ¿Qué guarda dentro del archivo? | En el propio widget: el texto de cada idea (con una clave al azar y su columna, sin autor ni hora), la pregunta, el formato, quién empezó y quién dirige, el día en que se abre y un recuento anónimo de personas (cuántas han escrito y cuántas han terminado). Durante la votación, los votos bajo una marca al azar, sin nombre; se borran al cerrarla y quedan solo los totales de las más votadas. Al abrir el tarro, las ideas pasan a ser notas del tablero y se borran del widget; si salen de una en una, guarda una copia de la última para enseñarla debajo del tarro. | Inside the widget, in the file: each idea's text (random key and column, no author or time), the question, the format, who started and who leads the session, the day it opens, and an anonymous head count (how many have written and how many are done). While voting is open, votes under a random token with no name; they are deleted when voting closes, and only the totals of the top ideas remain. When the jar is opened, ideas become regular stickies and are removed from the widget; when they come out one by one, it keeps a copy of the latest one to show it under the jar. |
 | ¿Qué guarda en el ordenador de cada persona? | En el almacenamiento local de Figma: una marca al azar para contar personas sin saber quiénes son, las claves de sus propias ideas (para editarlas o retirarlas), la idea que dejes a medias y el último idioma elegido. | In Figma's local client storage: a random token to count people without knowing who they are, the keys of your own ideas (so you can edit or remove them), any idea you left half-written and your last chosen language. |
 
 ## Contacto de soporte

@@ -131,8 +131,14 @@ const figma = {
 ui = { onmessage: null, posted: [], postMessage(m) { this.posted.push(m) } }
 figma.ui = ui
 
+// El reloj del widget, para simular que pasan los días. Sin `clock`, es la hora de verdad.
+let clock = null
+class FakeDate extends Date {
+  constructor(...args) { if (args.length || !clock) super(...args); else super(clock) }
+}
+
 const sandbox = {
-  figma, console, __html__: '<html></html>',
+  figma, console, Date: FakeDate, __html__: '<html></html>',
   setTimeout: (fn, ms) => realSetTimeout(fn, (ms || 0) / SPEED),
   clearTimeout,
   setInterval: (fn, ms) => setInterval(fn, Math.max(1, (ms || 0) / SPEED)),
@@ -169,6 +175,8 @@ function check(name, ok, detail = '') {
 const shows = (fragment) => texts().some((t) => t.includes(fragment))
 const previews = []
 const snap = (label) => previews.push({ label, html: pintar(tree()) })
+// En Figma, una caja vacía sin alto propio mide 100 px y deja un hueco.
+const emptyBoxes = () => { let n = 0; walk(tree(), (x) => { if (x.type === 'AutoLayout' && typeof x.props.height !== 'number' && !x.props.children.length) n++ }); return n }
 
 // Pulsa «Abrir el tarro» y, si pregunta, saca todas las ideas a la vez.
 const openAll = async () => {
@@ -626,7 +634,7 @@ currentUser = users.luis; device = devices.C
 await votePanel((ns) => [idOf(ns, 'Las demos')])
 vp = await votePanel((ns) => [idOf(ns, 'Demasiadas reuniones')])
 check('votar · al volver ves tus votos y puedes cambiarlos', vp.init.chosen.length === 1 && maps.votes.size === 3)
-check('votar · cuenta quién ha votado, no quién es', shows('Han votado 3 personas') && !/Jorge|Ana|Luis|"111"|"222"|"333"/.test(JSON.stringify(maps.votes.entries())))
+check('votar · cuenta quién ha votado, no quién es', shows('Han votado 3 de 4 personas') && !/Jorge|Ana|Luis|"111"|"222"|"333"/.test(JSON.stringify(maps.votes.entries())))
 currentUser = users.jorge; device = devices.A
 await button('Cerrar la votación')()
 const res = state.get('vote')?.results || []
@@ -1107,6 +1115,147 @@ widgetId = '7:7'; look(); widgetId = '1:23'
 const leaks6 = enSeen.filter((x) => x !== 'Pregunta A' && spanish.test(x))
 check('inglés · los textos de la 0.6 también', enSeen.length > 20 && enSeen.includes('This is a copy of the jar') && enSeen.includes('Empty the jar?') && enSeen.includes('Take out another idea') && enSeen.includes('Your own columns') && enSeen.includes('Name each column:') && leaks6.length === 0, leaks6.join(' | '))
 
+// ---------- mejoras v0.8: «He terminado» y varios días ----------
+clock = null
+await fresh()
+figma.activeUsers = [users.jorge, users.ana, users.luis, { id: '444', name: 'Eva' }]
+await button('← Volver')(); await button('Empezar')()
+const says = (...all) => all.every((x) => texts().includes(x))
+check('terminar · sin nadie que haya terminado no se dice nada', !shows('terminado') && says('0 de 4 personas han escrito'))
+const finishNow = async (steps = []) => panel([...steps, { msg: { type: 'finished' } }, { do: () => sleep(20) }])
+const beforeNotices = notices.length
+let fin = await finishNow([{ msg: { type: 'seal', key: 'f1f1f1', text: 'La única que tengo' }, wait: 'saved' }])
+check('terminar · se cuenta y se avisa a quien lo pulsa', fin.init.finished === false && says('1 de 4 personas han escrito', '1 de 4 ha terminado') && notices.length === beforeNotices + 1 && lastNotice('sin tu nombre'), notices.at(-1))
+by('ana', 'B')
+await finishNow()
+check('terminar · vale aunque no hayas escrito nada', says('1 de 4 personas han escrito', '2 de 4 han terminado') && shows('← Volver') === false)
+check('terminar · nada dice quién es', !/Jorge|Ana|"111"|"222"/.test(JSON.stringify(maps.finished.entries())))
+fin = await panel([{ msg: { type: 'unfinished' }, wait: 'unfinished' }])
+check('terminar · al volver lo sabes y lo puedes quitar', fin.init.finished === true && says('1 de 4 ha terminado'))
+await finishNow(); await finishNow()
+check('terminar · pulsarlo dos veces cuenta una', maps.finished.size === 2)
+by('luis', 'C'); await writeIdea('De Luis'); await finishNow()
+snap('Tres de cuatro han terminado')
+device = new Map() // la cuarta persona, desde otro ordenador
+await finishNow()
+check('terminar · cuando están todas, se marca en negrita', textNode('4 de 4 han terminado')?.props.fontWeight === 700, texts().find((x) => x.includes('terminado')))
+by('jorge', 'A')
+
+// Si la ventana se cierra a la vez, si la pregunta cambia o si el tarro se abre
+await fresh()
+const quick = button('Escribir una idea')()
+await sleep(10)
+ui.onmessage({ type: 'finished' }); emit('close')
+await quick
+check('terminar · cerrar la ventana a la vez no lo pierde', maps.finished.size === 1)
+// Una idea que aparece en el tarro sin pasar por la ventana.
+const writeIdeaQuiet = async () => { maps.slips.set('callada', { t: 'Una idea cualquiera', c: 'idea' }) }
+const asJorge = async (what) => { const who = currentUser, dev = device; by('jorge', 'A'); await what(); currentUser = who; device = dev }
+by('ana', 'B')
+fin = await panel([
+  { do: () => asJorge(async () => { await button('← Volver')() }) },
+  { msg: { type: 'finished' }, wait: 'rejected' },
+  { do: () => asJorge(async () => { input().props.onTextEditEnd({ characters: 'Otra pregunta' }); await button('Empezar')() }) },
+  { msg: { type: 'finished' }, wait: 'rejected' },
+])
+const refusals = fin.posted.filter((m) => m.type === 'rejected')
+check('terminar · no vale para una pregunta que no has leído', refusals.length === 2 && refusals[0].text.includes('Espera a que vuelva a empezar') && refusals[1].question === 'Otra pregunta' && refusals[1].text.includes('Léela'), refusals.map((m) => m.text).join(' | '))
+check('terminar · al cambiar la pregunta se empieza a contar de cero', maps.finished.size === 0)
+await panel([{ do: () => asJorge(async () => { await writeIdeaQuiet(); await openAll() }) }, { msg: { type: 'finished' } }, { do: () => sleep(20) }])
+check('terminar · con el tarro abierto no se apunta', state.get('phase') === 'revealed' && maps.finished.size === 0)
+by('jorge', 'A')
+await button('Nueva ronda')()
+await button('¿Qué te preocupa?')(); await button('Empezar la ronda 2')()
+await finishNow()
+check('terminar · en la ronda 2 también cuenta', says('1 de 3 ha terminado'))
+await openAll()
+state.set('phase', 'revealed'); state.set('reveal', { count: 0 })
+await button('Nueva ronda')()
+check('terminar · la ronda siguiente empieza de cero', maps.finished.size === 0)
+
+// El contador cuando no todo el mundo está a la vez
+const alone = async (who, dev, text) => { by(who, dev); figma.activeUsers = [users[who]]; await writeIdea(text) }
+await fresh()
+figma.activeUsers = [users.jorge]
+await button('← Volver')(); await button('Empezar')()
+check('contador · a solas no deja una caja vacía (hueco de 100 px)', emptyBoxes() === 0)
+check('contador · a solas no dice «0 de 1»', !shows(' de 1') && !shows('han escrito'))
+await alone('jorge', 'A', 'uno'); check('contador · a solas no dice «1 de 1»', says('1 persona ha escrito'))
+await alone('ana', 'B', 'dos'); await alone('luis', 'C', 'tres')
+check('contador · quien escribe por turnos no parece el total', says('3 personas han escrito') && !shows('3 de 3'), texts().find((x) => x.includes('escrito')))
+figma.activeUsers = [users.jorge, users.ana, users.luis, { id: '444', name: 'Eva' }]
+by('jorge', 'A'); await writeIdea('cuatro')
+check('contador · y no vuelve a fiarse aunque luego haya gente', says('3 personas han escrito'))
+await openAll(); await button('Votar las ideas')()
+maps.votes.set('x', [board('STICKY')[0].id])
+check('votar · con la gente delante dice cuántas faltan', says('Ha votado 1 de 4 personas'))
+await button('Cerrar la votación')(); await button('Nueva ronda')()
+await button('¿Qué te preocupa?')(); await button('Empezar la ronda 2')()
+check('contador · la ronda siguiente vuelve a contar a los presentes', says('0 de 4 personas han escrito'))
+
+// Varios días
+clock = new Date(2027, 0, 1, 23, 30).getTime() // viernes 1 de enero, casi medianoche
+await fresh()
+by('ana', 'B')
+await button('Elegir día')()
+check('varios días · solo quien dirige pone la fecha', !state.get('until') && lastNotice('Solo Jorge Molina'))
+by('jorge', 'A')
+await button('Elegir día')()
+check('varios días · propone el siguiente laborable y avisa de que no se abre solo', state.get('until') === '2027-01-04' && says('lunes 4 de enero') && lastNotice('no se abre solo'), texts().find((x) => x.includes('enero')))
+check('varios días · el temporizador ya no estorba', !shows('Temporizador') && !shows('5 min'))
+await button('›')(); await button('›')()
+check('varios días · las flechas cambian el día', says('miércoles 6 de enero'))
+by('ana', 'B'); await button('›')()
+check('varios días · solo quien dirige lo cambia', state.get('until') === '2027-01-06')
+by('jorge', 'A')
+for (let i = 0; i < 9; i++) await button('‹')()
+check('varios días · no se puede poner un día pasado', state.get('until') === '2027-01-01', state.get('until'))
+for (let i = 0; i < 80; i++) await button('›')()
+check('varios días · como mucho, 60 días', state.get('until') === '2027-03-02', state.get('until'))
+state.set('until', '2027-01-08')
+const dated = await writeIn('Con calma', 'idea')
+check('varios días · la ventana dice cuándo se abre', dated.when.includes('viernes 8 de enero'), dated.when)
+by('ana', 'B'); await writeIdea('Otra'); await finishNow(); by('luis', 'C'); await writeIdea('Y otra')
+check('varios días · cuenta sin decir de cuántas', says('3 personas han escrito', '1 ha terminado') && !/\d de \d/.test(texts().join(' | ').replace(/viernes 8 de enero/, '')))
+snap('Ideas durante varios días')
+by('jorge', 'A')
+await button('Abrir el tarro')()
+check('varios días · abrir antes de tiempo avisa', state.get('phase') === 'confirm' && says('El tarro se abría el viernes 8 de enero') && shows('se quede sin escribir') && !shows('fácil adivinar'))
+snap('Abrir antes de la fecha')
+await button('Esperar')()
+clock = new Date(2027, 0, 8, 9, 0).getTime()
+await button('Abrir el tarro')()
+check('varios días · el día señalado ya no avisa', state.get('phase') === 'confirm' && !shows('se abría'))
+await button('Esperar')()
+clock = new Date(2027, 0, 12, 9, 0).getTime()
+await button('›')()
+check('varios días · con la fecha pasada, la flecha salta a hoy', state.get('until') === '2027-01-12')
+await button('Quitar la fecha')()
+check('varios días · se puede quitar', !state.get('until') && shows('Temporizador') && shows('Elegir día'))
+await button('Elegir día')(); await openAll(); await button('Nueva ronda')()
+check('varios días · la ronda siguiente empieza sin fecha', !state.get('until'))
+await fresh(); maps.slips.set('sola', { t: 'x', c: 'idea' }); await three(); await button('Elegir día')(); await button('Abrir el tarro')()
+check('varios días · también avisa si solo hay una idea', state.get('phase') === 'confirm' && shows('se abría') && shows('Abrir igualmente'))
+await emptyJar()
+check('varios días · vaciar quita la fecha', !state.get('until') && maps.finished.size === 0)
+
+// Y en inglés
+await fresh()
+state.set('lang', 'en')
+const en8 = []
+const look8 = () => en8.push(...texts().filter((x) => x !== 'Pregunta A'))
+look8(); await button('Pick a day')(); look8(); en8.push(notices.at(-1))
+const enDated = await writeIn('x', 'idea'); en8.push(enDated.when, ...Object.values(enDated.text))
+await finishNow(); en8.push(notices.at(-1)); look8()
+await button('Open the jar')(); look8(); await button('Wait')(); await button('Remove the date')(); look8()
+maps.finished.set('1:zz', 1); look8(); maps.finished.set('1:yy', 1); look8()
+const en = strings('en'); en8.push(en.waitForQuestion, en.lookAgain, en.finished(1), en.finished(2), en.votersOf(2, 5), en.wrote(1))
+const leaks8 = en8.filter((x) => spanish.test(x))
+check('inglés · los textos de la 0.8 también', en8.some((x) => /^\w+day, January \d+$/.test(x)) && en8.includes('1 of 3 is done') && leaks8.length === 0, leaks8.join(' | ') || en8.find((x) => /January/.test(x)))
+const days = LANGS.flatMap((l) => Array.from({ length: 7 }, (_, d) => Array.from({ length: 12 }, (_, m) => strings(l.id).day(d, 30, m))).flat())
+check('fechas · todos los días y meses tienen nombre', days.length === 168 && !days.some((x) => x.includes('undefined')))
+clock = null
+
 // ---------- el tarro realista ----------
 state.set('lang', 'es')
 await fresh('¿Qué tal?')
@@ -1145,6 +1294,7 @@ writeFileSync(new URL('./preview-widget.html', import.meta.url), html)
 const windows = [
   { label: 'Español · una pregunta', messages: [initEs, { type: 'saved', key: 'vista1', t: 'Probar a hacer la daily de pie', c: 'idea', late: false }] },
   { label: 'English · Start · Stop · Continue', messages: [enLate.init, { type: 'saved', key: 'vista2', t: 'Pair on the release checklist', c: 'seguir', late: false }] },
+  { label: 'Español · varios días, y ya has terminado', messages: [{ ...initEs, mine: [], finished: true, when: strings('es').panelWhen(strings('es').day(5, 8, 0)) }] },
   { label: 'Español · votar', messages: [{ ...voteInit, chosen: voteInit.notes.slice(0, 2).map((n) => n.id) }, { type: 'voted', ids: voteInit.notes.slice(0, 2).map((n) => n.id) }] },
 ]
 const panelsHtml = `<!doctype html><meta charset="utf-8"><title>Ventanita de Hush Jar</title>

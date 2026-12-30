@@ -101,11 +101,12 @@ const COPY = {
 }
 
 // ---------- piezas de verdad: el widget y la ventana ----------
-function widget(lang, estado, ideas = 0, personas = 0) {
+function widget(lang, estado, ideas = 0, personas = 0, terminadas = 0) {
+  const marcas = (n) => Array.from({ length: n }, (_, i) => [`1:${i}`, 1])
   const quien = { id: '1', name: COPY[lang].leader }
   return pintar(dibujar({
     estado: { lang, home: '1:1', ...(estado.phase === 'setup' ? {} : { facilitator: quien, starter: quien }), ...estado },
-    mapas: { slips: Array.from({ length: ideas }, (_, i) => [`k${i}`, { t: 'x' }]), people: Array.from({ length: personas }, (_, i) => [`1:${i}`, 1]) },
+    mapas: { slips: Array.from({ length: ideas }, (_, i) => [`k${i}`, { t: 'x' }]), people: marcas(personas), finished: marcas(terminadas) },
   }), ARTE)
 }
 
@@ -152,7 +153,7 @@ function snapshot(lang) {
   const t = strings(lang)
   return `<!doctype html><html lang="${lang}"><meta charset="utf-8">
 <style>${BASE} html,body{background:transparent} body{display:inline-block;width:auto;height:auto;padding:${SNAP_PAD}px}</style>
-<body><div class="w">${widget(lang, { phase: 'open', question: t.suggestions[0], present: 9 }, 25, 8)}</div>
+<body><div class="w">${widget(lang, { phase: 'open', question: t.suggestions[0], present: 9 }, 25, 8, 6)}</div>
 <script>document.fonts.ready.then(() => { document.title = String(Math.ceil(document.querySelector('.w').getBoundingClientRect().height)) })</script>
 </body></html>`
 }

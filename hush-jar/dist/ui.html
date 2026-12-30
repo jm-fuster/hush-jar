@@ -19,7 +19,9 @@
   /* Los textos llegan con el idioma del tarro: hasta entonces no se enseña nada. */
   body:not(.ready) { visibility: hidden; }
   h1 { margin: 0; font: 400 24px/1.15 Mansalva, 'Hanken Grotesk', cursive; text-wrap: balance; overflow-wrap: anywhere; }
-  .private { margin: 4px 0 14px; color: var(--muted); }
+  .private { margin: 4px 0 0; color: var(--muted); }
+  .when { margin: 8px 0 0; }
+  #writeView, #voteView { margin-top: 14px; }
   .cols { display: none; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
   .cols.on { display: flex; }
   .col { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1.5px solid var(--border); border-radius: 7px; background: var(--bg); color: var(--text); }
@@ -42,6 +44,8 @@
   button.main:not(:disabled):hover { background: #3c434a; }
   button.ghost { background: #fff; color: var(--ink); }
   button.ghost:hover { background: #e9ecee; }
+  button.plain { white-space: nowrap; min-height: 40px; padding: 7px 12px; border: 0; border-radius: 7px; background: none; color: var(--text); font-weight: 600; }
+  button.plain:hover { background: var(--figma-color-bg-hover, #f1f3f4); }
   button.small { padding: 3px 8px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 600; }
   button.small:hover { background: #f1f3f4; }
   button.small.danger { color: #a1161b; }
@@ -66,12 +70,13 @@
   .check { flex: none; width: 20px; height: 20px; border: 1.5px solid var(--ink); border-radius: 50%; background: #fff; display: grid; place-items: center; }
   .note[aria-pressed="true"] .check { background: var(--ink); }
   .note[aria-pressed="true"] .check::after { content: ''; width: 9px; height: 5px; margin-top: -3px; border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
-  .foot { display: flex; justify-content: flex-end; margin-top: 14px; }
+  .foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
 </style>
 </head>
 <body>
   <h1 id="question"></h1>
   <p class="private" id="private"></p>
+  <p class="when" id="when" hidden></p>
   <section id="voteView" hidden>
     <p class="help" id="voteHelp"></p>
     <ul class="notes" id="notes"></ul>
@@ -96,7 +101,7 @@
     <p class="mine-title"><span id="mineTitle"></span> · <span id="mineCount">0</span></p>
     <ul id="mineList"></ul>
   </section>
-  <div class="foot"><button id="close" class="ghost"></button></div>
+  <div class="foot"><button id="close" class="ghost"></button><button id="finish" class="ghost" hidden></button></div>
 <script>
   const $ = (id) => document.getElementById(id);
   const send = (msg) => parent.postMessage({ pluginMessage: msg }, '*');
@@ -121,7 +126,9 @@
   let busy = false;       // hay un guardado en curso
   let stash = null;       // idea nueva a medias, apartada mientras editas otra
   let draftTimer = 0;
-  let closing = false;    // ya se ha avisado de que hay algo sin guardar
+  let closing = '';       // ya se ha avisado de que hay algo sin guardar, al pulsar 'close' o 'finish'
+  let finished = false;   // has avisado de que ya no vas a escribir más
+  let opened = false;     // el tarro se ha abierto mientras escribías: ya no hay a quién avisar
 
   // La idea nueva a medias se guarda en este ordenador, por si se cierra la ventana.
   function keepDraft() {
@@ -141,8 +148,20 @@
   }
 
   function resetClose() {
-    closing = false;
-    $('close').textContent = T.close;
+    closing = '';
+    paintFoot();
+  }
+
+  // Se sale por «Seguir luego» o por «He terminado», que avisa a quien dirige. Al votar, y con el tarro
+  // ya abierto, solo queda «Cerrar».
+  function paintFoot() {
+    const asks = $('voteView').hidden && !opened;
+    $('finish').hidden = !asks;
+    $('finish').disabled = busy;
+    $('finish').textContent = closing === 'finish' ? T.finishAnyway : finished ? T.notFinished : T.finished;
+    $('finish').className = finished ? 'plain' : 'ghost';
+    $('close').textContent = closing === 'close' ? T.closeAnyway : asks && !finished ? T.finishLater : T.close;
+    $('close').className = asks && !finished ? 'plain' : 'ghost';
   }
 
   function setStatus(text, kind) {
@@ -168,13 +187,14 @@
     $('cancel').textContent = T.cancel;
     $('seal').textContent = editing ? T.saveChanges : T.seal;
     $('mineTitle').textContent = T.mine;
-    $('close').textContent = T.close;
+    paintFoot();
   }
 
   function refresh() {
     $('count').textContent = $('idea').value.length + '/280';
     $('seal').disabled = busy || $('idea').value.trim().length === 0;
     $('idea').disabled = busy;
+    $('finish').disabled = busy;
   }
 
   function colorOf(id) {
@@ -379,6 +399,7 @@
       max = m.max || 3;
       chosen = m.chosen || [];
       savedVotes = chosen;
+      paintFoot();
       renderVotes();
       document.body.classList.add('ready');
       return;
@@ -404,6 +425,11 @@
       columns = m.columns || [];
       column = columns.length ? columns[0].id : null;
       mine = m.mine || [];
+      finished = !!m.finished;
+      $('when').textContent = m.when || '';
+      $('when').hidden = !m.when;
+      if (finished) setStatus(T.alreadyFinished);
+      paintFoot();
       if (m.draft) {
         $('idea').value = m.draft.t;
         if (columns.some((c) => c.id === m.draft.c)) column = m.draft.c;
@@ -419,7 +445,9 @@
       mine.push({ key: m.key, t: m.t, c: m.c });
       $('idea').value = '';
       const first = columns.length > 1 && m.c ? tx('savedIn', { col: columnLabel(m.c) }) : T.saved;
-      setStatus(first + ' ' + (m.late ? T.late : T.next), 'ok');
+      if (m.late) opened = true;
+      setStatus(first + ' ' + (m.late ? T.late : finished ? '' : T.next), 'ok');
+      paintFoot();
       done();
     }
     if (m.type === 'edited') {
@@ -427,6 +455,12 @@
       if (item) { item.t = m.t; item.c = m.c; }
       stopEdit();
       setStatus(T.edited, 'ok');
+      done();
+    }
+    if (m.type === 'unfinished') {
+      finished = false;
+      setStatus(T.unfinished, 'ok');
+      paintFoot();
       done();
     }
     if (m.type === 'retracted') {
@@ -444,6 +478,7 @@
         paintColumns();
       }
       setStatus(m.text, 'warn');
+      resetClose();
       done();
     }
     if (m.type === 'refused') {
@@ -461,17 +496,31 @@
   });
   $('seal').onclick = seal;
   $('cancel').onclick = () => { stopEdit(); setStatus(''); renderMine(); };
-  $('close').onclick = () => {
+  // Cierra la ventana (`how`: 'close' o 'finish'). Si hay algo sin guardar, antes lo dice.
+  function leave(how) {
     const warning = closing ? '' : unsaved();
-    if (!warning) {
-      clearTimeout(draftTimer);
-      if ($('voteView').hidden && !editing) send({ type: 'draft', text: $('idea').value, c: column });
-      send({ type: 'close' });
+    if (warning) {
+      closing = how;
+      setStatus(warning, 'warn');
+      paintFoot();
       return;
     }
-    closing = true;
-    setStatus(warning, 'warn');
-    $('close').textContent = T.closeAnyway;
+    clearTimeout(draftTimer);
+    if ($('voteView').hidden && !editing) send({ type: 'draft', text: $('idea').value, c: column });
+    if (how === 'close') return send({ type: 'close' });
+    busy = true;
+    refresh();
+    renderMine();
+    send({ type: 'finished' });
+  }
+  $('close').onclick = () => leave('close');
+  $('finish').onclick = () => {
+    if (busy) return;
+    if (!finished) return leave('finish');
+    busy = true;
+    refresh();
+    renderMine();
+    send({ type: 'unfinished' });
   };
   send({ type: 'ready', token: randomHex(16) });
 </script>

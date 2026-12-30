@@ -193,8 +193,14 @@
       close: "Cerrar",
       saved: "Guardada.",
       savedIn: "Guardada en \xAB{col}\xBB.",
-      next: "Puedes escribir otra, cambiarla abajo o cerrar la ventana.",
+      next: "Puedes escribir otra o cambiarla abajo. Cuando no tengas m\xE1s, pulsa \xABHe terminado\xBB.",
       late: "El tarro ya estaba abierto: saldr\xE1 aparte, como idea tard\xEDa. Si prefieres que no salga, ret\xEDrala abajo.",
+      finishLater: "Seguir luego",
+      finished: "He terminado",
+      finishAnyway: "Terminar igualmente",
+      notFinished: "A\xFAn no he terminado",
+      alreadyFinished: "Has avisado de que has terminado. Si se te ocurre algo m\xE1s, puedes escribirlo.",
+      unfinished: "Aviso quitado. Pulsa \xABHe terminado\xBB cuando acabes.",
       editing: "Editando tu idea. Nadie m\xE1s la ver\xE1 hasta que se abra el tarro.",
       edited: "Cambios guardados.",
       removed: "Idea retirada del tarro.",
@@ -240,10 +246,18 @@
     start: (round) => round === 1 ? "Empezar" : `Empezar la ronda ${round}`,
     back: "\u2190 Volver",
     ideas: (n) => n === 1 ? "1 idea" : `${n} ideas`,
-    people: (n) => n === 1 ? "1 persona" : `${n} personas`,
     write: "Escribir una idea",
     open: "Abrir el tarro",
     timer: "Temporizador",
+    severalDays: "Recoger ideas varios d\xEDas",
+    pickDay: "Elegir d\xEDa",
+    dayPicked: "El tarro no se abre solo: vuelve ese d\xEDa y \xE1brelo t\xFA.",
+    day: (weekday2, date, month) => `${["domingo", "lunes", "martes", "mi\xE9rcoles", "jueves", "viernes", "s\xE1bado"][weekday2]} ${date} de ${["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"][month]}`,
+    opensOn: "Escribe cuando puedas. El tarro se abre el",
+    clearDay: "Quitar la fecha",
+    panelWhen: (day) => `El tarro se abre el ${day}. Hasta entonces puedes volver las veces que quieras.`,
+    tooSoon: (day) => `El tarro se abr\xEDa el ${day}`,
+    tooSoonText: "Si lo abres ahora, puede que alguien se quede sin escribir.",
     nobodyWrote: "A\xFAn no ha escrito nadie en esta ronda",
     onlyWrote: (n) => n === 1 ? "Solo ha escrito 1 persona" : `Solo han escrito ${n} personas`,
     easyToGuess: (min) => `Con menos de ${min} personas es f\xE1cil adivinar qui\xE9n escribi\xF3 cada idea.`,
@@ -260,7 +274,10 @@
     showIdeas: "Ver las ideas",
     newRound: "Nueva ronda",
     ledBy: (name) => `Dirige: ${name}`,
-    wroteOf: (w, p) => `${w} de ${p} ${p === 1 ? "persona ha" : "personas han"} escrito`,
+    wrote: (n) => n === 1 ? "1 persona ha escrito" : `${n} personas han escrito`,
+    wroteOf: (w, p) => `${w} de ${p} personas han escrito`,
+    finished: (n) => n === 1 ? "1 ha terminado" : `${n} han terminado`,
+    finishedOf: (n, p) => `${n} de ${p} ${n === 1 ? "ha" : "han"} terminado`,
     labelColumns: "Columnas (puedes cambiarles el nombre)",
     nameColumns: "Ponle nombre a cada columna:",
     addColumn: "+ A\xF1adir columna",
@@ -269,6 +286,7 @@
     vote: (max) => `Votar (${max === 1 ? "1 voto" : `${max} votos`} por persona)`,
     closeVote: "Cerrar la votaci\xF3n",
     voters: (n) => n === 0 ? "Todav\xEDa no ha votado nadie" : n === 1 ? "Ha votado 1 persona" : `Han votado ${n} personas`,
+    votersOf: (n, p) => `${n === 1 ? "Ha" : "Han"} votado ${n} de ${p} personas`,
     topIdeas: "Las m\xE1s votadas",
     votesCount: (n) => n === 1 ? "1 voto" : `${n} votos`,
     noVotes: "Nadie ha votado.",
@@ -295,6 +313,9 @@
     questionInProgress: "Quien dirige est\xE1 cambiando la pregunta. Espera a que vuelva a empezar y \xE9chala otra vez.",
     questionChanged: "La pregunta ha cambiado. Mira si tu idea sigue encajando y \xE9chala otra vez.",
     draftKept: "Tu idea no se ha echado al tarro. La tendr\xE1s al volver a abrir la ventana.",
+    finishedNoted: "El tarro ya cuenta que has terminado, sin tu nombre. Si se te ocurre algo m\xE1s, vuelve a abrir la ventana.",
+    waitForQuestion: "Quien dirige est\xE1 cambiando la pregunta. Espera a que vuelva a empezar.",
+    lookAgain: "La pregunta ha cambiado. L\xE9ela antes de terminar.",
     votesNotSaved: "Los cambios en tus votos no se han guardado.",
     noNotesToVote: "No encuentro las notas del tarro en el tablero. \xBFLas hab\xE9is borrado?",
     onlyFacilitator: (name) => `Solo ${name} puede hacer esto: es quien dirige la sesi\xF3n.`,
@@ -329,8 +350,14 @@
       close: "Close",
       saved: "Saved.",
       savedIn: "Saved in \u201C{col}\u201D.",
-      next: "You can write another one, change it below or close this window.",
+      next: "You can write another one or change it below. When you have no more, press \u201CI\u2019m done\u201D.",
       late: "The jar was already open, so it will come out separately, as a late idea. If you\u2019d rather not, remove it below.",
+      finishLater: "Finish later",
+      finished: "I\u2019m done",
+      finishAnyway: "I\u2019m done anyway",
+      notFinished: "I\u2019m not done yet",
+      alreadyFinished: "You said you\u2019re done. If you think of something else, you can still write it.",
+      unfinished: "OK, you\u2019re not done yet. Press \u201CI\u2019m done\u201D when you finish.",
       editing: "Editing your idea. No one else will see it until the jar is opened.",
       edited: "Changes saved.",
       removed: "Idea removed from the jar.",
@@ -375,10 +402,18 @@
     start: (round) => round === 1 ? "Start" : `Start round ${round}`,
     back: "\u2190 Back",
     ideas: (n) => n === 1 ? "1 idea" : `${n} ideas`,
-    people: (n) => n === 1 ? "1 person" : `${n} people`,
     write: "Write an idea",
     open: "Open the jar",
     timer: "Timer",
+    severalDays: "Collect ideas for days",
+    pickDay: "Pick a day",
+    dayPicked: "The jar won\u2019t open by itself: come back that day and open it.",
+    day: (weekday2, date, month) => `${["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][weekday2]}, ${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][month]} ${date}`,
+    opensOn: "Write whenever you can. The jar opens on",
+    clearDay: "Remove the date",
+    panelWhen: (day) => `The jar opens on ${day}. Until then, come back as often as you like.`,
+    tooSoon: (day) => `The jar was due to open on ${day}`,
+    tooSoonText: "If you open it now, someone may miss their chance to write.",
     nobodyWrote: "Nobody has written yet this round",
     onlyWrote: (n) => n === 1 ? "Only 1 person has written" : `Only ${n} people have written`,
     easyToGuess: (min) => `With fewer than ${min} people, it\u2019s easy to guess who wrote each idea.`,
@@ -395,7 +430,10 @@
     showIdeas: "Show the ideas",
     newRound: "New round",
     ledBy: (name) => `Led by ${name}`,
-    wroteOf: (w, p) => `${w} of ${p} ${p === 1 ? "person has" : "people have"} written`,
+    wrote: (n) => n === 1 ? "1 person has written" : `${n} people have written`,
+    wroteOf: (w, p) => `${w} of ${p} people have written`,
+    finished: (n) => n === 1 ? "1 is done" : `${n} are done`,
+    finishedOf: (n, p) => `${n} of ${p} ${n === 1 ? "is" : "are"} done`,
     labelColumns: "Columns (you can rename them)",
     nameColumns: "Name each column:",
     addColumn: "+ Add column",
@@ -404,6 +442,7 @@
     vote: (max) => `Vote (${max === 1 ? "1 vote" : `${max} votes`} each)`,
     closeVote: "Close voting",
     voters: (n) => n === 0 ? "Nobody has voted yet" : n === 1 ? "1 person has voted" : `${n} people have voted`,
+    votersOf: (n, p) => `${n} of ${p} people have voted`,
     topIdeas: "Top voted",
     votesCount: (n) => n === 1 ? "1 vote" : `${n} votes`,
     noVotes: "Nobody voted.",
@@ -430,6 +469,9 @@
     questionInProgress: "The facilitator is changing the question. Wait for them to start again, then drop your idea in.",
     questionChanged: "The question has changed. Check that your idea still fits, then drop it in again.",
     draftKept: "Your idea isn\u2019t in the jar. You\u2019ll find it when you open the window again.",
+    finishedNoted: "The jar now shows one more person is done, without your name. If you think of something else, open the window again.",
+    waitForQuestion: "The facilitator is changing the question. Wait for them to start again.",
+    lookAgain: "The question has changed. Read it before you finish.",
     votesNotSaved: "Your vote changes weren\u2019t saved.",
     noNotesToVote: "Can\u2019t find the jar\u2019s notes on the board. Were they deleted?",
     onlyFacilitator: (name) => `Only the facilitator, ${name}, can do this.`,
@@ -504,6 +546,8 @@
   var LANG_KEY = "hushjar:idioma";
   var MAX_VOTES = 3;
   var MAX_LABEL = 40;
+  var MAX_DAYS = 60;
+  var GONE = -1;
   var STICKY_STEP = 260;
   var TOP_IDEAS = 3;
   var TOP_IDEAS_WITH_TIES = 5;
@@ -530,6 +574,21 @@
     let id = "";
     for (let i = 0; i < 4; i++) id += Math.floor(Math.random() * 4294967296).toString(36);
     return id;
+  }
+  function today() {
+    const now = /* @__PURE__ */ new Date();
+    return new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())).toISOString().slice(0, 10);
+  }
+  function addDays(day, n) {
+    const [y, m, d] = day.split("-").map(Number);
+    return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
+  }
+  function weekday(day) {
+    return (/* @__PURE__ */ new Date(`${day}T00:00:00Z`)).getUTCDay();
+  }
+  function dayName(t, day) {
+    const [, m, d] = day.split("-").map(Number);
+    return t.day(weekday(day), d, m - 1);
   }
   var working = false;
   async function once(task) {
@@ -697,6 +756,9 @@
   function IdeaCard(props) {
     return /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", padding: 16, spacing: 10, cornerRadius: 2, fill: props.hex }, /* @__PURE__ */ figma.widget.h(Text, { fontFamily: UI, fontSize: 14, fontWeight: 700, fill: INK, width: "fill-parent" }, props.column ? `${props.title} \xB7 ${props.column}` : props.title), /* @__PURE__ */ figma.widget.h(Text, { fontFamily: HAND, fontSize: 21, lineHeight: 27, fill: INK, width: "fill-parent", truncate: 14 }, props.text));
   }
+  function Arrow(props) {
+    return /* @__PURE__ */ figma.widget.h(AutoLayout, { width: 40, height: 40, cornerRadius: 7, fill: "#FFFFFF", stroke: "#B9BEC3", horizontalAlignItems: "center", verticalAlignItems: "center", hoverStyle: { fill: "#E9ECEE" }, onClick: props.onClick }, /* @__PURE__ */ figma.widget.h(Text, { fontFamily: UI, fontSize: 20, fontWeight: 600, fill: INK }, props.label));
+  }
   function Heading(props) {
     return /* @__PURE__ */ figma.widget.h(Text, { fontFamily: UI, fontSize: 16, fontWeight: 700, fill: INK, width: "fill-parent" }, props.children);
   }
@@ -716,7 +778,10 @@
     const people = useSyncedMap("people");
     const [labels, setLabels] = useSyncedState("labels", {});
     const [ownColumns, setOwnColumns] = useSyncedState("ownColumns", 3);
+    const finished = useSyncedMap("finished");
     const [present, setPresent] = useSyncedState("present", 0);
+    const [until, setUntil] = useSyncedState("until", "");
+    const [early, setEarly] = useSyncedState("early", false);
     const [vote, setVote] = useSyncedState("vote", null);
     const votes = useSyncedMap("votes");
     const [home, setHome] = useSyncedState("home", "");
@@ -730,7 +795,10 @@
     const multi = format.columns.length > 1;
     const title = question || format.name;
     const ideas = slips.size;
-    const writers = people.keys().filter((key) => key.indexOf(`${round}:`) === 0).length;
+    const inRound = (map) => map.keys().filter((key) => key.indexOf(`${round}:`) === 0).length;
+    const writers = inRound(people);
+    const doneCount = inRound(finished);
+    const allHere = (n) => present > 1 && present >= n;
     const isCopy = !!home && home !== nodeId;
     const canGoBack = phase === "open" && writers === 0 && !isCopy;
     const queue = phase === "revealed" && reveal && reveal.queue ? reveal.queue.filter((item) => slips.has(item.k)) : [];
@@ -758,12 +826,16 @@
       figma.notify(facilitator ? t.onlyFacilitator(facilitator.name) : t.pressStartFirst);
       return false;
     }
-    function notePresent() {
+    function notePresent(acted, fresh = false) {
+      if (present === GONE && !fresh) return;
+      let here = 0;
       try {
-        const n = figma.activeUsers.length;
-        if (n > 0 && n !== present) setPresent(n);
+        here = figma.activeUsers.length;
       } catch (e) {
       }
+      if (here < 1) return;
+      const next = !fresh && acted > Math.min(here, present || here) ? GONE : here;
+      if (next !== present) setPresent(next);
     }
     function canOpenJar() {
       if (!onlyFacilitator()) return false;
@@ -839,7 +911,8 @@
       if (!starter || !slips.size) setStarter(current);
       if (!jarId) setJarId(newJarId());
       setHome(nodeId);
-      notePresent();
+      for (const key of finished.keys()) finished.delete(key);
+      notePresent(0, true);
       setPhase("open");
     }
     async function goBack() {
@@ -856,7 +929,7 @@
       const mineKey = `${storageKey}:mias`;
       const draftKey = `${storageKey}:borrador`;
       let draft = null;
-      notePresent();
+      notePresent(Math.max(writers, doneCount));
       let token;
       let mineKeys = [];
       try {
@@ -900,7 +973,9 @@
         question: title,
         columns: columnsFor(format),
         mine: myIdeas(),
-        draft
+        draft,
+        finished: !!token && finished.has(`${round}:${token}`),
+        when: until ? t.panelWhen(dayName(t, until)) : ""
       });
       await new Promise((resolve) => {
         let pending = null;
@@ -927,7 +1002,7 @@
         };
         figma.on("close", onClose);
         endWindow = finish;
-        const later = (run, undo) => {
+        const later = (run, undo, why = { setup: t.questionInProgress, changed: t.questionChanged }) => {
           const reject = (text, fresh) => {
             pending = null;
             if (undo) undo();
@@ -948,12 +1023,12 @@
               if (typeof state.round === "number") roundNow = state.round;
               const late = state.phase === "revealed" || roundNow !== openedIn;
               if (undo && !late) {
-                if (state.phase === "setup") return reject(t.questionInProgress);
+                if (state.phase === "setup") return reject(why.setup);
                 const nowQuestion = state.question || "";
                 const f = formatById(formatsIn(t, state.labels || {}, state.ownColumns || 3), state.format || "single");
                 if (nowQuestion !== shown.question || columnIds(f) !== columnIds(shown.format)) {
                   shown = { question: nowQuestion, format: f, title: nowQuestion || f.name };
-                  return reject(t.questionChanged, shown);
+                  return reject(why.changed, shown);
                 }
               }
               try {
@@ -996,6 +1071,24 @@
             return;
           }
           if (pending) return;
+          if (msg.type === "finished") {
+            later((live, late) => {
+              if (!late && token) finished.set(`${roundNow}:${token}`, 1);
+              if (!live) return;
+              pending = null;
+              if (!late) figma.notify(t.finishedNoted);
+              finish();
+            }, () => {
+            }, { setup: t.waitForQuestion, changed: t.lookAgain });
+            return;
+          }
+          if (msg.type === "unfinished") {
+            later((live) => {
+              if (token) finished.delete(`${roundNow}:${token}`);
+              if (live) figma.ui.postMessage({ type: "unfinished" });
+            });
+            return;
+          }
           const key = String(msg.key || "");
           const text = String(msg.text || "").trim().slice(0, MAX_CHARS);
           const c = columnOf({ t: text, c: String(msg.c || "") }, shown.format);
@@ -1068,6 +1161,23 @@
         figma.notify(t.timerFailed);
       }
     }
+    async function pickDay() {
+      if (!onlyFacilitator()) return;
+      let day = addDays(today(), 1);
+      while (weekday(day) === 0 || weekday(day) === 6) day = addDays(day, 1);
+      setUntil(day);
+      figma.notify(t.dayPicked);
+    }
+    async function moveDay(step) {
+      if (!until || !onlyFacilitator()) return;
+      const now = today();
+      const next = addDays(until, step);
+      if (next < now) setUntil(now);
+      else if (next <= addDays(now, MAX_DAYS)) setUntil(next);
+    }
+    async function clearDay() {
+      if (onlyFacilitator()) setUntil("");
+    }
     function freeTop(x, y, width, height, skip) {
       const boxes = [];
       for (const child of figma.currentPage.children) {
@@ -1137,14 +1247,15 @@
     }
     async function openJar(how) {
       if (!canOpenJar()) return;
-      notePresent();
       const entries = slips.entries();
       if (!entries.length) {
         figma.notify(t.emptyJar);
         if (phase === "confirm") setPhase("open");
         return;
       }
-      if (!how && (writers < MIN_PEOPLE || entries.length > 1)) {
+      const tooSoon = !!until && today() < until;
+      if (!how && (writers < MIN_PEOPLE || entries.length > 1 || tooSoon)) {
+        setEarly(tooSoon);
         setPhase("confirm");
         return;
       }
@@ -1340,6 +1451,7 @@
         return;
       }
       for (const key of votes.keys()) votes.delete(key);
+      notePresent(0, true);
       if (reveal && reveal.notes) {
         const written = await writeVotes(await revealedStickies(), {});
         setReveal(__spreadProps(__spreadValues({}, reveal), { now: null, notes: reveal.notes.map((note) => withVotes(note, written)) }));
@@ -1353,6 +1465,7 @@
         return;
       }
       const turn = newWindowTurn();
+      notePresent(votes.size);
       const max = Math.min(maxVotes, notes.length);
       const tokenKey = `${storageKey}:persona`;
       let token;
@@ -1443,8 +1556,8 @@
     async function newRound() {
       if (!onlyFacilitator()) return;
       for (const [key, slip] of slips.entries()) if (!slip.q) slips.set(key, __spreadProps(__spreadValues({}, slip), { q: title }));
-      for (const key of people.keys()) people.delete(key);
-      for (const key of votes.keys()) votes.delete(key);
+      for (const map of [people, finished, votes]) for (const key of map.keys()) map.delete(key);
+      setUntil("");
       setVote(null);
       setRound(round + 1);
       setReveal(null);
@@ -1453,9 +1566,8 @@
       setPhase("setup");
     }
     function wipe(keepSetup) {
-      for (const key of slips.keys()) slips.delete(key);
-      for (const key of people.keys()) people.delete(key);
-      for (const key of votes.keys()) votes.delete(key);
+      for (const map of [slips, people, finished, votes]) for (const key of map.keys()) map.delete(key);
+      setUntil("");
       setVote(null);
       setPresent(0);
       setReveal(null);
@@ -1562,6 +1674,7 @@
     ) : /* @__PURE__ */ figma.widget.h(Handwritten, { text: title });
     const revealedCounts = phase === "revealed" && reveal && reveal.counts ? reveal.counts : null;
     const canVote = !(reveal && reveal.notes && reveal.notes.length < 2);
+    const showWrote = writers > 0 || allHere(0) && !until;
     const suggest = !multi && (!question || t.suggestions.indexOf(question) >= 0);
     const footer = [round > 1 || phase !== "setup" ? t.round(round) : "", facilitator && !relieved ? t.ledBy(facilitator.name) : ""].filter((x) => !!x).join(" \xB7 ");
     return /* @__PURE__ */ figma.widget.h(Jar, { ideas, open: phase === "revealed", label }, phase === "setup" && !askReset ? /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 16 }, /* @__PURE__ */ figma.widget.h(Options, { items: formats.map((f) => ({ id: f.id, label: f.name })), active: formatId, onSelect: (id) => chooseFormat(id) }), multi ? /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 8 }, /* @__PURE__ */ figma.widget.h(Hint, null, formatId === "libre" ? t.nameColumns : t.labelColumns), format.columns.map((c, i) => /* @__PURE__ */ figma.widget.h(AutoLayout, { key: c.id, direction: "horizontal", width: "fill-parent", spacing: 10, verticalAlignItems: "center" }, /* @__PURE__ */ figma.widget.h(AutoLayout, { width: 18, height: 18, cornerRadius: 2, fill: c.hex, stroke: "#8A8F94" }), /* @__PURE__ */ figma.widget.h(
@@ -1584,7 +1697,7 @@
           hoverStyle: { stroke: INK }
         }
       }
-    ), formatId === "libre" && ownColumns > MIN_COLUMNS ? /* @__PURE__ */ figma.widget.h(AutoLayout, { width: 32, height: 32, cornerRadius: 7, horizontalAlignItems: "center", verticalAlignItems: "center", hoverStyle: { fill: "#E3E6E8" }, onClick: () => removeColumn(i) }, /* @__PURE__ */ figma.widget.h(Text, { fontFamily: UI, fontSize: 20, fontWeight: 500, fill: INK }, "\xD7")) : null)), formatId === "libre" && ownColumns < MAX_COLUMNS ? /* @__PURE__ */ figma.widget.h(Chip, { label: t.addColumn, active: false, onClick: addColumn }) : null) : null, suggest ? /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 8 }, /* @__PURE__ */ figma.widget.h(Hint, null, t.orPick), /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "horizontal", width: "fill-parent", spacing: 6, wrap: true }, t.suggestions.map((s) => /* @__PURE__ */ figma.widget.h(Chip, { key: s, label: s, active: question === s, onClick: () => chooseQuestion(s) })))) : null, /* @__PURE__ */ figma.widget.h(Button, { label: t.start(round), onClick: start }), /* @__PURE__ */ figma.widget.h(Hint, null, lateIdeas > 0 ? t.lateInJar(lateIdeas) : multi ? t.hintColumns : t.hintSingle)) : null, askReset ? /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 8 }, /* @__PURE__ */ figma.widget.h(Notice, { title: t.resetTitle, text: t.resetText(ideas) }), /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "horizontal", width: "fill-parent", spacing: 8 }, /* @__PURE__ */ figma.widget.h(Button, { half: true, label: t.resetNo, tone: "secondary", onClick: cancelReset }), /* @__PURE__ */ figma.widget.h(Button, { half: true, label: t.resetYes, onClick: confirmReset }))) : null, phase === "open" && !askReset ? /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 16, horizontalAlignItems: "center" }, multi ? /* @__PURE__ */ figma.widget.h(Hint, null, format.columns.map((c) => c.label).join(" \xB7 ")) : null, /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 8 }, /* @__PURE__ */ figma.widget.h(Button, { label: t.write, onClick: writeIdea }), /* @__PURE__ */ figma.widget.h(Button, { label: t.open, tone: "secondary", onClick: () => once(() => openJar()) })), /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "horizontal", width: "fill-parent", spacing: "auto", verticalAlignItems: "center" }, /* @__PURE__ */ figma.widget.h(Text, { fontFamily: UI, fontSize: 16, fontWeight: 700, fill: INK }, t.ideas(ideas)), present || writers ? /* @__PURE__ */ figma.widget.h(Text, { fontFamily: UI, fontSize: 16, fontWeight: 500, fill: INK }, present ? t.wroteOf(writers, Math.max(present, writers)) : t.people(writers)) : null), /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "horizontal", width: "fill-parent", spacing: 6, verticalAlignItems: "center" }, /* @__PURE__ */ figma.widget.h(Text, { fontFamily: UI, fontSize: 15, fontWeight: 500, fill: MUTED, width: "fill-parent" }, t.timer), TIMER_MINUTES.map((m) => /* @__PURE__ */ figma.widget.h(Chip, { key: `t${m}`, label: `${m} min`, active: false, onClick: () => startTimer(m) }))), canGoBack ? /* @__PURE__ */ figma.widget.h(AutoLayout, { padding: { vertical: 6, horizontal: 10 }, cornerRadius: 7, hoverStyle: { fill: "#E3E6E8" }, onClick: goBack }, /* @__PURE__ */ figma.widget.h(Text, { fontFamily: UI, fontSize: 15, fontWeight: 600, fill: INK }, t.back)) : null) : null, phase === "confirm" && !askReset ? /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 8 }, writers < MIN_PEOPLE ? /* @__PURE__ */ figma.widget.h(Notice, { title: writers === 0 ? t.nobodyWrote : t.onlyWrote(writers), text: t.easyToGuess(MIN_PEOPLE) }) : null, ideas > 1 ? /* @__PURE__ */ figma.widget.h(Heading, null, t.howToOpen(ideas)) : null, ideas > 1 ? /* @__PURE__ */ figma.widget.h(Button, { label: t.allAtOnce, onClick: () => once(() => openJar("all")) }) : null, ideas > 1 ? /* @__PURE__ */ figma.widget.h(Button, { label: t.oneByOne, tone: "secondary", onClick: () => once(() => openJar("one")) }) : null, ideas > 1 ? /* @__PURE__ */ figma.widget.h(AutoLayout, { width: "fill-parent", height: 36, cornerRadius: 7, horizontalAlignItems: "center", verticalAlignItems: "center", hoverStyle: { fill: "#E3E6E8" }, onClick: keepWaiting }, /* @__PURE__ */ figma.widget.h(Text, { fontFamily: UI, fontSize: 15, fontWeight: 600, fill: INK }, t.wait)) : /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "horizontal", width: "fill-parent", spacing: 8 }, /* @__PURE__ */ figma.widget.h(Button, { half: true, label: t.wait, tone: "secondary", onClick: keepWaiting }), /* @__PURE__ */ figma.widget.h(Button, { half: true, label: t.openAnyway, onClick: () => once(() => openJar("all")) }))) : null, phase === "revealed" && reveal && !askReset ? /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 16 }, reveal.now && !vote ? /* @__PURE__ */ figma.widget.h(
+    ), formatId === "libre" && ownColumns > MIN_COLUMNS ? /* @__PURE__ */ figma.widget.h(AutoLayout, { width: 32, height: 32, cornerRadius: 7, horizontalAlignItems: "center", verticalAlignItems: "center", hoverStyle: { fill: "#E3E6E8" }, onClick: () => removeColumn(i) }, /* @__PURE__ */ figma.widget.h(Text, { fontFamily: UI, fontSize: 20, fontWeight: 500, fill: INK }, "\xD7")) : null)), formatId === "libre" && ownColumns < MAX_COLUMNS ? /* @__PURE__ */ figma.widget.h(Chip, { label: t.addColumn, active: false, onClick: addColumn }) : null) : null, suggest ? /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 8 }, /* @__PURE__ */ figma.widget.h(Hint, null, t.orPick), /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "horizontal", width: "fill-parent", spacing: 6, wrap: true }, t.suggestions.map((s) => /* @__PURE__ */ figma.widget.h(Chip, { key: s, label: s, active: question === s, onClick: () => chooseQuestion(s) })))) : null, /* @__PURE__ */ figma.widget.h(Button, { label: t.start(round), onClick: start }), /* @__PURE__ */ figma.widget.h(Hint, null, lateIdeas > 0 ? t.lateInJar(lateIdeas) : multi ? t.hintColumns : t.hintSingle)) : null, askReset ? /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 8 }, /* @__PURE__ */ figma.widget.h(Notice, { title: t.resetTitle, text: t.resetText(ideas) }), /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "horizontal", width: "fill-parent", spacing: 8 }, /* @__PURE__ */ figma.widget.h(Button, { half: true, label: t.resetNo, tone: "secondary", onClick: cancelReset }), /* @__PURE__ */ figma.widget.h(Button, { half: true, label: t.resetYes, onClick: confirmReset }))) : null, phase === "open" && !askReset ? /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 16, horizontalAlignItems: "center" }, multi ? /* @__PURE__ */ figma.widget.h(Hint, null, format.columns.map((c) => c.label).join(" \xB7 ")) : null, /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 8 }, /* @__PURE__ */ figma.widget.h(Button, { label: t.write, onClick: writeIdea }), /* @__PURE__ */ figma.widget.h(Button, { label: t.open, tone: "secondary", onClick: () => once(() => openJar()) })), /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "horizontal", width: "fill-parent", spacing: "auto", verticalAlignItems: "start" }, /* @__PURE__ */ figma.widget.h(Text, { fontFamily: UI, fontSize: 16, fontWeight: 700, fill: INK }, t.ideas(ideas)), showWrote || doneCount ? /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", spacing: 4, horizontalAlignItems: "end" }, showWrote ? /* @__PURE__ */ figma.widget.h(Text, { fontFamily: UI, fontSize: 16, fontWeight: 500, fill: INK }, allHere(writers) && !until ? t.wroteOf(writers, present) : t.wrote(writers)) : null, doneCount ? /* @__PURE__ */ figma.widget.h(Text, { fontFamily: UI, fontSize: 16, fontWeight: allHere(doneCount) && !until && doneCount === present ? 700 : 500, fill: INK }, allHere(doneCount) && !until ? t.finishedOf(doneCount, present) : t.finished(doneCount)) : null) : null), until ? /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 8 }, /* @__PURE__ */ figma.widget.h(Hint, null, t.opensOn), /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "horizontal", width: "fill-parent", spacing: 8, verticalAlignItems: "center" }, /* @__PURE__ */ figma.widget.h(Arrow, { label: "\u2039", onClick: () => moveDay(-1) }), /* @__PURE__ */ figma.widget.h(Text, { fontFamily: UI, fontSize: 17, fontWeight: 700, fill: INK, width: "fill-parent", horizontalAlignText: "center" }, dayName(t, until)), /* @__PURE__ */ figma.widget.h(Arrow, { label: "\u203A", onClick: () => moveDay(1) })), /* @__PURE__ */ figma.widget.h(AutoLayout, { width: "fill-parent", height: 36, cornerRadius: 7, horizontalAlignItems: "center", verticalAlignItems: "center", hoverStyle: { fill: "#E3E6E8" }, onClick: clearDay }, /* @__PURE__ */ figma.widget.h(Text, { fontFamily: UI, fontSize: 15, fontWeight: 600, fill: INK }, t.clearDay))) : /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 8 }, /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "horizontal", width: "fill-parent", spacing: 6, verticalAlignItems: "center" }, /* @__PURE__ */ figma.widget.h(Text, { fontFamily: UI, fontSize: 15, fontWeight: 500, fill: MUTED, width: "fill-parent" }, t.timer), TIMER_MINUTES.map((m) => /* @__PURE__ */ figma.widget.h(Chip, { key: `t${m}`, label: `${m} min`, active: false, onClick: () => startTimer(m) }))), /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "horizontal", width: "fill-parent", spacing: 6, verticalAlignItems: "center" }, /* @__PURE__ */ figma.widget.h(Text, { fontFamily: UI, fontSize: 15, fontWeight: 500, fill: MUTED, width: "fill-parent" }, t.severalDays), /* @__PURE__ */ figma.widget.h(Chip, { label: t.pickDay, active: false, onClick: pickDay }))), canGoBack ? /* @__PURE__ */ figma.widget.h(AutoLayout, { padding: { vertical: 6, horizontal: 10 }, cornerRadius: 7, hoverStyle: { fill: "#E3E6E8" }, onClick: goBack }, /* @__PURE__ */ figma.widget.h(Text, { fontFamily: UI, fontSize: 15, fontWeight: 600, fill: INK }, t.back)) : null) : null, phase === "confirm" && !askReset ? /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 8 }, early && until ? /* @__PURE__ */ figma.widget.h(Notice, { title: t.tooSoon(dayName(t, until)), text: t.tooSoonText }) : null, writers < MIN_PEOPLE ? /* @__PURE__ */ figma.widget.h(Notice, { title: writers === 0 ? t.nobodyWrote : t.onlyWrote(writers), text: t.easyToGuess(MIN_PEOPLE) }) : null, ideas > 1 ? /* @__PURE__ */ figma.widget.h(Heading, null, t.howToOpen(ideas)) : null, ideas > 1 ? /* @__PURE__ */ figma.widget.h(Button, { label: t.allAtOnce, onClick: () => once(() => openJar("all")) }) : null, ideas > 1 ? /* @__PURE__ */ figma.widget.h(Button, { label: t.oneByOne, tone: "secondary", onClick: () => once(() => openJar("one")) }) : null, ideas > 1 ? /* @__PURE__ */ figma.widget.h(AutoLayout, { width: "fill-parent", height: 36, cornerRadius: 7, horizontalAlignItems: "center", verticalAlignItems: "center", hoverStyle: { fill: "#E3E6E8" }, onClick: keepWaiting }, /* @__PURE__ */ figma.widget.h(Text, { fontFamily: UI, fontSize: 15, fontWeight: 600, fill: INK }, t.wait)) : /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "horizontal", width: "fill-parent", spacing: 8 }, /* @__PURE__ */ figma.widget.h(Button, { half: true, label: t.wait, tone: "secondary", onClick: keepWaiting }), /* @__PURE__ */ figma.widget.h(Button, { half: true, label: t.openAnyway, onClick: () => once(() => openJar("all")) }))) : null, phase === "revealed" && reveal && !askReset ? /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 16 }, reveal.now && !vote ? /* @__PURE__ */ figma.widget.h(
       IdeaCard,
       {
         title: t.ideaOf(reveal.count - queue.length, reveal.count),
@@ -1592,7 +1705,7 @@
         hex: columnDef(reveal.now.c).hex,
         text: reveal.now.t
       }
-    ) : null, queue.length ? /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 8 }, /* @__PURE__ */ figma.widget.h(Button, { label: t.nextIdea, onClick: () => once(drawNext) }), /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "horizontal", width: "fill-parent", spacing: 8 }, /* @__PURE__ */ figma.widget.h(Button, { half: true, label: t.showIdeas, tone: "secondary", onClick: showIdeas }), queue.length > 1 ? /* @__PURE__ */ figma.widget.h(Button, { half: true, label: t.theRest, tone: "secondary", onClick: () => once(drawRest) }) : null)) : null, vote && vote.results || reveal.now || queue.length ? null : /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 6 }, /* @__PURE__ */ figma.widget.h(Heading, null, t.opened(reveal.count)), multi && revealedCounts ? format.columns.map((c) => /* @__PURE__ */ figma.widget.h(ColumnTag, { key: c.id, column: c, count: revealedCounts[c.id] || 0 })) : null), lateIdeas > 0 && !queue.length && !(vote && vote.open) ? /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 8 }, /* @__PURE__ */ figma.widget.h(Notice, { title: t.newIdeas(lateIdeas) }), /* @__PURE__ */ figma.widget.h(Button, { label: t.releaseLate(lateIdeas), tone: "secondary", onClick: () => once(releaseLate) })) : null, vote && vote.open ? /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 8 }, /* @__PURE__ */ figma.widget.h(Button, { label: t.vote(maxVotes), onClick: castVotes }), /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "horizontal", width: "fill-parent", spacing: 8 }, /* @__PURE__ */ figma.widget.h(Button, { half: true, label: t.showIdeas, tone: "secondary", onClick: showIdeas }), /* @__PURE__ */ figma.widget.h(Button, { half: true, label: t.closeVote, tone: "secondary", onClick: () => once(closeVote) })), /* @__PURE__ */ figma.widget.h(Hint, null, t.voters(votes.size))) : null, vote && vote.results ? /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 4 }, /* @__PURE__ */ figma.widget.h(Heading, null, t.topIdeas), vote.results.map((r) => /* @__PURE__ */ figma.widget.h(
+    ) : null, queue.length ? /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 8 }, /* @__PURE__ */ figma.widget.h(Button, { label: t.nextIdea, onClick: () => once(drawNext) }), /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "horizontal", width: "fill-parent", spacing: 8 }, /* @__PURE__ */ figma.widget.h(Button, { half: true, label: t.showIdeas, tone: "secondary", onClick: showIdeas }), queue.length > 1 ? /* @__PURE__ */ figma.widget.h(Button, { half: true, label: t.theRest, tone: "secondary", onClick: () => once(drawRest) }) : null)) : null, vote && vote.results || reveal.now || queue.length ? null : /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 6 }, /* @__PURE__ */ figma.widget.h(Heading, null, t.opened(reveal.count)), multi && revealedCounts ? format.columns.map((c) => /* @__PURE__ */ figma.widget.h(ColumnTag, { key: c.id, column: c, count: revealedCounts[c.id] || 0 })) : null), lateIdeas > 0 && !queue.length && !(vote && vote.open) ? /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 8 }, /* @__PURE__ */ figma.widget.h(Notice, { title: t.newIdeas(lateIdeas) }), /* @__PURE__ */ figma.widget.h(Button, { label: t.releaseLate(lateIdeas), tone: "secondary", onClick: () => once(releaseLate) })) : null, vote && vote.open ? /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 8 }, /* @__PURE__ */ figma.widget.h(Button, { label: t.vote(maxVotes), onClick: castVotes }), /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "horizontal", width: "fill-parent", spacing: 8 }, /* @__PURE__ */ figma.widget.h(Button, { half: true, label: t.showIdeas, tone: "secondary", onClick: showIdeas }), /* @__PURE__ */ figma.widget.h(Button, { half: true, label: t.closeVote, tone: "secondary", onClick: () => once(closeVote) })), /* @__PURE__ */ figma.widget.h(Hint, null, votes.size && allHere(votes.size) ? t.votersOf(votes.size, present) : t.voters(votes.size))) : null, vote && vote.results ? /* @__PURE__ */ figma.widget.h(AutoLayout, { direction: "vertical", width: "fill-parent", spacing: 4 }, /* @__PURE__ */ figma.widget.h(Heading, null, t.topIdeas), vote.results.map((r) => /* @__PURE__ */ figma.widget.h(
       AutoLayout,
       {
         key: r.id,

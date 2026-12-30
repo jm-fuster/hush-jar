@@ -25,16 +25,20 @@ The usual workaround is a Google Form or Slido, then pasting the answers onto th
 </p>
 
 1. **Set up.** Pick a format, write the question and press **Start**. Whoever presses Start leads the session.
-2. **Write.** Everyone clicks **Write an idea** and types in a window only they can see. You can edit or remove your own ideas until the jar is opened.
+2. **Write.** Everyone clicks **Write an idea** and types in a window only they can see. You can edit or remove your own ideas until the jar is opened. When you have no more, press **I’m done**.
 3. **Open.** The facilitator presses **Open the jar**. The ideas land next to it as regular FigJam stickies, shuffled and with no names, ready to group and vote on.
 
 <p align="center">
   <img src="hush-jar/publicar/llenado.png" alt="The same jar with 0, 3, 7, 14, 29 and 42 ideas inside: it fills with slips of paper as ideas come in">
 </p>
 
-The jar shows how many ideas are inside and how many people have written, and it fills up as they arrive. The slips are blurred by the glass, and they never show what anyone wrote.
+The jar shows how many ideas are inside, how many people have written and how many are done, and it fills up as ideas arrive. The slips are blurred by the glass, and they never show what anyone wrote.
 
 From the jar you can also start FigJam's timer (3, 5 or 10 minutes). If you pressed Start with the wrong format, **← Back** takes you to setup as long as nobody has written yet. **New round** asks the next question. If the facilitator has to leave, someone else can pick **Lead the session myself** from the widget's menu.
+
+## Live, or over several days
+
+If you'd rather let everyone write when they can, press **Pick a day** after you start. The jar and the private window show the day it opens, and until then people can come back to add, edit or remove ideas. The jar doesn't open by itself: the facilitator opens it, and gets a warning if they try before that day.
 
 ## All at once, or one by one
 
@@ -136,10 +140,10 @@ Hush Jar has no servers or analytics, and it can't connect to the internet. What
 | What | Until |
 |---|---|
 | The text of each idea, with a random key and its column | It comes out as a sticky. If you take ideas out one by one, a copy of the last one stays until you vote or start another round |
-| A random token for each person who has written, to count them | The next round is set up |
+| A random token for each person who has written or pressed “I’m done”, to count them | The next round is set up |
 | Votes, under that same token | Voting closes. The top ideas and their totals stay until the next round |
 | The Figma name and user ID of whoever started the session and whoever leads it | The jar is emptied or deleted |
-| The question, the format, the column names, how many people were on the board and which stickies came out of the jar | They change in another round, or the jar is emptied or deleted |
+| The question, the format, the column names, the day it opens, how many people were on the board and which stickies came out of the jar | They change in another round, or the jar is emptied or deleted |
 
 **On your computer, in Figma's local storage:** the random token that counts you, the keys of your own ideas, your last chosen language and any idea you left half-written, until you drop it in the jar or delete it. Hush Jar doesn't delete the token or the language.
 
@@ -183,7 +187,7 @@ The step-by-step testing and publishing guide is in [`hush-jar/README.md`](hush-
 
 ## Status
 
-Version 0.7 is on the Community, and it's the one in this repository. It brought the glass jar, ideas one by one, your own columns and the votes written on each sticky.
+Version 0.7 is on the Community. This repository is at 0.8, which is still being tested: it adds the “I’m done” button and a date for collecting ideas over several days.
 
 Known gap: if someone duplicates the whole FigJam file, the jar in the duplicate can't tell it's a copy. Whoever started the session could open it there without the original showing it.
 
