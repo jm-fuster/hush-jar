@@ -1,27 +1,16 @@
-<p align="center">
-  <img src="hush-jar/publicar/icono.png" width="88" alt="">
-</p>
-
-<h1 align="center">Hush Jar</h1>
+<h1 align="center">
+  <img src="hush-jar/publicar/portada-es.png" alt="Hush Jar. Cada persona escribe en privado, las ideas salen anónimas. Un tarro de vidrio esmerilado con tapón de corcho, lleno de papelitos de colores, con la pregunta «¿Qué podríamos mejorar?» escrita en su etiqueta">
+</h1>
 
 <p align="center">
-  <b>Cada persona escribe en privado. Las ideas salen anónimas.</b><br>
   Un widget de FigJam para retros, lluvias de ideas y esas preguntas que la gente responde con más sinceridad cuando nadie sabe quién dijo qué.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/FigJam-widget-1D1D1F?style=flat-square&logo=figma&logoColor=white" alt="Widget de FigJam">
-  <img src="https://img.shields.io/badge/red-ninguna-2E7D32?style=flat-square" alt="Sin acceso a internet">
-  <img src="https://img.shields.io/badge/idiomas-Espa%C3%B1ol%20%C2%B7%20English-FFD966?style=flat-square" alt="Español e inglés">
-  <a href="https://www.figma.com/community/widget/1687376763274373878"><img src="https://img.shields.io/badge/Comunidad%20de%20Figma-cons%C3%ADguelo-1D1D1F?style=flat-square&logo=figma&logoColor=white" alt="Consíguelo en la Comunidad de Figma"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-3A3834?style=flat-square" alt="Licencia MIT"></a>
+  <a href="https://www.figma.com/community/widget/1687376763274373878"><img src="hush-jar/publicar/boton-es.png" height="52" alt="Conseguir en la Comunidad de Figma"></a>
 </p>
 
-<p align="center"><a href="README.md">English</a> · <b>Español</b></p>
-
-<p align="center">
-  <img src="hush-jar/publicar/portada-es.png" alt="Hush Jar: un tarro de vidrio esmerilado con tapa de corcho, lleno de papelitos de colores, y la pregunta «¿Qué podríamos mejorar?» escrita en su etiqueta">
-</p>
+<p align="center"><a href="README.md">English</a> · <b>Español</b><br><sub>El widget está en los dos idiomas · No se conecta a internet · <a href="LICENSE">Licencia MIT</a></sub></p>
 
 ## Por qué
 
@@ -37,18 +26,46 @@ Lo habitual es tirar de Google Forms o Slido y luego pegar las respuestas en el 
 
 1. **Prepara.** Elige un formato, escribe la pregunta y pulsa **Empezar**. Quien pulsa «Empezar» dirige la sesión.
 2. **Escribe.** Cada persona pulsa **Escribir una idea** y escribe en una ventana que solo ve ella. Puedes editar o retirar tus ideas hasta que se abra el tarro.
-3. **Abre.** Quien dirige pulsa **Abrir el tarro**. Las ideas salen al lado como notas normales de FigJam, mezcladas y sin nombre, listas para agrupar y votar. Pueden salir todas a la vez o de una en una, para comentarlas con calma.
+3. **Abre.** Quien dirige pulsa **Abrir el tarro**. Las ideas salen al lado como notas normales de FigJam, mezcladas y sin nombre, listas para agrupar y votar.
+
+<p align="center">
+  <img src="hush-jar/publicar/llenado.png" alt="El mismo tarro con 0, 3, 7, 14, 29 y 42 ideas dentro: se llena de papelitos según llegan">
+</p>
+
+El tarro enseña cuántas ideas hay dentro y cuántas personas han escrito, y se va llenando según llegan. Los papelitos se ven borrosos detrás del vidrio y nunca enseñan lo que ha escrito nadie.
 
 Desde el tarro también puedes poner el temporizador de FigJam (3, 5 o 10 minutos). Si has pulsado «Empezar» con el formato equivocado, **← Volver** te devuelve a la preparación mientras nadie haya escrito. **Nueva ronda** sirve para hacer la siguiente pregunta. Y si quien dirige tiene que irse, otra persona puede elegir **Dirigir yo la sesión** en el menú del widget.
+
+## Todas a la vez o de una en una
+
+Al abrir el tarro eliges cómo salen las ideas. De una en una, cada idea se lee debajo del tarro mientras su nota aparece en el tablero, y las demás esperan dentro hasta que pides la siguiente.
+
+<p align="center">
+  <img src="hush-jar/publicar/una-a-una-es.png" alt="El tarro abierto enseña debajo la idea 3 de 8, con un botón para sacar otra. Las tres ideas que ya han salido son notas del tablero">
+</p>
+
+## Votar
+
+Con las ideas fuera, cada persona tiene hasta 3 votos anónimos. Al cerrar la votación, cada nota votada lleva escrito su total y el tarro enseña las más votadas, con los empates. Se puede votar otra vez.
+
+<p align="center">
+  <img src="hush-jar/publicar/votar-es.png" alt="La ventana privada de votar con tres ideas elegidas, el tarro con las más votadas y dos notas con sus votos escritos">
+</p>
 
 ## Formatos
 
 | Formato | Columnas | Notas |
 | --- | --- | --- |
-| Una pregunta | — | 🟨 Amarillas |
-| Retrospectiva | Qué fue bien · Qué mejorar · Qué probar | 🟩 🟥 🟦 Una sección por columna |
-| Empezar · Dejar · Seguir | Empezar a hacer · Dejar de hacer · Seguir haciendo | 🟩 🟥 🟦 Una sección por columna |
-| Tus propias columnas | De 2 a 5, con el nombre que quieras | 🟩 🟥 🟦 🟨 🟪 Una sección por columna |
+| Una pregunta | Ninguna | <img src="hush-jar/publicar/papel-amarillo.svg" width="18" alt="Amarillo"> |
+| Retrospectiva | Qué fue bien · Qué mejorar · Qué probar | <img src="hush-jar/publicar/papel-verde.svg" width="18" alt="Verde"> <img src="hush-jar/publicar/papel-rojo.svg" width="18" alt="Rojo"> <img src="hush-jar/publicar/papel-azul.svg" width="18" alt="Azul"> |
+| Empezar · Dejar · Seguir | Empezar a hacer · Dejar de hacer · Seguir haciendo | <img src="hush-jar/publicar/papel-verde.svg" width="18" alt="Verde"> <img src="hush-jar/publicar/papel-rojo.svg" width="18" alt="Rojo"> <img src="hush-jar/publicar/papel-azul.svg" width="18" alt="Azul"> |
+| Tus propias columnas | De 2 a 5, con el nombre que quieras | <img src="hush-jar/publicar/papel-verde.svg" width="18" alt="Verde"> <img src="hush-jar/publicar/papel-rojo.svg" width="18" alt="Rojo"> <img src="hush-jar/publicar/papel-azul.svg" width="18" alt="Azul"> <img src="hush-jar/publicar/papel-amarillo.svg" width="18" alt="Amarillo"> <img src="hush-jar/publicar/papel-violeta.svg" width="18" alt="Violeta"> |
+
+Cada columna tiene su propia sección en el tablero, con las notas de su color. En los tres formatos con columnas puedes cambiarles el nombre.
+
+<p align="center">
+  <img src="hush-jar/publicar/columnas-es.png" alt="Una retro del velero con cuatro columnas: Viento, Ancla, Rocas e Isla. El tarro en preparación, la ventana privada con las cuatro columnas y una nota de cada color">
+</p>
 
 ## Cómo protege el anonimato
 
@@ -89,6 +106,9 @@ npm run imagenes  # regenera el icono, las portadas y las imágenes de este READ
 
 Todos los textos están en [`hush-jar/widget-src/textos.ts`](hush-jar/widget-src/textos.ts). Para añadir un idioma se copia uno de los diccionarios y se traduce. Si falta alguna frase, la comprobación de tipos falla.
 
+<details>
+<summary>Qué hay en cada carpeta</summary>
+
 ```
 hush-jar/
   widget-src/   code.tsx (el widget), tarro.ts (qué foto del tarro se enseña), letra.ts (tamaño del texto de la etiqueta), textos.ts (todos los textos)
@@ -102,15 +122,17 @@ spikes/         el banco de pruebas con el que se comprobó la API de widgets an
 propuesta-hush-jar.md   la propuesta original y el análisis de mercado
 ```
 
+</details>
+
 El manual de uso y de publicación está en [`hush-jar/README.md`](hush-jar/README.md).
 
 ## Estado
 
-La versión 0.5 está en la Comunidad. Este repositorio tiene la 0.7, ya probada en FigJam y pendiente de publicar: las ideas se pueden sacar de una en una, puedes poner tus propias columnas, cada nota lleva escritos sus votos, las copias de un tarro no se pueden abrir, si alguien toma el relevo lo ve todo el mundo, la votación ya no mueve las notas que el equipo ha ordenado y todo el widget estrena aspecto: ahora el tarro es el widget, con la pregunta escrita en su etiqueta.
+La versión 0.7 está en la Comunidad y es la misma de este repositorio. Trajo el tarro de vidrio, las ideas de una en una, tus propias columnas y los votos escritos en cada nota.
 
-Lo que falta:
+Los tarros que ya estén en un tablero siguen con la versión con la que se pusieron. Inserta uno nuevo para tener la última.
 
-- Si alguien duplica el archivo entero de FigJam, el tarro del duplicado no puede saber que es una copia. Quien empezó la sesión podría abrirlo allí sin que se vea en el original.
+Límite conocido: si alguien duplica el archivo entero de FigJam, el tarro del duplicado no puede saber que es una copia. Quien empezó la sesión podría abrirlo allí sin que se vea en el original.
 
 ## Licencia
 

@@ -1,27 +1,16 @@
-<p align="center">
-  <img src="hush-jar/publicar/icono.png" width="88" alt="">
-</p>
-
-<h1 align="center">Hush Jar</h1>
+<h1 align="center">
+  <img src="hush-jar/publicar/portada-en.png" alt="Hush Jar. Everyone writes in private, ideas come out anonymous. A frosted glass jar with a cork lid, full of folded coloured notes, with the question “What could we improve?” written on its label">
+</h1>
 
 <p align="center">
-  <b>Everyone writes in private. Ideas come out anonymous.</b><br>
   A FigJam widget for retros, brainstorms and the questions people answer more honestly when nobody knows who said what.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/FigJam-widget-1D1D1F?style=flat-square&logo=figma&logoColor=white" alt="FigJam widget">
-  <img src="https://img.shields.io/badge/network-none-2E7D32?style=flat-square" alt="No network access">
-  <img src="https://img.shields.io/badge/languages-English%20%C2%B7%20Espa%C3%B1ol-FFD966?style=flat-square" alt="English and Spanish">
-  <a href="https://www.figma.com/community/widget/1687376763274373878"><img src="https://img.shields.io/badge/Figma%20Community-get%20the%20widget-1D1D1F?style=flat-square&logo=figma&logoColor=white" alt="Get it on the Figma Community"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3A3834?style=flat-square" alt="MIT license"></a>
+  <a href="https://www.figma.com/community/widget/1687376763274373878"><img src="hush-jar/publicar/boton-en.png" height="52" alt="Get it on the Figma Community"></a>
 </p>
 
-<p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
-
-<p align="center">
-  <img src="hush-jar/publicar/portada-en.png" alt="Hush Jar: a frosted glass jar with a cork lid, full of folded coloured notes, and the question “What could we improve?” written on its label">
-</p>
+<p align="center"><b>English</b> · <a href="README.es.md">Español</a><br><sub>The widget speaks both · No network access · <a href="LICENSE">MIT license</a></sub></p>
 
 ## Why
 
@@ -37,18 +26,46 @@ The usual workaround is a Google Form or Slido, then pasting the answers onto th
 
 1. **Set up.** Pick a format, write the question and press **Start**. Whoever presses Start leads the session.
 2. **Write.** Everyone clicks **Write an idea** and types in a window only they can see. You can edit or remove your own ideas until the jar is opened.
-3. **Open.** The facilitator presses **Open the jar**. The ideas land next to it as regular FigJam stickies, shuffled and with no names, ready to group and vote on. They can come out all at once, or one by one so you can talk about each of them.
+3. **Open.** The facilitator presses **Open the jar**. The ideas land next to it as regular FigJam stickies, shuffled and with no names, ready to group and vote on.
+
+<p align="center">
+  <img src="hush-jar/publicar/llenado.png" alt="The same jar with 0, 3, 7, 14, 29 and 42 ideas inside: it fills with slips of paper as ideas come in">
+</p>
+
+The jar shows how many ideas are inside and how many people have written, and it fills up as they arrive. The slips are blurred by the glass, and they never show what anyone wrote.
 
 From the jar you can also start FigJam's timer (3, 5 or 10 minutes). If you pressed Start with the wrong format, **← Back** takes you to setup as long as nobody has written yet. **New round** asks the next question. If the facilitator has to leave, someone else can pick **Lead the session myself** from the widget's menu.
+
+## All at once, or one by one
+
+When you open the jar you choose how the ideas come out. One by one, each idea is shown under the jar while its sticky lands on the board, and the rest wait inside until you ask for the next one.
+
+<p align="center">
+  <img src="hush-jar/publicar/una-a-una-en.png" alt="The open jar shows idea 3 of 8 underneath, with a button to take out another idea. The three ideas already out are stickies on the board">
+</p>
+
+## Voting
+
+Once the ideas are out, everyone gets up to 3 anonymous votes. When voting closes, each voted sticky shows its total and the jar lists the top ones, ties included. You can vote again.
+
+<p align="center">
+  <img src="hush-jar/publicar/votar-en.png" alt="The private voting window with three ideas chosen, the jar with the top voted ideas, and two stickies with their votes written on them">
+</p>
 
 ## Formats
 
 | Format | Columns | Stickies |
 | --- | --- | --- |
-| One question | — | 🟨 Yellow |
-| Retrospective | Went well · To improve · To try | 🟩 🟥 🟦 One section per column |
-| Start · Stop · Continue | Start doing · Stop doing · Continue doing | 🟩 🟥 🟦 One section per column |
-| Your own columns | 2 to 5, named however you like | 🟩 🟥 🟦 🟨 🟪 One section per column |
+| One question | None | <img src="hush-jar/publicar/papel-amarillo.svg" width="18" alt="Yellow"> |
+| Retrospective | Went well · To improve · To try | <img src="hush-jar/publicar/papel-verde.svg" width="18" alt="Green"> <img src="hush-jar/publicar/papel-rojo.svg" width="18" alt="Red"> <img src="hush-jar/publicar/papel-azul.svg" width="18" alt="Blue"> |
+| Start · Stop · Continue | Start doing · Stop doing · Continue doing | <img src="hush-jar/publicar/papel-verde.svg" width="18" alt="Green"> <img src="hush-jar/publicar/papel-rojo.svg" width="18" alt="Red"> <img src="hush-jar/publicar/papel-azul.svg" width="18" alt="Blue"> |
+| Your own columns | 2 to 5, named however you like | <img src="hush-jar/publicar/papel-verde.svg" width="18" alt="Green"> <img src="hush-jar/publicar/papel-rojo.svg" width="18" alt="Red"> <img src="hush-jar/publicar/papel-azul.svg" width="18" alt="Blue"> <img src="hush-jar/publicar/papel-amarillo.svg" width="18" alt="Yellow"> <img src="hush-jar/publicar/papel-violeta.svg" width="18" alt="Violet"> |
+
+Each column gets its own section on the board, with stickies in its colour. You can rename the columns in any of the three.
+
+<p align="center">
+  <img src="hush-jar/publicar/columnas-en.png" alt="A sailboat retro with four columns: Wind, Anchor, Rocks and Island. The jar being set up, the private window with the four columns, and one sticky of each colour">
+</p>
 
 ## How it keeps ideas anonymous
 
@@ -89,6 +106,9 @@ npm run imagenes  # regenerates the icon, the covers and the images in this READ
 
 All the copy lives in [`hush-jar/widget-src/textos.ts`](hush-jar/widget-src/textos.ts). To add a language, copy one of the dictionaries and translate it. If a phrase is missing, the type check fails.
 
+<details>
+<summary>What's in each folder</summary>
+
 ```
 hush-jar/
   widget-src/   code.tsx (the widget), tarro.ts (which photo of the jar to show), letra.ts (label text size), textos.ts (all the copy)
@@ -102,15 +122,17 @@ spikes/         the test bench used to check the Widget API before building
 propuesta-hush-jar.md   the original proposal and market research
 ```
 
+</details>
+
 The step-by-step testing and publishing guide is in [`hush-jar/README.md`](hush-jar/README.md). It's in Spanish, like the code comments and the proposal.
 
 ## Status
 
-Version 0.5 is on the Community. This repository has 0.7, tested in FigJam and about to be published: ideas can come out one by one, you can set your own columns, each sticky shows its votes, copies of a jar can't be opened, taking over a session is visible to everyone, voting no longer moves notes the team has arranged, and the whole widget has a new look: the jar is now the widget, with the question written on its label.
+Version 0.7 is on the Community, and it's the one in this repository. It brought the glass jar, ideas one by one, your own columns and the votes written on each sticky.
 
-Known gaps:
+Jars already on a board keep the version they were placed with. Insert a new one to get the latest.
 
-- If someone duplicates the whole FigJam file, the jar in the duplicate can't tell it's a copy. Whoever started the session could open it there without the original showing it.
+Known gap: if someone duplicates the whole FigJam file, the jar in the duplicate can't tell it's a copy. Whoever started the session could open it there without the original showing it.
 
 ## License
 

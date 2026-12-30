@@ -17,7 +17,7 @@ Un tarro de ideas para FigJam. Cada persona escribe en una ventanita que solo ve
    - Las ideas aparecen a la derecha, mezcladas y anónimas. Con una pregunta salen en amarillo. En las retros salen en una sección por columna, cada una con su color.
    - **Nueva ronda** te deja elegir otra pregunta y empezar de nuevo.
 
-Mientras el widget está en desarrollo, solo lo puede usar quien lo ha importado. Para probarlo con tu equipo habrá que publicarlo.
+La versión que importas así solo la puedes usar tú. Para una sesión con tu equipo, usad la de la [Comunidad de Figma](https://www.figma.com/community/widget/1687376763274373878).
 
 ## Qué hace ya
 
@@ -37,17 +37,15 @@ Mientras el widget está en desarrollo, solo lo puede usar quien lo ha importado
 - Antes de vaciar un tarro con ideas, pide confirmación.
 - En español y en inglés. El idioma se elige en el menú del widget, en cualquier momento, y todo el mundo ve el tarro y la ventanita en ese idioma. La pregunta y las ideas se quedan como las escribió cada persona. Cada tarro nuevo empieza en el último idioma que elegiste en tu ordenador, y la primera vez en inglés.
 
-## Qué falta (siguientes versiones)
+## Límite conocido
 
-- Tableros de ejemplo para la ficha de la Comunidad.
-
-Límite conocido: si alguien duplica el **archivo entero** de FigJam, el tarro del duplicado no puede saber que es una copia. Quien empezó la sesión podría abrirlo allí sin que se vea en el original.
+Hay uno: si alguien duplica el **archivo entero** de FigJam, el tarro del duplicado no puede saber que es una copia. Quien empezó la sesión podría abrirlo allí sin que se vea en el original.
 
 ## Publicar
 
-Todo lo que pide Figma está en `publicar/`: `ficha.md` con los pasos y los textos para copiar (nombre, frase corta, descripción en inglés y en español, y las respuestas de seguridad de datos), `icono.png` (128 × 128), la instantánea del widget con fondo transparente (`instantanea-en.png` e `instantanea-es.png`) las portadas `portada-en.png` y `portada-es.png` y los tres pasos de «Cómo funciona» en `pasos-en.png` y `pasos-es.png` (1920 × 1080), que también usa el README principal.
+Todo lo que pide Figma está en `publicar/`: `ficha.md` con los pasos y los textos para copiar (nombre, frase corta, descripción en inglés y en español, y las respuestas de seguridad de datos), `icono.png` (128 × 128), la instantánea del widget con fondo transparente (`instantanea-en.png` e `instantanea-es.png`), las portadas `portada-en.png` y `portada-es.png` y los tres pasos de «Cómo funciona» en `pasos-en.png` y `pasos-es.png` (1920 × 1080), que también usa el README principal. El resto del carrusel son `una-a-una`, `columnas` y `votar`, también en los dos idiomas. `llenado.png`, `boton` y los `papel-*.svg` son solo para el README principal.
 
-Las imágenes salen del propio widget y de la propia ventana privada, no de una copia. Las fotos del tarro están en `arte/`, junto con la escena de Blender de la que salen. Si cambia algo, se regeneran con `npm run imagenes`.
+Las imágenes salen del propio widget y de la propia ventana privada, no de una copia. Las fotos del tarro están en `arte/`, junto con la escena de Blender de la que salen. Si cambia algo, se regeneran con `npm run imagenes`. Para hacer solo algunas, añade sus nombres: `npm run imagenes -- llenado boton`.
 
 Después de publicar se pueden subir versiones nuevas cuando quieras: solo la primera pasa la revisión de Figma. Los tarros que ya estén puestos en un tablero siguen con la versión con la que se pusieron; los nuevos usan siempre la última.
 

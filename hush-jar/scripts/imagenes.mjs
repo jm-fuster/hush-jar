@@ -3,7 +3,13 @@
 //   publicar/instantanea-en.png   el widget solo, con fondo transparente (y -es, en español)
 //   publicar/portada-en.png       1920 × 1080 (la miniatura de la ficha en la Comunidad; y -es)
 //   publicar/pasos-en.png         1920 × 1080 (cómo funciona, en tres pasos: README y carrusel; y -es)
+//   publicar/una-a-una-en.png     1920 × 1080 (sacar las ideas de una en una; y -es)
+//   publicar/columnas-en.png      1920 × 1080 (tus propias columnas; y -es)
 //   publicar/votar-en.png         1920 × 1080 (la votación anónima, para el carrusel; y -es)
+//   publicar/llenado.png          1920 × 560 (el tarro llenándose, para el README)
+//   publicar/boton-en.png         el botón del README, al doble de tamaño (y -es)
+//   publicar/papel-*.svg          los papelitos de colores de la tabla de formatos del README
+// Para hacer solo algunas: npm run imagenes -- llenado boton
 // El widget sale de dist/code.js y la ventana privada es dist/ui.html: hay que compilar antes
 // (npm run imagenes ya lo hace). Se fotografían con Chrome o Edge sin ventana. Las páginas HTML
 // intermedias se quedan en publicar/fuentes/ por si quieres retocarlas.
@@ -37,9 +43,20 @@ h2{font-size:84px;line-height:1;font-weight:800;letter-spacing:-2.5px;text-wrap:
 // ---------- textos propios de las imágenes ----------
 const COPY = {
   en: {
+    button: 'Get it on the Figma Community',
     lead: 'Everyone writes in private.<br>Ideas come out anonymous.',
     typed: 'Our Monday meetings run too long, and nobody dares to say it.',
     leader: 'Alex',
+    meta: 'One question, retrospective, Start · Stop · Continue<br>or your own columns',
+    oneTitle: 'Take the ideas out one by one',
+    oneLead: 'Your team reads each idea and talks about it. The rest wait in the jar.',
+    oneNotes: ['Fewer status meetings', 'More time to test before a release', 'Decisions get lost in chat'],
+    colsTitle: 'Bring your own columns',
+    colsLead: 'From 2 to 5, with the names you want.',
+    colsRetro: 'Sailboat retro',
+    cols: ['Wind', 'Anchor', 'Rocks', 'Island'],
+    colsOut: ['Pairing on the new API', 'Manual release checks', 'Two launches in the same week', 'Ship every Friday'],
+    colsTyped: 'Every release still takes a full day of manual checks.',
     howTitle: 'Three steps, zero names',
     how: [
       ['Write in private', 'Everyone opens their own window. You can edit or remove your ideas until the jar is opened.'],
@@ -47,16 +64,27 @@ const COPY = {
       ['Open the jar', 'Ideas land shuffled, as regular FigJam stickies with no names.'],
     ],
     voteTitle: 'Then vote, without names',
-    voteLead: 'Everyone gets 3 secret votes. The top ideas go first.',
+    voteLead: 'Everyone gets up to 3 secret votes. When voting closes, each sticky shows its total.',
     retroTitle: 'Sprint 12 retro',
     voteNotes: [['mejorar', 'Monday meetings run long', true], ['probar', 'Pair up on tricky bugs', true], ['bien', 'Demo day went great', false], ['mejorar', 'Unclear priorities', true], ['probar', 'Async daily updates', false], ['bien', 'Faster code reviews', false]],
     top: [[5, 'Monday meetings run long'], [4, 'Unclear priorities'], [3, 'Pair up on tricky bugs']],
     out: ['Monday meetings run long', 'Pair up on tricky bugs', 'Fewer status meetings'],
   },
   es: {
+    button: 'Conseguir en la Comunidad de Figma',
     lead: 'Cada persona escribe en privado.<br>Las ideas salen anónimas.',
     typed: 'Las reuniones de los lunes se alargan demasiado y nadie se atreve a decirlo.',
     leader: 'Alex',
+    meta: 'Una pregunta, retrospectiva, Empezar · Dejar · Seguir<br>o tus propias columnas',
+    oneTitle: 'Saca las ideas de una en una',
+    oneLead: 'El equipo lee cada idea y la comenta. Las demás esperan en el tarro.',
+    oneNotes: ['Menos reuniones de seguimiento', 'Más tiempo para probar antes de lanzar', 'Las decisiones se pierden en el chat'],
+    colsTitle: 'Pon tus propias columnas',
+    colsLead: 'De 2 a 5, con los nombres que quieras.',
+    colsRetro: 'Retro del velero',
+    cols: ['Viento', 'Ancla', 'Rocas', 'Isla'],
+    colsOut: ['Programar en pareja la nueva API', 'Comprobaciones a mano', 'Dos lanzamientos la misma semana', 'Publicar cada viernes'],
+    colsTyped: 'Cada lanzamiento nos cuesta un día entero de comprobaciones a mano.',
     howTitle: 'Tres pasos, ningún nombre',
     how: [
       ['Escribe en privado', 'Cada persona abre su propia ventana. Puedes editar o retirar tus ideas hasta que se abra el tarro.'],
@@ -64,7 +92,7 @@ const COPY = {
       ['Abre el tarro', 'Las ideas salen mezcladas, como notas normales de FigJam y sin nombre.'],
     ],
     voteTitle: 'Después, votad sin nombres',
-    voteLead: 'Cada persona tiene 3 votos secretos. Las más votadas van primero.',
+    voteLead: 'Cada persona tiene hasta 3 votos secretos. Al cerrar la votación, se escriben en cada nota.',
     retroTitle: 'Retro del sprint 12',
     voteNotes: [['mejorar', 'Los lunes, reuniones eternas', true], ['probar', 'Bugs difíciles en pareja', true], ['bien', 'La demo salió genial', false], ['mejorar', 'Prioridades poco claras', true], ['probar', 'Dailies por escrito', false], ['bien', 'Revisiones más rápidas', false]],
     top: [[5, 'Los lunes, reuniones eternas'], [4, 'Prioridades poco claras'], [3, 'Bugs difíciles en pareja']],
@@ -76,7 +104,7 @@ const COPY = {
 function widget(lang, estado, ideas = 0, personas = 0) {
   const quien = { id: '1', name: COPY[lang].leader }
   return pintar(dibujar({
-    estado: { lang, home: '1:1', facilitator: quien, starter: quien, ...estado },
+    estado: { lang, home: '1:1', ...(estado.phase === 'setup' ? {} : { facilitator: quien, starter: quien }), ...estado },
     mapas: { slips: Array.from({ length: ideas }, (_, i) => [`k${i}`, { t: 'x' }]), people: Array.from({ length: personas }, (_, i) => [`1:${i}`, 1]) },
   }), ARTE)
 }
@@ -103,6 +131,9 @@ const WINDOW_CSS = `
 .window iframe{display:block;width:380px;height:340px;border:0}
 .bar{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 20px;border-bottom:1px solid #E6E6E6;font-size:13px;font-weight:600}
 .bar span:last-child{font-size:20px;font-weight:400}`
+
+// Una nota de FigJam, a tamaño real (240 px) y sin firma.
+const NOTA_CSS = `.nota{width:240px;height:240px;padding:20px;font-size:25px;line-height:1.25;font-weight:500;white-space:pre-line;box-shadow:0 1px 2px rgba(35,39,43,.14),0 8px 18px rgba(35,39,43,.14)}`
 
 const HEX = { idea: '#FFE8A3', bien: '#AFF4C6', mejorar: '#FFC7C2', probar: '#BDE3FF' } // los de widget-src/code.tsx
 
@@ -145,7 +176,7 @@ h1{font-size:176px;line-height:.92;font-weight:800;letter-spacing:-7px}
 <section class="copy">
   <h1>Hush Jar</h1>
   <p class="lead">${c.lead}</p>
-  <p class="meta">${esc(t.formats.single)}, ${esc(t.formats.retro.toLowerCase())}, ${esc(t.formats.ssc)}<br>${esc(languages)}</p>
+  <p class="meta">${c.meta}<br>${esc(languages)}</p>
 </section>
 <img class="jar" src="${ARTE}/grande.png">
 <div class="q">${esc(t.suggestions[0])}</div>
@@ -189,6 +220,58 @@ h3{font-size:36px;line-height:1.1;font-weight:700;letter-spacing:-.6px}
 </body></html>`
 }
 
+// ---------- de una en una: el widget y la sección que se va llenando ----------
+function oneByOne(lang) {
+  const t = strings(lang)
+  const c = COPY[lang]
+  const total = 8
+  const fuera = c.oneNotes.length
+  const cola = Array.from({ length: total - fuera }, (_, i) => ({ k: `k${i}`, c: 'idea', s: '1', p: 4 }))
+  return `<!doctype html><html lang="${lang}"><meta charset="utf-8">
+<style>${BASE}
+${NOTA_CSS}
+header{position:absolute;left:110px;top:92px;width:800px}
+.lead{margin-top:28px;font-size:34px;line-height:1.35;width:700px}
+.seccion{position:absolute;left:110px;top:500px;width:1100px;transform:scale(.76);transform-origin:top left}
+.seccion b{display:inline-block;margin-bottom:12px;padding:6px 14px;border-radius:8px;background:#fff;border:1.5px solid #B9BEC3;font-size:24px;font-weight:600}
+.caja{height:590px;border-radius:12px;background:#fff;border:1.5px solid #B9BEC3;padding:40px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:20px}
+.caja .nota{background:${HEX.idea}}
+.jar{position:absolute;left:1130px;top:0;transform:scale(1.27);transform-origin:top left}
+</style>
+<body>
+<header><h2>${esc(c.oneTitle)}</h2><p class="lead">${esc(c.oneLead)}</p></header>
+<div class="seccion"><b>${esc(t.suggestions[0])}</b><div class="caja">${c.oneNotes.map((n) => `<div class="nota">${esc(n)}</div>`).join('')}</div></div>
+<div class="jar">${widget(lang, { phase: 'revealed', question: t.suggestions[0], reveal: { count: total, counts: {}, notes: [], queue: cola, now: { t: c.oneNotes[fuera - 1], c: 'idea' } } }, cola.length)}</div>
+</body></html>`
+}
+
+// ---------- tus propias columnas: la preparación y la ventana ----------
+function columns(lang) {
+  const t = strings(lang)
+  const c = COPY[lang]
+  const colores = ['#AFF4C6', '#FFC7C2', '#BDE3FF', '#FFE8A3']
+  const cols = c.cols.map((label, i) => ({ id: `libre${i + 1}`, label, hex: colores[i] }))
+  const init = { type: 'init', lang, text: t.panel, question: c.colsRetro, columns: cols, mine: [] }
+  const labels = Object.fromEntries(c.cols.map((n, i) => [`libre:libre${i + 1}`, n]))
+  return `<!doctype html><html lang="${lang}"><meta charset="utf-8">
+<style>${BASE}
+${WINDOW_CSS}
+${NOTA_CSS}
+header{position:absolute;left:110px;top:92px;width:640px}
+.lead{margin-top:28px;font-size:34px;line-height:1.35}
+.notas{position:absolute;left:110px;top:520px;width:504px;display:flex;flex-wrap:wrap;gap:24px;transform:scale(.9);transform-origin:top left}
+.win{position:absolute;left:760px;top:200px;transform:scale(1.36);transform-origin:top left}
+.jar{position:absolute;left:1390px;top:0;transform:scale(1.03);transform-origin:top left}
+</style>
+<body>
+<header><h2>${esc(c.colsTitle)}</h2><p class="lead">${esc(c.colsLead)}</p></header>
+<div class="notas">${c.colsOut.map((n, i) => `<div class="nota" style="background:${colores[i]}">${esc(n)}</div>`).join('')}</div>
+<div class="win">${ventana(t.panelTitle, [init], c.colsTyped)}</div>
+<script>addEventListener('load', () => setTimeout(() => document.querySelector('.window iframe').contentDocument.querySelectorAll('.col')[1].click(), 400))</script>
+<div class="jar">${widget(lang, { phase: 'setup', format: 'libre', ownColumns: 4, labels, question: c.colsRetro })}</div>
+</body></html>`
+}
+
 // ---------- votar: la ventana de votos y el tarro con las más votadas ----------
 function voting(lang) {
   const t = strings(lang)
@@ -200,20 +283,48 @@ function voting(lang) {
   return `<!doctype html><html lang="${lang}"><meta charset="utf-8">
 <style>${BASE}
 ${WINDOW_CSS}
+${NOTA_CSS}
 header{position:absolute;left:110px;top:92px;width:610px}
 .lead{margin-top:28px;font-size:34px;line-height:1.35}
+.notas{position:absolute;left:110px;top:640px;display:flex;gap:24px}
 .win{position:absolute;left:800px;top:100px;transform:scale(1.36);transform-origin:top left}
 .jar{position:absolute;left:1365px;top:62px;transform:scale(1.2);transform-origin:top left}
 </style>
 <body>
 <header><h2>${esc(c.voteTitle)}</h2><p class="lead">${esc(c.voteLead)}</p></header>
+<div class="notas">${c.top.slice(0, 2).map(([n, text]) => `<div class="nota" style="background:${HEX.mejorar}">${esc(text)}\n\n★ ${esc(t.votesCount(n))}</div>`).join('')}</div>
 <div class="win">${ventana(t.vote(3), [init])}</div>
 <script>addEventListener('load', () => setTimeout(() => { for (const id of ${JSON.stringify(chosen)}) document.querySelector('.window iframe').contentDocument.querySelector('[data-id="' + id + '"]').click(); document.querySelector('.window iframe').contentDocument.activeElement.blur() }, 400))</script>
 <div class="jar">${widget(lang, { phase: 'revealed', format: 'retro', question: c.retroTitle, reveal: { count: 12, counts: {} }, vote: { open: false, results } })}</div>
 </body></html>`
 }
 
+// ---------- README: el tarro llenándose, el botón y los papelitos ----------
+// Cada número es una cantidad de ideas con foto propia, así que es lo que se ve en el widget.
+const filling = `<!doctype html><meta charset="utf-8">
+<style>${BASE}
+body{height:560px;background:${AMARILLO}}
+.jar{position:absolute;top:44px;width:440px}
+.jar img{display:block;width:440px}
+.jar b{position:absolute;left:125px;top:188px;width:190px;height:113px;display:grid;place-items:center;font:400 68px/1 Mansalva;transform:rotate(-.6deg)}
+</style>
+<body>${[0, 3, 7, 14, 29, 42].map((n, i) => `<div class="jar" style="left:${-10 + i * 300}px"><img src="${ARTE}/${n}.png"><b>${n}</b></div>`).join('')}</body>`
+
+const BUTTON = { en: 372, es: 430 }
+function button(lang) {
+  return `<!doctype html><html lang="${lang}"><meta charset="utf-8">
+<style>${BASE}
+html,body{background:transparent} body{width:auto;height:64px}
+p{height:64px;display:grid;place-items:center;background:${AMARILLO};border-radius:10px;font-size:22px;font-weight:700;letter-spacing:-.2px;white-space:nowrap}
+</style><body><p>${esc(COPY[lang].button)}</p></body></html>`
+}
+
+const PAPELES = { amarillo: '#FFE8A3', verde: '#AFF4C6', rojo: '#FFC7C2', azul: '#BDE3FF', violeta: '#E4CCFF' } // los de widget-src/code.tsx
+const slip = (hex) => `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><path fill="${hex}" stroke="#23272B" stroke-opacity=".3" d="M2.5 3.1 17 2.5l.5 14.4-14.4.6z"/></svg>\n`
+
 // ---------- capturas ----------
+const ONLY = process.argv.slice(2)
+const wanted = (name) => !ONLY.length || ONLY.some((o) => name.startsWith(o))
 const BASE_ARGS = ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check', '--virtual-time-budget=8000', '--allow-file-access-from-files']
 // Un perfil nuevo en cada captura: si la anterior aún no ha cerrado y comparten perfil, Edge le
 // pasa el trabajo a esa y devuelve vacío.
@@ -234,6 +345,7 @@ function measure(name, html) {
 }
 
 function shoot(name, html, width, height, { scale = 1, transparent = false } = {}) {
+  if (!wanted(name)) return
   const page = join(srcDir, `${name}.html`)
   const png = join(outDir, `${name}.png`)
   writeFileSync(page, html)
@@ -251,11 +363,18 @@ function shoot(name, html, width, height, { scale = 1, transparent = false } = {
 }
 
 shoot('icono', icon, 128, 128)
+shoot('llenado', filling, 1920, 560)
+if (wanted('papel')) for (const [nombre, hex] of Object.entries(PAPELES)) writeFileSync(join(outDir, `papel-${nombre}.svg`), slip(hex))
 for (const lang of ['en', 'es']) {
-  const html = snapshot(lang)
-  const height = measure(`instantanea-${lang}`, html)
-  shoot(`instantanea-${lang}`, html, 440 + SNAP_PAD * 2, height + SNAP_PAD * 2, { scale: 2, transparent: true })
+  if (wanted(`instantanea-${lang}`)) {
+    const html = snapshot(lang)
+    const height = measure(`instantanea-${lang}`, html)
+    shoot(`instantanea-${lang}`, html, 440 + SNAP_PAD * 2, height + SNAP_PAD * 2, { scale: 2, transparent: true })
+  }
   shoot(`portada-${lang}`, cover(lang), 1920, 1080)
   shoot(`pasos-${lang}`, steps(lang), 1920, 1080)
+  shoot(`una-a-una-${lang}`, oneByOne(lang), 1920, 1080)
+  shoot(`columnas-${lang}`, columns(lang), 1920, 1080)
   shoot(`votar-${lang}`, voting(lang), 1920, 1080)
+  shoot(`boton-${lang}`, button(lang), BUTTON[lang], 64, { scale: 2, transparent: true })
 }

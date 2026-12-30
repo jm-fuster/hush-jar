@@ -10,13 +10,20 @@ h2{font-size:84px;line-height:1;font-weight:800;letter-spacing:-2.5px;text-wrap:
 .window iframe{display:block;width:380px;height:340px;border:0}
 .bar{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 20px;border-bottom:1px solid #E6E6E6;font-size:13px;font-weight:600}
 .bar span:last-child{font-size:20px;font-weight:400}
+.nota{width:240px;height:240px;padding:20px;font-size:25px;line-height:1.25;font-weight:500;white-space:pre-line;box-shadow:0 1px 2px rgba(35,39,43,.14),0 8px 18px rgba(35,39,43,.14)}
 header{position:absolute;left:110px;top:92px;width:610px}
 .lead{margin-top:28px;font-size:34px;line-height:1.35}
+.notas{position:absolute;left:110px;top:640px;display:flex;gap:24px}
 .win{position:absolute;left:800px;top:100px;transform:scale(1.36);transform-origin:top left}
 .jar{position:absolute;left:1365px;top:62px;transform:scale(1.2);transform-origin:top left}
 </style>
 <body>
-<header><h2>Después, votad sin nombres</h2><p class="lead">Cada persona tiene 3 votos secretos. Las más votadas van primero.</p></header>
+<header><h2>Después, votad sin nombres</h2><p class="lead">Cada persona tiene hasta 3 votos secretos. Al cerrar la votación, se escriben en cada nota.</p></header>
+<div class="notas"><div class="nota" style="background:#FFC7C2">Los lunes, reuniones eternas
+
+★ 5 votos</div><div class="nota" style="background:#FFC7C2">Prioridades poco claras
+
+★ 4 votos</div></div>
 <div class="win"><div class="window"><div class="bar"><span>Votar (3 votos por persona)</span><span>×</span></div><iframe src="../../dist/ui.html"></iframe></div>
 <script>{
   const marco = document.querySelector('.window iframe')

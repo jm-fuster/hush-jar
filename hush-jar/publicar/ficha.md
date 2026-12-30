@@ -35,31 +35,31 @@ Todo lo que pide Figma, listo para copiar y pegar. La Comunidad es internacional
 **EN**
 
 ```text
-• A whole new look: a real frosted glass jar that fills up with your team's ideas. Write the question right on its label.
-• New: take the ideas out one by one, so your team can talk about each of them.
-• New: your own columns, from 2 to 5.
-• New: after a vote, each sticky shows how many votes it got.
-• A copy of the jar can no longer be opened, so nobody can read the ideas early.
-• If someone takes over the session, everyone can see it on the jar.
-• Voting: notes your team has arranged stay where they are, ties are shown, and you can vote again.
-• Late ideas come out in their own section, under the question they answered.
-• Closed the window halfway through an idea? It's there when you come back.
-• The jar asks before emptying itself.
+Jars already on your boards keep the version they were placed with. Insert a new Hush Jar to get these changes.
+
+• New look: a frosted glass jar that fills with slips of paper as ideas come in. You write the question on its label.
+• Take the ideas out one by one. Each one is shown under the jar, and the rest stay inside.
+• Your own columns: from 2 to 5, with the names you choose.
+• When voting closes, each voted sticky shows its votes. Ties are listed, and you can vote again.
+• Stickies your team has moved stay where they are.
+• Late ideas get their own section, under the question they answered.
+• If you close the window halfway through an idea, it's still there when you open it again.
+• A copy of a jar can't be opened, and everyone can see when someone else takes over the session.
 ```
 
 **ES**
 
 ```text
-• Aspecto nuevo: un tarro de vidrio esmerilado que se va llenando con las ideas de tu equipo. La pregunta se escribe en su propia etiqueta.
-• Nuevo: saca las ideas de una en una, para comentarlas con calma.
-• Nuevo: tus propias columnas, de 2 a 5.
-• Nuevo: al cerrar la votación, cada nota lleva escritos sus votos.
-• Una copia del tarro ya no se puede abrir, así que nadie puede leer las ideas antes de tiempo.
-• Si alguien toma el relevo, todo el mundo lo ve en el tarro.
-• Votación: las notas que tu equipo ha ordenado se quedan en su sitio, se ven los empates y se puede repetir.
+Los tarros que ya tengas en un tablero siguen con la versión con la que los pusiste. Inserta un Hush Jar nuevo para tener estos cambios.
+
+• Aspecto nuevo: un tarro de vidrio esmerilado que se llena de papelitos según llegan las ideas. La pregunta se escribe en su etiqueta.
+• Las ideas se pueden sacar de una en una. Cada una se lee debajo del tarro y las demás esperan dentro.
+• Tus propias columnas: de 2 a 5, con los nombres que elijas.
+• Al cerrar la votación, cada nota votada lleva escritos sus votos. Se ven los empates y se puede votar otra vez.
+• Las notas que tu equipo ha movido se quedan donde están.
 • Las ideas tardías salen en su propia sección, con la pregunta a la que respondían.
-• ¿Has cerrado la ventana con una idea a medias? Ahí estará cuando vuelvas.
-• El tarro pregunta antes de vaciarse.
+• Si cierras la ventana con una idea a medias, sigue ahí al volver a abrirla.
+• Una copia del tarro no se puede abrir, y todo el mundo ve si otra persona pasa a dirigir la sesión.
 ```
 
 ## Pasos
@@ -72,8 +72,9 @@ Todo lo que pide Figma, listo para copiar y pegar. La Comunidad es internacional
    - Instantánea del widget: `instantanea-en.png` (el widget solo, con fondo transparente). Si publicas en español, `instantanea-es.png`.
    - Icono: `icono.png` (128 × 128).
    - Miniatura: `portada-en.png` (1920 × 1080).
-   - Carrusel (opcional): `pasos-en.png` (cómo funciona, en tres pasos), `votar-en.png` y `portada-es.png`.
-   - Al publicar la 0.7 cambia **todas** las imágenes: las de antes enseñan el aspecto antiguo.
+   - Carrusel (opcional): en este orden, `pasos-en.png`, `una-a-una-en.png`, `columnas-en.png` y `votar-en.png`. Todas están también en español, con `-es`.
+   - Archivo de pruebas: el tablero «Try Hush Jar». Después de publicar una versión con cambios visibles, pon en él un tarro nuevo sin empezar, vuelve aquí, pasa el ratón por el archivo y actualízalo a la última versión.
+   - Si cambia el aspecto del widget, cambia **todas** las imágenes.
 6. **Data security** (opcional, pero da confianza): respuestas más abajo.
 7. **Add the final details**:
    - Publicar como tú.
@@ -104,75 +105,69 @@ No he podido ver la lista sin abrir el formulario. Elige la que más se acerque 
 Texto plano, para pegarlo tal cual: el campo de Figma no entiende negritas.
 
 ```text
-Hush Jar is a jar for your team's ideas in FigJam.
+Hush Jar collects your team's ideas in FigJam without names. Everyone writes in a window only they can see, and the jar fills up. Nobody can read what's inside until the facilitator opens it. Then the ideas land on the board as regular stickies, shuffled and unsigned.
 
-Everyone writes in a private window that only they can see. The jar fills up, but no one can read the ideas until the facilitator opens it. Then they land on the board as regular FigJam stickies: shuffled, and with no names.
-
-Use it for retrospectives, brainstorms, check-ins, or any question people answer more honestly when no one knows who said what.
+Use it for retros, brainstorms and check-ins, or when you need an answer people wouldn't put their name on.
 
 HOW IT WORKS
-1. Choose a format, write a question and press Start. Whoever presses Start leads the session.
-2. Everyone clicks "Write an idea" and writes in private. You can edit or remove your own ideas until the jar is opened.
-3. The facilitator opens the jar, and the ideas appear as stickies in a section next to it. All at once, or one by one to talk about each of them.
+1. Pick a format, write the question on the jar's label and press Start. Whoever presses Start is the facilitator.
+2. Everyone presses "Write an idea". You can edit or remove yours until the jar is opened.
+3. The facilitator opens the jar and chooses how the ideas come out: all at once, or one by one to talk about each of them.
+4. Vote on the ideas if you need to choose. Votes are anonymous too, and each voted sticky ends up showing its total.
 
 FORMATS
-• One question: every idea on a yellow sticky.
-• Retrospective: Went well · To improve · To try, each in its own section and color.
-• Start · Stop · Continue.
-• Your own columns, from 2 to 5.
+• One question
+• Retrospective: Went well · To improve · To try
+• Start · Stop · Continue
+• Your own columns, from 2 to 5
+With columns, each one gets its own section and color. You can rename them all.
 
-ANONYMOUS BY DESIGN
-• Ideas are saved with no names or user IDs attached.
-• Copies of a jar can't be opened, and if someone takes over the session everyone can see it.
-• If fewer than 3 people have written, the jar warns you before opening: with so few people, it's easy to guess who wrote what.
-• The stickies are created by the facilitator, with the author's name hidden.
-• No network access: nothing is sent outside Figma.
+HOW IT KEEPS IDEAS ANONYMOUS
+• Ideas are saved without a name, a user ID or a time.
+• The facilitator's Figma creates the stickies, with the author hidden.
+• If fewer than 3 people have written, the jar warns the facilitator before opening, because it's easy to guess who wrote what.
+• A copy of a jar can't be opened. If someone else takes over the session, everyone sees it on the jar.
+• The widget has no network access, so nothing leaves Figma.
 
-ALSO
-• Vote anonymously on the ideas (up to 3 votes each). See the top ones, and the votes on each sticky.
-• See how many people have written so far: "3 of 5 have written".
-• Rename the retro columns to fit your team.
-• Start FigJam's timer from the jar: 3, 5 or 10 minutes.
-• Ideas that arrive after the jar is opened aren't lost: take them out right away or in the next round.
-• Pressed Start with the wrong format? Go back while nobody has written yet.
-• In English and Spanish. Change the language from the widget's menu.
+GOOD TO KNOW
+• The jar shows how many people have written: "3 of 5 people have written".
+• You can start FigJam's timer from the jar: 3, 5 or 10 minutes.
+• Ideas that arrive after the jar is opened wait inside. Take them out right away or in the next round.
+• Available in English and Spanish. Change it from the widget's menu.
 ```
 
 ## Descripción (ES)
 
 ```text
-Hush Jar es un tarro para las ideas de tu equipo en FigJam.
+Hush Jar recoge las ideas de tu equipo en FigJam sin nombres. Cada persona escribe en una ventana que solo ve ella y el tarro se va llenando. Nadie puede leer lo que hay dentro hasta que quien dirige lo abre. Entonces las ideas salen al tablero como notas normales, mezcladas y sin firma.
 
-Cada persona escribe en una ventana privada que solo ve ella. El tarro se va llenando, pero nadie puede leer las ideas hasta que quien dirige lo abre. Entonces salen al tablero como notas normales de FigJam, mezcladas y sin nombre.
-
-Úsalo en retrospectivas, lluvias de ideas, check-ins o con cualquier pregunta que la gente responde con más sinceridad cuando nadie sabe quién dijo qué.
+Úsalo en retros, lluvias de ideas y check-ins, o cuando necesites una respuesta que la gente no firmaría.
 
 CÓMO FUNCIONA
-1. Elige un formato, escribe la pregunta y pulsa Empezar. Quien pulsa Empezar dirige la sesión.
-2. Cada persona pulsa «Escribir una idea» y escribe en privado. Puedes editar o retirar tus ideas hasta que se abra el tarro.
-3. Quien dirige abre el tarro y las ideas aparecen como notas en una sección al lado. Todas a la vez, o de una en una para comentarlas.
+1. Elige un formato, escribe la pregunta en la etiqueta del tarro y pulsa Empezar. Quien pulsa Empezar dirige la sesión.
+2. Cada persona pulsa «Escribir una idea». Puedes editar o retirar las tuyas hasta que se abra el tarro.
+3. Quien dirige abre el tarro y elige cómo salen las ideas: todas a la vez, o de una en una para comentarlas.
+4. Si hay que elegir, votad. Los votos también son anónimos, y cada nota votada acaba con su total escrito.
 
 FORMATOS
-• Una pregunta: cada idea en una nota amarilla.
-• Retrospectiva: Qué fue bien · Qué mejorar · Qué probar, cada una en su sección y con su color.
-• Empezar · Dejar · Seguir.
-• Tus propias columnas, de 2 a 5.
+• Una pregunta
+• Retrospectiva: Qué fue bien · Qué mejorar · Qué probar
+• Empezar · Dejar · Seguir
+• Tus propias columnas, de 2 a 5
+Con columnas, cada una tiene su sección y su color. A todas les puedes cambiar el nombre.
 
-ANÓNIMO POR DISEÑO
-• Las ideas se guardan sin nombre ni identificador de usuario.
-• Las copias de un tarro no se pueden abrir, y si alguien toma el relevo lo ve todo el mundo.
-• Si han escrito menos de 3 personas, el tarro avisa antes de abrirse: con tan poca gente es fácil adivinar quién escribió qué.
-• Las notas las crea quien dirige, con el nombre del autor oculto.
-• No se conecta a internet: nada sale de Figma.
+CÓMO MANTIENE EL ANONIMATO
+• Las ideas se guardan sin nombre, sin identificador de usuario y sin hora.
+• Las notas las crea el Figma de quien dirige, con el autor oculto.
+• Si han escrito menos de 3 personas, el tarro avisa a quien dirige antes de abrirse, porque es fácil adivinar quién escribió qué.
+• Una copia del tarro no se puede abrir. Si otra persona pasa a dirigir la sesión, todo el mundo lo ve en el tarro.
+• El widget no se conecta a internet, así que nada sale de Figma.
 
-ADEMÁS
-• Votad las ideas de forma anónima (hasta 3 votos por persona). Se ven las más votadas y los votos de cada nota.
-• Mira cuántas personas han escrito ya: «3 de 5 han escrito».
-• Cambia el nombre de las columnas de la retro.
-• Pon el temporizador de FigJam desde el tarro: 3, 5 o 10 minutos.
-• Las ideas que llegan cuando el tarro ya está abierto no se pierden: sácalas en el momento o en la ronda siguiente.
-• ¿Has pulsado Empezar con el formato equivocado? Puedes volver atrás mientras nadie haya escrito.
-• En español y en inglés. El idioma se cambia desde el menú del widget.
+CONVIENE SABER
+• El tarro enseña cuántas personas han escrito: «3 de 5 personas han escrito».
+• El temporizador de FigJam se pone desde el tarro: 3, 5 o 10 minutos.
+• Las ideas que llegan con el tarro ya abierto esperan dentro. Sácalas en el momento o en la ronda siguiente.
+• Está en español y en inglés. El idioma se cambia en el menú del widget.
 ```
 
 ---

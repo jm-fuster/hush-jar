@@ -10,13 +10,20 @@ h2{font-size:84px;line-height:1;font-weight:800;letter-spacing:-2.5px;text-wrap:
 .window iframe{display:block;width:380px;height:340px;border:0}
 .bar{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 20px;border-bottom:1px solid #E6E6E6;font-size:13px;font-weight:600}
 .bar span:last-child{font-size:20px;font-weight:400}
+.nota{width:240px;height:240px;padding:20px;font-size:25px;line-height:1.25;font-weight:500;white-space:pre-line;box-shadow:0 1px 2px rgba(35,39,43,.14),0 8px 18px rgba(35,39,43,.14)}
 header{position:absolute;left:110px;top:92px;width:610px}
 .lead{margin-top:28px;font-size:34px;line-height:1.35}
+.notas{position:absolute;left:110px;top:640px;display:flex;gap:24px}
 .win{position:absolute;left:800px;top:100px;transform:scale(1.36);transform-origin:top left}
 .jar{position:absolute;left:1365px;top:62px;transform:scale(1.2);transform-origin:top left}
 </style>
 <body>
-<header><h2>Then vote, without names</h2><p class="lead">Everyone gets 3 secret votes. The top ideas go first.</p></header>
+<header><h2>Then vote, without names</h2><p class="lead">Everyone gets up to 3 secret votes. When voting closes, each sticky shows its total.</p></header>
+<div class="notas"><div class="nota" style="background:#FFC7C2">Monday meetings run long
+
+★ 5 votes</div><div class="nota" style="background:#FFC7C2">Unclear priorities
+
+★ 4 votes</div></div>
 <div class="win"><div class="window"><div class="bar"><span>Vote (3 votes each)</span><span>×</span></div><iframe src="../../dist/ui.html"></iframe></div>
 <script>{
   const marco = document.querySelector('.window iframe')
