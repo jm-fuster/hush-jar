@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.figma.com/community/widget/1687376763274373878"><img src="hush-jar/publicar/boton-en.png" height="52" alt="Get it on the Figma Community"></a>
+  <a href="https://www.figma.com/community/widget/1687376763274373878"><img src="hush-jar/publicar/boton-en.png" width="338" alt="Get it on Figma Community"></a>
 </p>
 
 <p align="center"><b>English</b> · <a href="README.es.md">Español</a><br><sub>The widget speaks both · No network access · <a href="LICENSE">MIT license</a></sub></p>

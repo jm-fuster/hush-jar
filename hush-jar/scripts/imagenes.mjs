@@ -43,7 +43,7 @@ h2{font-size:84px;line-height:1;font-weight:800;letter-spacing:-2.5px;text-wrap:
 // ---------- textos propios de las imágenes ----------
 const COPY = {
   en: {
-    button: 'Get it on the Figma Community',
+    button: 'Get it on Figma Community',
     lead: 'Everyone writes in private.<br>Ideas come out anonymous.',
     typed: 'Our Monday meetings run too long, and nobody dares to say it.',
     leader: 'Alex',
@@ -71,7 +71,7 @@ const COPY = {
     out: ['Monday meetings run long', 'Pair up on tricky bugs', 'Fewer status meetings'],
   },
   es: {
-    button: 'Conseguir en la Comunidad de Figma',
+    button: 'Consíguelo en Figma Community',
     lead: 'Cada persona escribe en privado.<br>Las ideas salen anónimas.',
     typed: 'Las reuniones de los lunes se alargan demasiado y nadie se atreve a decirlo.',
     leader: 'Alex',
@@ -310,13 +310,15 @@ body{height:560px;background:${AMARILLO}}
 </style>
 <body>${[0, 3, 7, 14, 29, 42].map((n, i) => `<div class="jar" style="left:${-10 + i * 300}px"><img src="${ARTE}/${n}.png"><b>${n}</b></div>`).join('')}</body>`
 
-const BUTTON = { en: 372, es: 430 }
+const BUTTON = { en: 416, es: 482 }
 function button(lang) {
   return `<!doctype html><html lang="${lang}"><meta charset="utf-8">
 <style>${BASE}
 html,body{background:transparent} body{width:auto;height:64px}
-p{height:64px;display:grid;place-items:center;background:${AMARILLO};border-radius:10px;font-size:22px;font-weight:700;letter-spacing:-.2px;white-space:nowrap}
-</style><body><p>${esc(COPY[lang].button)}</p></body></html>`
+p{height:64px;display:flex;align-items:center;justify-content:center;gap:10px;padding-right:10px;background:${AMARILLO};border-radius:999px;font-size:25px;font-weight:700;letter-spacing:-.3px;white-space:nowrap}
+i{position:relative;flex:none;width:36px;height:52px}
+img{position:absolute;left:-12px;top:-6px;width:60px}
+</style><body><p><i><img src="${ARTE}/42.png"></i>${esc(COPY[lang].button)}</p></body></html>`
 }
 
 const PAPELES = { amarillo: '#FFE8A3', verde: '#AFF4C6', rojo: '#FFC7C2', azul: '#BDE3FF', violeta: '#E4CCFF' } // los de widget-src/code.tsx
