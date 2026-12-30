@@ -3,64 +3,74 @@
 <head>
 <meta charset="utf-8">
 <style>
+  /*LETRAS*/
   :root {
     --bg: var(--figma-color-bg, #ffffff);
-    --text: var(--figma-color-text, #1d1d1f);
-    --muted: var(--figma-color-text-secondary, #6b6b66);
-    --border: var(--figma-color-border, #e2e2dc);
-    --field: var(--figma-color-bg-secondary, #f6f6f2);
-    --accent: #1d1d1f;
-    --on-accent: #ffffff;
+    --text: var(--figma-color-text, #23272b);
+    --muted: var(--figma-color-text-secondary, #5c6268);
+    --border: #b9bec3;
+    --ink: #23272b;
     --ok: #0b6b2e;
-    --warn: #8a5300;
+    --warn: #8a4b00;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 18px 18px 14px; font: 13px/1.5 Inter, system-ui, sans-serif; color: var(--text); background: var(--bg); }
+  body { margin: 0; padding: 20px 20px 16px; font: 500 15px/1.45 'Hanken Grotesk', system-ui, sans-serif; color: var(--text); background: var(--bg); }
   /* Los textos llegan con el idioma del tarro: hasta entonces no se enseña nada. */
   body:not(.ready) { visibility: hidden; }
-  .eyebrow { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 10px; padding: 3px 9px; border-radius: 999px; background: var(--field); color: var(--muted); font-size: 11px; font-weight: 600; }
-  h1 { margin: 0 0 12px; font-size: 16px; line-height: 1.35; font-weight: 700; }
-  .cols { display: none; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  h1 { margin: 0; font: 400 24px/1.15 Mansalva, 'Hanken Grotesk', cursive; text-wrap: balance; overflow-wrap: anywhere; }
+  .private { margin: 4px 0 14px; color: var(--muted); }
+  .cols { display: none; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
   .cols.on { display: flex; }
-  .col { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1.5px solid var(--border); border-radius: 999px; background: var(--bg); color: var(--text); font: inherit; font-weight: 500; cursor: pointer; }
-  .col[aria-pressed="true"] { border-color: var(--text); font-weight: 700; }
-  .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .15); }
-  textarea { width: 100%; height: 100px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--field); color: var(--text); font: inherit; font-size: 14px; resize: none; outline: none; }
-  textarea:focus { border-color: var(--text); }
-  textarea:disabled { opacity: .55; }
-  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+  .col { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1.5px solid var(--border); border-radius: 7px; background: var(--bg); color: var(--text); }
+  .col:hover { background: #f1f3f4; }
+  .col[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+  .dot { flex: none; width: 13px; height: 13px; border-radius: 2px; border: 1px solid #8a8f94; }
+  /* El papelito: del color que tendrá la nota al salir del tarro. */
+  textarea { display: block; width: 100%; height: 148px; padding: 14px 16px; border: 0; border-radius: 2px; background: #ffe8a3; color: var(--ink); font: 400 19px/25px Mansalva, 'Hanken Grotesk', cursive; resize: none; outline: none; box-shadow: 0 1px 2px rgba(35, 39, 43, .18), 0 8px 18px rgba(35, 39, 43, .14); }
+  textarea::placeholder { color: var(--ink); opacity: .72; }
+  textarea:focus { outline: 1.5px solid var(--ink); }
+  textarea:disabled { opacity: .6; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
   .actions { display: flex; gap: 8px; }
-  .count { color: var(--muted); font-size: 12px; }
+  .count { color: var(--muted); font-variant-numeric: tabular-nums; }
   button { font: inherit; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #0a6fc2; outline-offset: 2px; }
   button:disabled { opacity: .4; cursor: default; }
-  button.main { padding: 8px 14px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: var(--on-accent); font-weight: 600; }
-  button.ghost { padding: 8px 14px; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: var(--text); font-weight: 600; }
-  button.small { padding: 4px 9px; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--text); font-size: 12px; font-weight: 600; }
-  button.small.danger { color: #a1161b; border-color: #eba3a5; }
-  #status { min-height: 20px; margin: 10px 0 0; font-size: 13px; }
+  button.main, button.ghost { white-space: nowrap; min-height: 40px; padding: 7px 16px; border: 1.5px solid var(--ink); border-radius: 7px; font-weight: 600; }
+  button.main { background: var(--ink); color: #fff; }
+  button.main:not(:disabled):hover { background: #3c434a; }
+  button.ghost { background: #fff; color: var(--ink); }
+  button.ghost:hover { background: #e9ecee; }
+  button.small { padding: 3px 8px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 600; }
+  button.small:hover { background: #f1f3f4; }
+  button.small.danger { color: #a1161b; }
+  #status { min-height: 22px; margin: 12px 0 0; }
   #status.ok { color: var(--ok); }
   #status.warn { color: var(--warn); }
-  .mine { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
-  .mine[hidden] { display: none; }
-  .mine-title { margin: 0 0 8px; color: var(--muted); font-size: 12px; font-weight: 600; }
-  .mine ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
-  .mine li { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border: 1px solid var(--border); border-radius: 8px; }
-  .mine li.editing { border-color: var(--text); }
-  .mine .text { flex: 1; min-width: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .mine { margin-top: 12px; }
+  .mine-title { margin: 0 0 4px; font-weight: 700; }
+  .mine ul { margin: 0; padding: 0; list-style: none; }
+  .mine li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid #dfe2e5; }
+  .mine li.editing .text { font-weight: 700; }
+  .mine .text { flex: 1; min-width: 0; overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   [hidden] { display: none !important; }
-  .help { margin: -4px 0 10px; color: var(--muted); }
-  .notes { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; max-height: 340px; overflow: auto; }
-  .note { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 1.5px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; text-align: left; }
-  .note[aria-pressed="true"] { border-color: var(--text); font-weight: 600; }
-  .note .text { flex: 1; min-width: 0; }
-  .check { flex: none; width: 18px; height: 18px; border: 1.5px solid var(--border); border-radius: 50%; display: grid; place-items: center; font-size: 11px; }
-  .note[aria-pressed="true"] .check { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-  .foot { display: flex; justify-content: flex-end; margin-top: 12px; }
+  .help { margin: 0 0 10px; }
+  .notes { margin: 0; padding: 2px; list-style: none; display: flex; flex-direction: column; gap: 6px; max-height: 340px; overflow: auto; }
+  /* Cada idea es un papelito de su color; al elegirla se marca con un borde y una señal. */
+  .note { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 1.5px solid transparent; border-radius: 2px; background: var(--paper, #ffe8a3); color: var(--ink); text-align: left; }
+  .note[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+  .note:disabled { opacity: 1; }
+  .note:disabled .check { opacity: .35; }
+  .note .text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .check { flex: none; width: 20px; height: 20px; border: 1.5px solid var(--ink); border-radius: 50%; background: #fff; display: grid; place-items: center; }
+  .note[aria-pressed="true"] .check { background: var(--ink); }
+  .note[aria-pressed="true"] .check::after { content: ''; width: 9px; height: 5px; margin-top: -3px; border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+  .foot { display: flex; justify-content: flex-end; margin-top: 14px; }
 </style>
 </head>
 <body>
-  <p class="eyebrow" id="eyebrow"></p>
   <h1 id="question"></h1>
+  <p class="private" id="private"></p>
   <section id="voteView" hidden>
     <p class="help" id="voteHelp"></p>
     <ul class="notes" id="notes"></ul>
@@ -71,7 +81,7 @@
   </section>
   <section id="writeView">
   <div class="cols" id="cols" role="group"></div>
-  <textarea id="idea" maxlength="280"></textarea>
+  <textarea id="idea" maxlength="280" aria-labelledby="question"></textarea>
   <div class="row">
     <span class="count" id="count">0/280</span>
     <div class="actions">
@@ -80,7 +90,7 @@
     </div>
   </div>
   </section>
-  <p id="status"></p>
+  <p id="status" role="status"></p>
   <section class="mine" id="mineBox" hidden>
     <p class="mine-title"><span id="mineTitle"></span> · <span id="mineCount">0</span></p>
     <ul id="mineList"></ul>
@@ -98,7 +108,7 @@
   }
 
   // Textos en el idioma del tarro: llegan con `init` (están en widget-src/textos.ts).
-  // En ellos, {s} son segundos y {col} el nombre de una columna.
+  // En ellos, {col} es el nombre de una columna.
   let T = {};
   const tx = (key, vars) => String(T[key] || '').replace(/\{(\w+)\}/g, (all, name) => (vars && name in vars ? vars[name] : ''));
 
@@ -108,10 +118,36 @@
   let editing = null;     // clave de la idea que estás editando
   let confirming = null;  // clave de la idea que vas a retirar (pide confirmación)
   let busy = false;       // hay un guardado en curso
+  let stash = null;       // idea nueva a medias, apartada mientras editas otra
+  let draftTimer = 0;
+  let closing = false;    // ya se ha avisado de que hay algo sin guardar
+
+  // La idea nueva a medias se guarda en este ordenador, por si se cierra la ventana.
+  function keepDraft() {
+    clearTimeout(draftTimer);
+    if (editing) return;
+    draftTimer = setTimeout(() => send({ type: 'draft', text: $('idea').value, c: column }), 150);
+  }
+
+  // Lo que se perdería o se quedaría fuera del tarro al cerrar ahora, o '' si no hay nada.
+  function unsaved() {
+    if (!$('voteView').hidden) return votesChanged() ? T.votesUnsaved : '';
+    if (editing) {
+      const item = mine.find((x) => x.key === editing);
+      return item && (item.t !== $('idea').value.trim() || item.c !== column) ? T.editUnsaved : '';
+    }
+    return $('idea').value.trim() ? T.draftUnsent : '';
+  }
+
+  function resetClose() {
+    closing = false;
+    $('close').textContent = T.close;
+  }
 
   function setStatus(text, kind) {
     $('status').className = kind || '';
     $('status').textContent = text;
+    requestResize();
   }
 
   let resizeQueued = false;
@@ -125,7 +161,7 @@
   }
 
   function applyTexts() {
-    $('eyebrow').textContent = T.eyebrow;
+    $('private').textContent = T.eyebrow;
     $('cols').setAttribute('aria-label', T.column);
     $('idea').placeholder = T.placeholder;
     $('cancel').textContent = T.cancel;
@@ -154,6 +190,7 @@
     const box = $('cols');
     box.innerHTML = '';
     box.classList.toggle('on', columns.length > 1);
+    $('idea').style.background = colorOf(column);
     for (const c of columns) {
       const b = document.createElement('button');
       b.className = 'col';
@@ -163,7 +200,7 @@
       dot.className = 'dot';
       dot.style.background = c.hex;
       b.append(dot, document.createTextNode(c.label));
-      b.onclick = () => { column = c.id; paintColumns(); $('idea').focus(); };
+      b.onclick = () => { column = c.id; resetClose(); paintColumns(); keepDraft(); $('idea').focus(); };
       box.appendChild(b);
     }
   }
@@ -206,6 +243,12 @@
 
   function startEdit(item) {
     if (busy) return;
+    clearTimeout(draftTimer);
+    if (!editing) {
+      stash = { t: $('idea').value, c: column };
+      send({ type: 'draft', text: stash.t, c: stash.c });
+    }
+    resetClose();
     editing = item.key;
     confirming = null;
     column = item.c;
@@ -221,7 +264,10 @@
 
   function stopEdit() {
     editing = null;
-    $('idea').value = '';
+    $('idea').value = stash ? stash.t : '';
+    if (stash && columns.length) { column = stash.c; paintColumns(); }
+    stash = null;
+    resetClose();
     $('seal').textContent = T.seal;
     $('cancel').hidden = true;
     refresh();
@@ -246,6 +292,8 @@
     if (!text || busy) return;
     busy = true;
     confirming = null;
+    clearTimeout(draftTimer);
+    resetClose();
     refresh();
     renderMine();
     if (editing) send({ type: 'edit', key: editing, text, c: column });
@@ -263,44 +311,52 @@
   let notes = [];
   let max = 3;
   let chosen = [];
+  let savedVotes = [];
+  const votesChanged = () => chosen.length !== savedVotes.length || chosen.some((id) => !savedVotes.includes(id));
 
   function renderVotes() {
     const list = $('notes');
+    // Al repintar la lista se conservan el foco del teclado y el punto por el que ibas.
+    const focused = document.activeElement && document.activeElement.dataset.id;
+    const scroll = list.scrollTop;
     list.innerHTML = '';
     for (const n of notes) {
       const li = document.createElement('li');
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'note';
+      b.dataset.id = n.id;
       const on = chosen.includes(n.id);
       b.setAttribute('aria-pressed', String(on));
       b.disabled = busy || (!on && chosen.length >= max);
-      const dot = document.createElement('span');
-      dot.className = 'dot';
-      dot.style.background = n.hex;
+      b.style.setProperty('--paper', n.hex);
       const text = document.createElement('span');
       text.className = 'text';
       text.textContent = n.t;
       const check = document.createElement('span');
       check.className = 'check';
-      check.textContent = on ? '✓' : '';
-      b.append(dot, text, check);
+      b.append(text, check);
       b.onclick = () => {
         chosen = on ? chosen.filter((id) => id !== n.id) : chosen.concat(n.id);
         setStatus('');
+        resetClose();
+        send({ type: 'unsaved', value: votesChanged() });
         renderVotes();
       };
       li.appendChild(b);
       list.appendChild(li);
+      if (n.id === focused) b.focus({ preventScroll: true });
     }
+    list.scrollTop = scroll;
     $('votesLeft').textContent = tx('votesLeft', { n: max - chosen.length, max });
-    $('saveVotes').disabled = busy;
+    $('saveVotes').disabled = busy || !votesChanged();
     requestResize();
   }
 
   $('saveVotes').onclick = () => {
     if (busy) return;
     busy = true;
+    resetClose();
     renderVotes();
     send({ type: 'vote', ids: chosen });
   };
@@ -312,7 +368,7 @@
       T = m.text || T;
       if (m.lang) document.documentElement.lang = m.lang;
       applyTexts();
-      $('eyebrow').textContent = T.voteEyebrow;
+      $('private').textContent = T.voteEyebrow;
       $('voteHelp').textContent = T.voteHelp;
       $('saveVotes').textContent = T.saveVotes;
       $('question').textContent = m.question || '';
@@ -321,6 +377,7 @@
       notes = m.notes || [];
       max = m.max || 3;
       chosen = m.chosen || [];
+      savedVotes = chosen;
       renderVotes();
       document.body.classList.add('ready');
       return;
@@ -328,7 +385,8 @@
     if (m.type === 'voted') {
       busy = false;
       chosen = m.ids || chosen;
-      setStatus(T.votesSaved, 'ok');
+      savedVotes = chosen;
+      setStatus(chosen.length ? T.votesSaved : T.votesRemoved, 'ok');
       renderVotes();
     }
     if (m.type === 'refused' && notes.length) {
@@ -345,14 +403,16 @@
       columns = m.columns || [];
       column = columns.length ? columns[0].id : null;
       mine = m.mine || [];
+      if (m.draft) {
+        $('idea').value = m.draft.t;
+        if (columns.some((c) => c.id === m.draft.c)) column = m.draft.c;
+        setStatus(T.draftBack);
+      }
+      refresh();
       paintColumns();
       renderMine();
       document.body.classList.add('ready');
       $('idea').focus();
-    }
-    if (m.type === 'sealing') {
-      const what = m.action === 'edit' ? T.savingEdit : m.action === 'retract' ? T.removing : T.saving;
-      setStatus(what + tx('delay', { s: m.seconds }));
     }
     if (m.type === 'saved') {
       mine.push({ key: m.key, t: m.t, c: m.c });
@@ -374,6 +434,17 @@
       setStatus(T.removed, 'ok');
       done();
     }
+    // No se ha guardado: el texto se queda aquí. Si la pregunta ha cambiado, llega la nueva.
+    if (m.type === 'rejected') {
+      if (m.columns) {
+        $('question').textContent = m.question;
+        columns = m.columns;
+        if (!columns.some((c) => c.id === column)) column = columns[0].id;
+        paintColumns();
+      }
+      setStatus(m.text, 'warn');
+      done();
+    }
     if (m.type === 'refused') {
       if (m.key) mine = mine.filter((x) => x.key !== m.key);
       if (editing && (!m.key || editing === m.key)) stopEdit();
@@ -382,14 +453,25 @@
     }
   };
 
-  $('idea').addEventListener('input', refresh);
+  $('idea').addEventListener('input', () => { resetClose(); refresh(); keepDraft(); });
   $('idea').addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) seal();
     if (e.key === 'Escape' && editing) { stopEdit(); setStatus(''); renderMine(); }
   });
   $('seal').onclick = seal;
   $('cancel').onclick = () => { stopEdit(); setStatus(''); renderMine(); };
-  $('close').onclick = () => send({ type: 'close' });
+  $('close').onclick = () => {
+    const warning = closing ? '' : unsaved();
+    if (!warning) {
+      clearTimeout(draftTimer);
+      if ($('voteView').hidden && !editing) send({ type: 'draft', text: $('idea').value, c: column });
+      send({ type: 'close' });
+      return;
+    }
+    closing = true;
+    setStatus(warning, 'warn');
+    $('close').textContent = T.closeAnyway;
+  };
   send({ type: 'ready', token: randomHex(16) });
 </script>
 </body>

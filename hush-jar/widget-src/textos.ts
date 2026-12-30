@@ -5,9 +5,9 @@
 // usa la ventanita privada. Lo que escribe la gente (la pregunta, las ideas) no se traduce.
 
 export type Lang = 'es' | 'en'
-export type FormatId = 'single' | 'retro' | 'ssc'
+export type FormatId = 'single' | 'retro' | 'ssc' | 'libre'
 // Los ids de columna se guardan con cada idea: no cambiarlos aunque estén en español.
-export type ColumnId = 'idea' | 'bien' | 'mejorar' | 'probar' | 'empezar' | 'dejar' | 'seguir'
+export type ColumnId = 'idea' | 'bien' | 'mejorar' | 'probar' | 'empezar' | 'dejar' | 'seguir' | 'libre1' | 'libre2' | 'libre3' | 'libre4' | 'libre5'
 
 // Cada idioma se nombra en su propio idioma, para que cualquiera encuentre el suyo.
 export const LANGS: { id: Lang; label: string }[] = [
@@ -21,7 +21,7 @@ export function isLang(value: unknown): value is Lang {
 }
 
 // Textos de la ventanita privada. Viajan al iframe en el mensaje `init`, así que son texto plano:
-// {s} son los segundos de espera y {col} el nombre de la columna.
+// {col} es el nombre de la columna.
 export interface PanelStrings {
   eyebrow: string
   fallbackQuestion: string
@@ -35,10 +35,6 @@ export interface PanelStrings {
   remove: string
   sure: string
   close: string
-  saving: string
-  savingEdit: string
-  removing: string
-  delay: string
   saved: string
   savedIn: string
   next: string
@@ -53,6 +49,13 @@ export interface PanelStrings {
   votesLeft: string
   saveVotes: string
   votesSaved: string
+  votesRemoved: string
+  // cerrar con algo a medias
+  closeAnyway: string
+  draftUnsent: string
+  draftBack: string
+  editUnsaved: string
+  votesUnsaved: string
 }
 
 export interface Strings {
@@ -63,10 +66,9 @@ export interface Strings {
   suggestions: string[]
   // preparación
   round: (n: number) => string
-  labelTitle: string
-  labelQuestion: (round: number) => string
   placeholderQuestion: string
-  placeholderTitle: (format: FormatId) => string
+  placeholderTitle: string
+  questionCut: (max: number) => string
   orPick: string
   lateInJar: (n: number) => string
   hintColumns: string
@@ -85,6 +87,13 @@ export interface Strings {
   easyToGuess: (min: number) => string
   wait: string
   openAnyway: string
+  // cómo sacar las ideas
+  howToOpen: (n: number) => string
+  allAtOnce: string
+  oneByOne: string
+  ideaOf: (n: number, total: number) => string
+  nextIdea: string
+  theRest: string
   // tarro abierto
   opened: (n: number) => string
   newIdeas: (n: number) => string
@@ -94,6 +103,9 @@ export interface Strings {
   // contador y columnas
   wroteOf: (writers: number, present: number) => string
   labelColumns: string
+  nameColumns: string
+  addColumn: string
+  needColumns: string
   // votación
   startVote: string
   vote: (max: number) => string
@@ -103,7 +115,35 @@ export interface Strings {
   votesCount: (n: number) => string
   noVotes: string
   noNotesToVote: string
+  moreTied: (n: number, votes: number) => string
+  voteAgain: string
+  // ideas tardías
+  releaseLate: (n: number) => string
+  lateSection: (question: string) => string
+  // relevo
+  tookOver: (name: string, starter: string) => string
+  needCompany: (starter: string) => string
+  // vaciar
+  resetTitle: string
+  resetText: (n: number) => string
+  resetNo: string
+  resetYes: string
+  // copias
+  copyTitle: string
+  copyText: string
+  copyNew: string
+  copyMoved: string
+  onlyStarter: (name: string) => string
+  originalStillHere: string
   // avisos
+  openFailed: string
+  saveFailed: string
+  jarGone: string
+  jarEmptied: string
+  questionInProgress: string
+  questionChanged: string
+  draftKept: string
+  votesNotSaved: string
   onlyFacilitator: (name: string) => string
   pressStartFirst: string
   whoAreYou: string
@@ -124,7 +164,7 @@ export interface Strings {
 
 const es: Strings = {
   panel: {
-    eyebrow: '🔒 Solo tú ves esta ventana',
+    eyebrow: 'Solo tú ves esta ventana',
     fallbackQuestion: '¿Qué quieres compartir?',
     column: 'Columna',
     placeholder: 'Escribe tu idea. Nadie sabrá que es tuya.',
@@ -136,27 +176,29 @@ const es: Strings = {
     remove: 'Retirar',
     sure: '¿Seguro?',
     close: 'Cerrar',
-    saving: 'Guardando en el tarro',
-    savingEdit: 'Guardando los cambios',
-    removing: 'Retirando la idea del tarro',
-    delay: '… (unos {s} s, al azar para que nadie sepa cuándo lo hiciste)',
-    saved: '✓ Guardada.',
-    savedIn: '✓ Guardada en «{col}».',
+    saved: 'Guardada.',
+    savedIn: 'Guardada en «{col}».',
     next: 'Puedes escribir otra, cambiarla abajo o cerrar la ventana.',
-    late: 'El tarro ya se había abierto, así que saldrá en la próxima ronda.',
+    late: 'El tarro ya estaba abierto: saldrá aparte, como idea tardía. Si prefieres que no salga, retírala abajo.',
     editing: 'Editando tu idea. Nadie más la verá hasta que se abra el tarro.',
-    edited: '✓ Cambios guardados.',
-    removed: '✓ Idea retirada del tarro.',
+    edited: 'Cambios guardados.',
+    removed: 'Idea retirada del tarro.',
     voteClosed: 'La votación ya se ha cerrado.',
-    voteEyebrow: '🔒 Nadie sabrá qué has votado',
+    voteEyebrow: 'Nadie sabrá qué has votado',
     voteHelp: 'Elige las ideas que quieres tratar primero.',
-    votesLeft: 'Te quedan {n} de {max} votos',
+    votesLeft: 'Te quedan: {n} de {max}',
     saveVotes: 'Guardar mis votos',
-    votesSaved: '✓ Votos guardados. Puedes cambiarlos hasta que se cierre la votación.',
+    votesSaved: 'Votos guardados. Puedes cambiarlos hasta que se cierre la votación.',
+    votesRemoved: 'Has retirado tus votos.',
+    closeAnyway: 'Cerrar igualmente',
+    draftUnsent: 'Esta idea aún no está en el tarro. Si cierras, te la guardamos para cuando vuelvas.',
+    draftBack: 'Aquí tienes la idea que dejaste a medias.',
+    editUnsaved: 'No has guardado los cambios. Si cierras, se pierden.',
+    votesUnsaved: 'No has guardado tus votos. Si cierras, se pierden los cambios.',
   },
   panelTitle: 'Tu idea',
   // Los tooltips de los widgets los coloca Figma y salen descuadrados: por eso el nombre completo.
-  formats: { single: 'Una pregunta', retro: 'Retrospectiva', ssc: 'Empezar · Dejar · Seguir' },
+  formats: { single: 'Una pregunta', retro: 'Retrospectiva', ssc: 'Empezar · Dejar · Seguir', libre: 'Tus propias columnas' },
   columns: {
     idea: 'Ideas',
     bien: 'Qué fue bien',
@@ -165,16 +207,20 @@ const es: Strings = {
     empezar: 'Empezar a hacer',
     dejar: 'Dejar de hacer',
     seguir: 'Seguir haciendo',
+    libre1: 'Columna 1',
+    libre2: 'Columna 2',
+    libre3: 'Columna 3',
+    libre4: 'Columna 4',
+    libre5: 'Columna 5',
   },
   suggestions: ['¿Qué podríamos mejorar?', '¿Qué ha ido bien?', '¿Qué te preocupa?', '¿Qué deberíamos dejar de hacer?'],
   round: (n) => `Ronda ${n}`,
-  labelTitle: 'TÍTULO (OPCIONAL)',
-  labelQuestion: (round) => (round === 1 ? 'PREGUNTA PARA EL EQUIPO' : `PREGUNTA PARA LA RONDA ${round}`),
-  placeholderQuestion: 'Escribe aquí la pregunta…',
-  placeholderTitle: (format) => `Por ejemplo: ${format === 'retro' ? 'Retro del sprint 12' : 'Revisión del trimestre'}`,
-  orPick: 'O elige una:',
+  placeholderQuestion: 'Escribe la pregunta',
+  placeholderTitle: 'Título (opcional)',
+  questionCut: (max) => `Caben ${max} letras: he cortado el resto de la pregunta.`,
+  orPick: 'Preguntas para empezar:',
   lateInJar: (n) =>
-    n === 1 ? 'En el tarro hay 1 idea que llegó tarde: saldrá en esta ronda.' : `En el tarro hay ${n} ideas que llegaron tarde: saldrán en esta ronda.`,
+    n === 1 ? 'En el tarro hay 1 idea que llegó tarde: saldrá aparte, con su pregunta.' : `En el tarro hay ${n} ideas que llegaron tarde: saldrán aparte, con su pregunta.`,
   hintColumns: 'Al abrir el tarro, las ideas saldrán agrupadas por columna y anónimas.',
   hintSingle: 'Cada persona responderá en privado. Tú decides cuándo abrir el tarro y las ideas saldrán anónimas.',
   start: (round) => (round === 1 ? 'Empezar' : `Empezar la ronda ${round}`),
@@ -183,32 +229,65 @@ const es: Strings = {
   people: (n) => (n === 1 ? '1 persona' : `${n} personas`),
   write: 'Escribir una idea',
   open: 'Abrir el tarro',
-  timer: '⏱ Temporizador:',
+  timer: 'Temporizador',
   nobodyWrote: 'Aún no ha escrito nadie en esta ronda',
   onlyWrote: (n) => (n === 1 ? 'Solo ha escrito 1 persona' : `Solo han escrito ${n} personas`),
   easyToGuess: (min) => `Con menos de ${min} personas es fácil adivinar quién escribió cada idea.`,
   wait: 'Esperar',
   openAnyway: 'Abrir igualmente',
+  howToOpen: (n) => `¿Cómo sacamos las ${n} ideas?`,
+  allAtOnce: 'Todas a la vez',
+  oneByOne: 'De una en una',
+  ideaOf: (n, total) => `Idea ${n} de ${total}`,
+  nextIdea: 'Sacar otra idea',
+  theRest: 'Sacar el resto',
   opened: (n) => `Tarro abierto: ${n === 1 ? '1 idea' : `${n} ideas`}`,
-  newIdeas: (n) => (n === 1 ? 'Hay 1 idea nueva para la próxima ronda.' : `Hay ${n} ideas nuevas para la próxima ronda.`),
+  newIdeas: (n) => (n === 1 ? 'Ha llegado 1 idea tarde. Sácala ahora o espera a la próxima ronda.' : `Han llegado ${n} ideas tarde. Sácalas ahora o espera a la próxima ronda.`),
   showIdeas: 'Ver las ideas',
   newRound: 'Nueva ronda',
   ledBy: (name) => `Dirige: ${name}`,
   wroteOf: (w, p) => `${w} de ${p} ${p === 1 ? 'persona ha' : 'personas han'} escrito`,
-  labelColumns: 'COLUMNAS (PUEDES CAMBIARLES EL NOMBRE)',
+  labelColumns: 'Columnas (puedes cambiarles el nombre)',
+  nameColumns: 'Ponle nombre a cada columna:',
+  addColumn: '+ Añadir columna',
+  needColumns: 'Ponle nombre a todas las columnas antes de empezar.',
   startVote: 'Votar las ideas',
-  vote: (max) => `Votar (${max} votos por persona)`,
+  vote: (max) => `Votar (${max === 1 ? '1 voto' : `${max} votos`} por persona)`,
   closeVote: 'Cerrar la votación',
   voters: (n) => (n === 0 ? 'Todavía no ha votado nadie' : n === 1 ? 'Ha votado 1 persona' : `Han votado ${n} personas`),
-  topIdeas: 'LAS MÁS VOTADAS',
+  topIdeas: 'Las más votadas',
   votesCount: (n) => (n === 1 ? '1 voto' : `${n} votos`),
   noVotes: 'Nadie ha votado.',
+  moreTied: (n, votes) => `Y ${n} más con ${votes === 1 ? '1 voto' : `${votes} votos`}.`,
+  voteAgain: 'Votar otra vez',
+  releaseLate: (n) => (n === 1 ? 'Sacar la idea tardía' : 'Sacar las ideas tardías'),
+  lateSection: (question) => `Llegaron tarde · ${question}`,
+  tookOver: (name, starter) => `Ahora dirige ${name}, en lugar de ${starter}.`,
+  needCompany: (starter) => `Este tarro lo empezó ${starter}. Para abrirlo tú, tiene que haber alguien más en el tablero.`,
+  resetTitle: '¿Vaciar el tarro?',
+  resetText: (n) => (n === 1 ? 'Se borrará 1 idea que nadie ha leído todavía.' : `Se borrarán ${n} ideas que nadie ha leído todavía.`),
+  resetNo: 'Cancelar',
+  resetYes: 'Vaciar el tarro',
+  copyTitle: 'Esto es una copia del tarro',
+  copyText: 'Las ideas solo se pueden abrir desde el tarro original. Así nadie las lee antes de tiempo.',
+  copyNew: 'Empezar un tarro nuevo',
+  copyMoved: 'He movido el tarro: recuperarlo',
+  onlyStarter: (name) => (name ? `Solo ${name} puede recuperarlo: es quien empezó la sesión.` : 'Solo puede recuperarlo quien empezó la sesión.'),
+  originalStillHere: 'El tarro original sigue en este tablero. Ábrelo desde allí.',
+  openFailed: 'No he podido sacar las ideas. Siguen a salvo en el tarro: inténtalo otra vez.',
+  saveFailed: 'No he podido guardarlo. Inténtalo otra vez.',
+  jarGone: 'Este tarro ya no está en el tablero. Tu idea no se ha guardado: cópiala antes de cerrar.',
+  jarEmptied: 'Han vaciado el tarro mientras escribías. Tu idea no se ha guardado: cópiala antes de cerrar.',
+  questionInProgress: 'Quien dirige está cambiando la pregunta. Espera a que vuelva a empezar y échala otra vez.',
+  questionChanged: 'La pregunta ha cambiado. Mira si tu idea sigue encajando y échala otra vez.',
+  draftKept: 'Tu idea no se ha echado al tarro. La tendrás al volver a abrir la ventana.',
+  votesNotSaved: 'Los cambios en tus votos no se han guardado.',
   noNotesToVote: 'No encuentro las notas del tarro en el tablero. ¿Las habéis borrado?',
   onlyFacilitator: (name) => `Solo ${name} puede hacer esto: es quien dirige la sesión.`,
   pressStartFirst: 'Primero alguien tiene que pulsar «Empezar».',
   whoAreYou: 'No he podido saber quién eres.',
   needQuestion: 'Escribe una pregunta o elige una de las sugerencias.',
-  alreadyOut: 'Esa idea ya no está en el tarro: se abrió y ya está en el tablero.',
+  alreadyOut: 'El tarro ya se ha abierto: esa idea ya no se puede cambiar.',
   noTimer: 'Este tablero no tiene temporizador.',
   timerStarted: (minutes) => `Temporizador en marcha: ${minutes} minutos para escribir.`,
   timerFailed: 'No he podido poner el temporizador. Puedes lanzarlo desde la barra de FigJam.',
@@ -223,7 +302,7 @@ const es: Strings = {
 
 const en: Strings = {
   panel: {
-    eyebrow: '🔒 Only you can see this window',
+    eyebrow: 'Only you can see this window',
     fallbackQuestion: 'What would you like to share?',
     column: 'Column',
     placeholder: 'Write your idea. No one will know it’s yours.',
@@ -235,26 +314,28 @@ const en: Strings = {
     remove: 'Remove',
     sure: 'Sure?',
     close: 'Close',
-    saving: 'Dropping it in the jar',
-    savingEdit: 'Saving your changes',
-    removing: 'Taking the idea out of the jar',
-    delay: '… (about {s} s, random so no one knows when you did it)',
-    saved: '✓ Saved.',
-    savedIn: '✓ Saved in “{col}”.',
+    saved: 'Saved.',
+    savedIn: 'Saved in “{col}”.',
     next: 'You can write another one, change it below or close this window.',
-    late: 'The jar had already been opened, so it will come out next round.',
+    late: 'The jar was already open, so it will come out separately, as a late idea. If you’d rather not, remove it below.',
     editing: 'Editing your idea. No one else will see it until the jar is opened.',
-    edited: '✓ Changes saved.',
-    removed: '✓ Idea removed from the jar.',
+    edited: 'Changes saved.',
+    removed: 'Idea removed from the jar.',
     voteClosed: 'Voting has already closed.',
-    voteEyebrow: '🔒 No one will know how you voted',
+    voteEyebrow: 'No one will know how you voted',
     voteHelp: 'Pick the ideas you want to discuss first.',
-    votesLeft: '{n} of {max} votes left',
+    votesLeft: 'Votes left: {n} of {max}',
     saveVotes: 'Save my votes',
-    votesSaved: '✓ Votes saved. You can change them until voting closes.',
+    votesSaved: 'Votes saved. You can change them until voting closes.',
+    votesRemoved: 'Your votes have been removed.',
+    closeAnyway: 'Close anyway',
+    draftUnsent: 'This idea isn’t in the jar yet. If you close, we’ll keep it for when you come back.',
+    draftBack: 'Here’s the idea you left half-written.',
+    editUnsaved: 'You haven’t saved your changes. If you close, they’ll be lost.',
+    votesUnsaved: 'You haven’t saved your votes. If you close, your changes will be lost.',
   },
   panelTitle: 'Your idea',
-  formats: { single: 'One question', retro: 'Retrospective', ssc: 'Start · Stop · Continue' },
+  formats: { single: 'One question', retro: 'Retrospective', ssc: 'Start · Stop · Continue', libre: 'Your own columns' },
   columns: {
     idea: 'Ideas',
     bien: 'Went well',
@@ -263,16 +344,20 @@ const en: Strings = {
     empezar: 'Start doing',
     dejar: 'Stop doing',
     seguir: 'Continue doing',
+    libre1: 'Column 1',
+    libre2: 'Column 2',
+    libre3: 'Column 3',
+    libre4: 'Column 4',
+    libre5: 'Column 5',
   },
   suggestions: ['What could we improve?', 'What went well?', 'What worries you?', 'What should we stop doing?'],
   round: (n) => `Round ${n}`,
-  labelTitle: 'TITLE (OPTIONAL)',
-  labelQuestion: (round) => (round === 1 ? 'QUESTION FOR THE TEAM' : `QUESTION FOR ROUND ${round}`),
-  placeholderQuestion: 'Type the question here…',
-  placeholderTitle: (format) => `For example: ${format === 'retro' ? 'Sprint 12 retro' : 'Quarterly review'}`,
-  orPick: 'Or pick one:',
+  placeholderQuestion: 'Type your question',
+  placeholderTitle: 'Title (optional)',
+  questionCut: (max) => `There’s room for ${max} characters, so the rest of the question was cut.`,
+  orPick: 'Questions to get you started:',
   lateInJar: (n) =>
-    n === 1 ? 'There’s 1 late idea in the jar: it will come out this round.' : `There are ${n} late ideas in the jar: they will come out this round.`,
+    n === 1 ? 'There’s 1 late idea in the jar: it will come out separately, under its own question.' : `There are ${n} late ideas in the jar: they will come out separately, under their own question.`,
   hintColumns: 'When you open the jar, the ideas come out anonymous and grouped by column.',
   hintSingle: 'Everyone answers privately. You decide when to open the jar, and the ideas come out anonymous.',
   start: (round) => (round === 1 ? 'Start' : `Start round ${round}`),
@@ -281,32 +366,65 @@ const en: Strings = {
   people: (n) => (n === 1 ? '1 person' : `${n} people`),
   write: 'Write an idea',
   open: 'Open the jar',
-  timer: '⏱ Timer:',
+  timer: 'Timer',
   nobodyWrote: 'Nobody has written yet this round',
   onlyWrote: (n) => (n === 1 ? 'Only 1 person has written' : `Only ${n} people have written`),
   easyToGuess: (min) => `With fewer than ${min} people, it’s easy to guess who wrote each idea.`,
   wait: 'Wait',
   openAnyway: 'Open anyway',
+  howToOpen: (n) => `How should the ${n} ideas come out?`,
+  allAtOnce: 'All at once',
+  oneByOne: 'One by one',
+  ideaOf: (n, total) => `Idea ${n} of ${total}`,
+  nextIdea: 'Take out another idea',
+  theRest: 'Take out the rest',
   opened: (n) => `Jar opened: ${n === 1 ? '1 idea' : `${n} ideas`}`,
-  newIdeas: (n) => (n === 1 ? 'There’s 1 new idea for the next round.' : `There are ${n} new ideas for the next round.`),
+  newIdeas: (n) => (n === 1 ? '1 idea came in late. Take it out now or wait for the next round.' : `${n} ideas came in late. Take them out now or wait for the next round.`),
   showIdeas: 'Show the ideas',
   newRound: 'New round',
   ledBy: (name) => `Led by ${name}`,
   wroteOf: (w, p) => `${w} of ${p} ${p === 1 ? 'person has' : 'people have'} written`,
-  labelColumns: 'COLUMNS (YOU CAN RENAME THEM)',
+  labelColumns: 'Columns (you can rename them)',
+  nameColumns: 'Name each column:',
+  addColumn: '+ Add column',
+  needColumns: 'Name every column before you start.',
   startVote: 'Vote on the ideas',
-  vote: (max) => `Vote (${max} votes each)`,
+  vote: (max) => `Vote (${max === 1 ? '1 vote' : `${max} votes`} each)`,
   closeVote: 'Close voting',
   voters: (n) => (n === 0 ? 'Nobody has voted yet' : n === 1 ? '1 person has voted' : `${n} people have voted`),
-  topIdeas: 'TOP VOTED',
+  topIdeas: 'Top voted',
   votesCount: (n) => (n === 1 ? '1 vote' : `${n} votes`),
   noVotes: 'Nobody voted.',
+  moreTied: (n, votes) => `And ${n} more with ${votes === 1 ? '1 vote' : `${votes} votes`}.`,
+  voteAgain: 'Vote again',
+  releaseLate: (n) => (n === 1 ? 'Take out the late idea' : 'Take out the late ideas'),
+  lateSection: (question) => `Came in late · ${question}`,
+  tookOver: (name, starter) => `${name} is leading now, instead of ${starter}.`,
+  needCompany: (starter) => `${starter} started this jar. For you to open it, someone else has to be on the board.`,
+  resetTitle: 'Empty the jar?',
+  resetText: (n) => (n === 1 ? '1 idea that nobody has read yet will be deleted.' : `${n} ideas that nobody has read yet will be deleted.`),
+  resetNo: 'Cancel',
+  resetYes: 'Empty the jar',
+  copyTitle: 'This is a copy of the jar',
+  copyText: 'The ideas can only be opened from the original jar, so no one reads them early.',
+  copyNew: 'Start a new jar',
+  copyMoved: 'I moved the jar: recover it',
+  onlyStarter: (name) => (name ? `Only ${name}, who started the session, can recover it.` : 'Only the person who started the session can recover it.'),
+  originalStillHere: 'The original jar is still on this board. Open it from there.',
+  openFailed: 'Couldn’t take the ideas out. They’re still safe in the jar: try again.',
+  saveFailed: 'Couldn’t save it. Try again.',
+  jarGone: 'This jar is no longer on the board. Your idea wasn’t saved: copy it before you close.',
+  jarEmptied: 'The jar was emptied while you were writing. Your idea wasn’t saved: copy it before you close.',
+  questionInProgress: 'The facilitator is changing the question. Wait for them to start again, then drop your idea in.',
+  questionChanged: 'The question has changed. Check that your idea still fits, then drop it in again.',
+  draftKept: 'Your idea isn’t in the jar. You’ll find it when you open the window again.',
+  votesNotSaved: 'Your vote changes weren’t saved.',
   noNotesToVote: 'Can’t find the jar’s notes on the board. Were they deleted?',
   onlyFacilitator: (name) => `Only the facilitator, ${name}, can do this.`,
   pressStartFirst: 'Someone has to press “Start” first.',
   whoAreYou: 'Couldn’t tell who you are.',
   needQuestion: 'Write a question or pick one of the suggestions.',
-  alreadyOut: 'That idea isn’t in the jar anymore: the jar was opened and it’s on the board.',
+  alreadyOut: 'The jar has been opened, so that idea can’t be changed anymore.',
   noTimer: 'This board doesn’t have a timer.',
   timerStarted: (minutes) => `Timer running: ${minutes} minutes to write.`,
   timerFailed: 'Couldn’t start the timer. You can start it from the FigJam toolbar.',

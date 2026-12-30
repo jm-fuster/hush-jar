@@ -20,7 +20,7 @@
 <p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
 
 <p align="center">
-  <img src="hush-jar/publicar/portada-en.png" alt="Hush Jar in FigJam: a private writing window, a jar holding 14 ideas from 6 people, and the anonymous stickies that come out of it">
+  <img src="hush-jar/publicar/portada-en.png" alt="Hush Jar: a frosted glass jar with a cork lid, full of folded coloured notes, and the question “What could we improve?” written on its label">
 </p>
 
 ## Why
@@ -37,7 +37,7 @@ The usual workaround is a Google Form or Slido, then pasting the answers onto th
 
 1. **Set up.** Pick a format, write the question and press **Start**. Whoever presses Start leads the session.
 2. **Write.** Everyone clicks **Write an idea** and types in a window only they can see. You can edit or remove your own ideas until the jar is opened.
-3. **Open.** The facilitator presses **Open the jar**. The ideas land next to it as regular FigJam stickies, shuffled and with no names, ready to group and vote on.
+3. **Open.** The facilitator presses **Open the jar**. The ideas land next to it as regular FigJam stickies, shuffled and with no names, ready to group and vote on. They can come out all at once, or one by one so you can talk about each of them.
 
 From the jar you can also start FigJam's timer (3, 5 or 10 minutes). If you pressed Start with the wrong format, **← Back** takes you to setup as long as nobody has written yet. **New round** asks the next question. If the facilitator has to leave, someone else can pick **Lead the session myself** from the widget's menu.
 
@@ -48,12 +48,15 @@ From the jar you can also start FigJam's timer (3, 5 or 10 minutes). If you pres
 | One question | — | 🟨 Yellow |
 | Retrospective | Went well · To improve · To try | 🟩 🟥 🟦 One section per column |
 | Start · Stop · Continue | Start doing · Stop doing · Continue doing | 🟩 🟥 🟦 One section per column |
+| Your own columns | 2 to 5, named however you like | 🟩 🟥 🟦 🟨 🟪 One section per column |
 
 ## How it keeps ideas anonymous
 
 - Each idea is stored with a random key and its column. No name, no user ID, no time.
 - The jar counts people with a random token kept on each person's computer, never with names.
 - The slips inside the jar don't use their column's colour, so nobody can tell from a colour what someone wrote.
+- A copy of the jar can't be opened. It can only be used to start a new one.
+- If someone takes over the session, the jar shows it, and they can't open the jar while alone on the board.
 - If fewer than 3 people have written, the jar warns the facilitator before opening: with that few people it's easy to guess who wrote what.
 - The facilitator's Figma creates the stickies, with the author label hidden. If someone turns the label back on, they see the facilitator's name, not the writer's.
 - No network access. The manifest declares `"allowedDomains": ["none"]`, so nothing leaves Figma.
@@ -82,14 +85,16 @@ npm run watch     # rebuilds dist/code.js on save
 npm run imagenes  # regenerates the icon, the covers and the images in this README
 ```
 
-`npm test` also writes two previews you can open in a browser: `scripts/preview-tarro.html` shows the jar in several states and `scripts/preview-ventana.html` shows the private window in both languages. `npm run imagenes` needs Node 24 and Microsoft Edge, which it runs headless to take the screenshots.
+`npm test` also writes two previews you can open in a browser: `scripts/preview-widget.html` shows every screen of the widget and `scripts/preview-ventana.html` shows the private window in both languages. `npm run imagenes` needs Node 24 and Chrome or Edge, which it runs headless to take the screenshots.
 
 All the copy lives in [`hush-jar/widget-src/textos.ts`](hush-jar/widget-src/textos.ts). To add a language, copy one of the dictionaries and translate it. If a phrase is missing, the type check fails.
 
 ```
 hush-jar/
-  widget-src/   code.tsx (the widget), tarro.ts (the jar drawing), textos.ts (all the copy)
-  ui.html       the private writing window
+  widget-src/   code.tsx (the widget), tarro.ts (which photo of the jar to show), letra.ts (label text size), textos.ts (all the copy)
+  arte/         the jar photos, and the Blender scene they come from
+  letras/       the two typefaces, with their licences
+  ui.html       the private writing window (the build adds the typefaces and writes dist/ui.html)
   dist/         the bundle Figma loads
   scripts/      smoke tests, previews and the image generator
   publicar/     Community listing: copy, icon and covers
@@ -101,12 +106,12 @@ The step-by-step testing and publishing guide is in [`hush-jar/README.md`](hush-
 
 ## Status
 
-Version 0.5, on the Community: anonymous voting after the jar is opened, renamable retro columns and a "3 of 5 have written" counter.
+Version 0.5 is on the Community. This repository has 0.7, tested in FigJam and about to be published: ideas can come out one by one, you can set your own columns, each sticky shows its votes, copies of a jar can't be opened, taking over a session is visible to everyone, voting no longer moves notes the team has arranged, and the whole widget has a new look: the jar is now the widget, with the question written on its label.
 
 Known gaps:
 
-- Copies of a jar aren't protected yet, so a duplicate could be used to open ideas that aren't yours.
+- If someone duplicates the whole FigJam file, the jar in the duplicate can't tell it's a copy. Whoever started the session could open it there without the original showing it.
 
 ## License
 
-[MIT](LICENSE) © 2026 Jorge Molina
+[MIT](LICENSE) © 2026 Jorge Molina. The typefaces in `hush-jar/letras/`, Hanken Grotesk and Mansalva, are under the SIL Open Font License.

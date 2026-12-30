@@ -1,15 +1,15 @@
 {
   "name": "hush-jar",
-  "version": "0.1.0",
+  "version": "0.7.0",
   "private": true,
   "license": "MIT",
   "description": "Hush Jar: escritura privada y revelado anónimo de ideas para FigJam",
   "scripts": {
-    "build": "esbuild widget-src/code.tsx --bundle --outfile=dist/code.js --target=es2017 --jsx-factory=figma.widget.h --jsx-fragment=figma.widget.Fragment",
+    "build": "node scripts/ventana.mjs && esbuild widget-src/code.tsx --bundle --outfile=dist/code.js --target=es2017 --loader:.png=dataurl --jsx-factory=figma.widget.h --jsx-fragment=figma.widget.Fragment",
     "watch": "npm run build -- --watch",
     "typecheck": "tsc --noEmit -p .",
-    "test": "npm run typecheck && npm run build && node scripts/smoke.mjs",
-    "imagenes": "node --no-warnings scripts/imagenes.mjs"
+    "test": "npm run typecheck && npm run build && node --no-warnings scripts/smoke.mjs",
+    "imagenes": "npm run build && node --no-warnings scripts/imagenes.mjs"
   },
   "devDependencies": {
     "@figma/plugin-typings": "^1.140.0",

@@ -6,7 +6,7 @@
   "editorType": ["figjam"],
   "containsWidget": true,
   "main": "dist/code.js",
-  "ui": "ui.html",
+  "ui": "dist/ui.html",
   "documentAccess": "dynamic-page",
   "networkAccess": { "allowedDomains": ["none"] },
   "permissions": ["currentuser", "activeusers"]
